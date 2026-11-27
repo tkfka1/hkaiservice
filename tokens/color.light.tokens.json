@@ -1,0 +1,50 @@
+{
+  "$description": "Semantic colors, light theme (default). Tier 2: the only colors UI code may use.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas":   { "$value": "{palette.neutral.25}",  "$description": "App background behind the panes." },
+      "surface":  { "$value": "{palette.neutral.0}",   "$description": "Main pane, cards, inputs, dialogs." },
+      "sunken":   { "$value": "{palette.neutral.50}",  "$description": "Sidebar and chat pane background." },
+      "muted":    { "$value": "{palette.neutral.100}", "$description": "Hover fill, assistant message, code block." },
+      "emphasis": { "$value": "{palette.neutral.200}", "$description": "Pressed or selected fill." },
+      "inverse":  { "$value": "{palette.neutral.900}", "$description": "Tooltip and toast background." }
+    },
+    "fg": {
+      "default":  { "$value": "{palette.neutral.900}", "$description": "Body text and headings." },
+      "muted":    { "$value": "{palette.neutral.600}", "$description": "Secondary text: help text, metadata." },
+      "subtle":   { "$value": "{palette.neutral.500}", "$description": "Placeholders and timestamps. Never body copy." },
+      "disabled": { "$value": "{palette.neutral.400}", "$description": "Disabled control text. Exempt from contrast rules." },
+      "inverse":  { "$value": "{palette.neutral.0}",   "$description": "Text on bg.inverse." },
+      "on-accent":{ "$value": "{palette.neutral.0}",   "$description": "Text and icons on accent.bg." }
+    },
+    "border": {
+      "default":  { "$value": "{palette.neutral.200}", "$description": "Dividers and pane edges. Never the only boundary of an input." },
+      "strong":   { "$value": "{palette.neutral.500}", "$description": "Input, checkbox and switch boundaries (3:1 non-text contrast)." },
+      "focus":    { "$value": "{palette.blue.600}",    "$description": "2px focus ring." }
+    },
+    "accent": {
+      "bg":        { "$value": "{palette.blue.600}", "$description": "Primary button fill. One primary action per view." },
+      "bg-hover":  { "$value": "{palette.blue.700}", "$description": "Primary button hover." },
+      "fg":        { "$value": "{palette.blue.600}", "$description": "Links and accent text." },
+      "subtle":    { "$value": "{palette.blue.100}", "$description": "Selected nav item, user message bubble." },
+      "subtle-fg": { "$value": "{palette.blue.700}", "$description": "Text on accent.subtle." }
+    },
+    "danger": {
+      "bg":        { "$value": "{palette.red.600}", "$description": "Destructive button fill." },
+      "bg-hover":  { "$value": "{palette.red.700}", "$description": "Destructive button hover." },
+      "fg":        { "$value": "{palette.red.600}", "$description": "Error text and icons." },
+      "subtle":    { "$value": "{palette.red.50}",  "$description": "Error banner and badge fill." }
+    },
+    "success": {
+      "fg":        { "$value": "{palette.green.600}", "$description": "Success text and icons." },
+      "subtle":    { "$value": "{palette.green.50}",  "$description": "Success banner and badge fill." }
+    },
+    "warning": {
+      "fg":        { "$value": "{palette.amber.700}", "$description": "Warning text and icons." },
+      "subtle":    { "$value": "{palette.amber.50}",  "$description": "Warning banner and badge fill." }
+    },
+    "scrim":       { "$value": { "colorSpace": "oklch", "components": [0.16, 0.012, 262], "alpha": 0.45 }, "$description": "Backdrop behind drawers and dialogs." },
+    "shadow":      { "$value": { "colorSpace": "oklch", "components": [0.16, 0.012, 262], "alpha": 0.12 }, "$description": "Shadow color for overlays." }
+  }
+}

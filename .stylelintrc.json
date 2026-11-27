@@ -1,0 +1,25 @@
+{
+  "$comment": "hkaiservice guardrails: product CSS may only use --hk-* tokens for color, font family and layering. Raw values live in tokens/*.tokens.json.",
+  "ignoreFiles": ["dist/**", "node_modules/**"],
+  "rules": {
+    "color-no-hex": true,
+    "color-named": "never",
+    "color-no-invalid-hex": true,
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix", "linear-gradient", "radial-gradient", "conic-gradient", "repeating-linear-gradient", "repeating-radial-gradient"],
+    "declaration-property-value-disallowed-list": {
+      "font-family": ["/^(?!var\\(|inherit)/"],
+      "z-index": ["/^-?\\d/"],
+      "backdrop-filter": ["/.*/"],
+      "filter": ["/blur|drop-shadow/"],
+      "text-transform": ["uppercase"],
+      "font-weight": ["/^[0-9]/", "bold", "bolder"]
+    },
+    "property-disallowed-list": ["-webkit-background-clip", "background-clip"],
+    "block-no-empty": true,
+    "no-duplicate-selectors": true,
+    "declaration-block-no-duplicate-properties": [true, { "ignore": ["consecutive-duplicates-with-different-values"] }],
+    "property-no-unknown": [true, { "ignoreProperties": ["field-sizing"] }],
+    "unit-no-unknown": true,
+    "selector-pseudo-class-no-unknown": true
+  }
+}

@@ -1,0 +1,45 @@
+# hkaiservice
+
+> Korean-first base design system for AI services, written for AI coding agents. One app shell: sidebar | main | chat (mobile: hamburger drawer, main, chat docked at the bottom). Plain CSS with `--hk-*` tokens and a dependency-free `hk.js`. Not a React component library, not for marketing landing pages.
+
+Install: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`, `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hkaiservice.css">` and `<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hk.js" defer></script>`, then copy `examples/starter.html`.
+
+## Core
+
+- [DESIGN.md](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/DESIGN.md): the brief. Tokens, principles, shell, voice, do's and don'ts.
+- [App shell contract](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/shell.md): markup, modes, state attributes, accessibility, JS API.
+- [Token reference](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/tokens.md): every `--hk-*` variable.
+- [Starter page](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/examples/starter.html): copy this to begin a screen.
+
+## Components
+
+- [Button](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/button.md)
+- [Form fields](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/form.md)
+- [Navigation](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/nav.md)
+- [Card and list](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/card-list.md)
+- [Table](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/table.md)
+- [Feedback](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/feedback.md): badge, banner, toast, empty state, skeleton, spinner
+- [Overlays](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/overlays.md): dialog, menu, tooltip
+- [Tabs](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/tabs.md)
+- [Chat](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/components/chat.md): messages, streaming, tool calls, citations, composer
+
+## Patterns
+
+- [Standard page](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/patterns/page.md)
+- [Settings and forms](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/patterns/settings.md)
+- [List and detail](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/patterns/list-detail.md)
+- [AI chat turn](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/docs/patterns/ai-chat.md)
+
+## Agent integration
+
+- [AGENTS.md snippet for apps (npm install)](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/agents/AGENTS.snippet.md)
+- [AGENTS.md snippet for apps (CDN, docs by URL)](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/agents/AGENTS.snippet.cdn.md)
+- [Claude Code skill](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/skills/hkaiservice/SKILL.md)
+- [Anti-patterns](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/skills/hkaiservice/references/anti-patterns.md)
+- [Review checklist](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/skills/hkaiservice/references/review-checklist.md)
+
+## Optional
+
+- [Resolved tokens JSON](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/dist/tokens.json)
+- [Full demo page](https://raw.githubusercontent.com/tkfka1/hkaiservice/main/index.html)
+- [Research notes behind the design](https://github.com/tkfka1/hkaiservice/tree/main/docs/research)

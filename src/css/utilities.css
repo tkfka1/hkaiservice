@@ -1,0 +1,36 @@
+/* hkaiservice layout utilities. Small on purpose: compose with components, do not build pages from utilities alone. */
+@layer hk.utilities {
+  .hk-stack { display: flex; flex-direction: column; gap: var(--hk-gap, var(--hk-space-4)); min-inline-size: 0; }
+  .hk-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hk-gap, var(--hk-space-2)); }
+  .hk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--hk-grid-min, 16rem)), 1fr));
+    gap: var(--hk-gap, var(--hk-space-4));
+  }
+  .hk-gap-1 { --hk-gap: var(--hk-space-1); }
+  .hk-gap-2 { --hk-gap: var(--hk-space-2); }
+  .hk-gap-3 { --hk-gap: var(--hk-space-3); }
+  .hk-gap-4 { --hk-gap: var(--hk-space-4); }
+  .hk-gap-6 { --hk-gap: var(--hk-space-6); }
+  .hk-gap-8 { --hk-gap: var(--hk-space-8); }
+  .hk-spacer { flex: 1; }
+
+  .hk-text-muted { color: var(--hk-color-fg-muted); }
+  .hk-text-ui { font: var(--hk-text-ui); }
+  .hk-text-caption { font: var(--hk-text-caption); }
+  .hk-num { font-variant-numeric: tabular-nums; }
+  .hk-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+  .hk-prose-width { max-inline-size: var(--hk-shell-prose-max); }
+
+  .hk-visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

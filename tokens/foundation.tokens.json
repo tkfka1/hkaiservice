@@ -1,0 +1,111 @@
+{
+  "$description": "Non-color foundations: type, space, radius, size, shadow, motion, layering, shell geometry.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Pretendard Variable", "Pretendard", "-apple-system", "BlinkMacSystemFont", "system-ui", "Roboto", "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "sans-serif"], "$description": "UI and reading text. Pretendard covers Hangul and Latin." },
+      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "D2Coding", "monospace"], "$description": "Code, keys, IDs." }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs":  { "$value": { "value": 0.75, "unit": "rem" },  "$description": "12px. Badges and metadata only." },
+      "sm":  { "$value": { "value": 0.875, "unit": "rem" }, "$description": "14px. Controls, sidebar, table cells." },
+      "md":  { "$value": { "value": 1, "unit": "rem" },     "$description": "16px. Body and chat text." },
+      "lg":  { "$value": { "value": 1.125, "unit": "rem" }, "$description": "18px. Section headings." },
+      "xl":  { "$value": { "value": 1.375, "unit": "rem" }, "$description": "22px. Page title." },
+      "2xl": { "$value": { "value": 1.75, "unit": "rem" },  "$description": "28px. Onboarding screens only." }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular":  { "$value": 400 },
+      "medium":   { "$value": 500, "$description": "Labels, buttons, nav." },
+      "semibold": { "$value": 600, "$description": "Headings. Hangul at 700 looks heavy; do not use bold." }
+    },
+    "line-height": {
+      "$type": "number",
+      "tight":  { "$value": 1.35, "$description": "Headings and single-line controls." },
+      "ui":     { "$value": 1.5,  "$description": "Compact UI text (14px)." },
+      "body":   { "$value": 1.7,  "$description": "Reading text and chat. Hangul needs more than Latin 1.5." }
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "$description": "Composite text styles. Emitted as CSS font shorthands: font: var(--hk-text-body).",
+    "display": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.2xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.tight}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Onboarding screens only. Never in dense app screens; empty states use text.heading." },
+    "title":   { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.tight}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Page title in main. One per view." },
+    "heading": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.lg}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.tight}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Section headings, dialog titles." },
+    "body":    { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.md}", "fontWeight": "{font.weight.regular}", "lineHeight": "{font.line-height.body}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Reading text and chat messages." },
+    "ui":      { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.sm}", "fontWeight": "{font.weight.regular}", "lineHeight": "{font.line-height.ui}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Controls, nav, tables, help text." },
+    "label":   { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.sm}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.ui}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Form labels, buttons, nav items." },
+    "caption": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.xs}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.ui}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Badges, timestamps. Never paragraphs." },
+    "code":    { "$value": { "fontFamily": "{font.family.mono}", "fontSize": "{font.size.sm}", "fontWeight": "{font.weight.regular}", "lineHeight": "{font.line-height.ui}", "letterSpacing": { "value": 0, "unit": "px" } }, "$description": "Code blocks and inline code." }
+  },
+  "space": {
+    "$type": "dimension",
+    "0":  { "$value": { "value": 0, "unit": "rem" } },
+    "1":  { "$value": { "value": 0.25, "unit": "rem" } },
+    "2":  { "$value": { "value": 0.5, "unit": "rem" } },
+    "3":  { "$value": { "value": 0.75, "unit": "rem" } },
+    "4":  { "$value": { "value": 1, "unit": "rem" } },
+    "5":  { "$value": { "value": 1.25, "unit": "rem" } },
+    "6":  { "$value": { "value": 1.5, "unit": "rem" } },
+    "8":  { "$value": { "value": 2, "unit": "rem" } },
+    "10": { "$value": { "value": 2.5, "unit": "rem" } },
+    "12": { "$value": { "value": 3, "unit": "rem" } },
+    "16": { "$value": { "value": 4, "unit": "rem" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm":   { "$value": { "value": 4, "unit": "px" },    "$description": "Badges, checkboxes, kbd." },
+    "md":   { "$value": { "value": 8, "unit": "px" },    "$description": "Buttons, inputs, nav items." },
+    "lg":   { "$value": { "value": 12, "unit": "px" },   "$description": "Cards, messages, composer." },
+    "xl":   { "$value": { "value": 16, "unit": "px" },   "$description": "Dialogs and bottom sheet." },
+    "full": { "$value": { "value": 9999, "unit": "px" }, "$description": "Avatars, switches, pills." }
+  },
+  "size": {
+    "$type": "dimension",
+    "control-sm": { "$value": { "value": 2, "unit": "rem" },    "$description": "32px. Dense toolbars on desktop only." },
+    "control-md": { "$value": { "value": 2.5, "unit": "rem" },  "$description": "40px. Default control height." },
+    "control-lg": { "$value": { "value": 2.75, "unit": "rem" }, "$description": "44px. Touch target; all controls on coarse pointers." },
+    "icon-sm":    { "$value": { "value": 1, "unit": "rem" } },
+    "icon-md":    { "$value": { "value": 1.25, "unit": "rem" } },
+    "avatar":     { "$value": { "value": 2, "unit": "rem" } }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "overlay": { "$value": [
+      { "color": "{color.shadow}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 8, "unit": "px" }, "blur": { "value": 24, "unit": "px" }, "spread": { "value": -4, "unit": "px" } },
+      { "color": "{color.shadow}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 2, "unit": "px" }, "blur": { "value": 6, "unit": "px" }, "spread": { "value": 0, "unit": "px" } }
+    ], "$description": "The only shadow. Drawers, dialogs, menus, toasts. Not for cards." }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 120, "unit": "ms" }, "$description": "Hover, press, color changes." },
+    "base": { "$value": { "value": 180, "unit": "ms" }, "$description": "Small surfaces: menus, toasts." },
+    "slow": { "$value": { "value": 260, "unit": "ms" }, "$description": "Drawer and bottom sheet travel." }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1],  "$description": "Elements that stay on screen." },
+    "enter":    { "$value": [0, 0, 0.2, 1],  "$description": "Elements entering (decelerate)." },
+    "exit":     { "$value": [0.4, 0, 1, 1],  "$description": "Elements leaving (accelerate)." }
+  },
+  "z": {
+    "$type": "number",
+    "sticky": { "$value": 10 },
+    "sheet":  { "$value": 20 },
+    "drawer": { "$value": 30 },
+    "dialog": { "$value": 40 },
+    "toast":  { "$value": 50 }
+  },
+  "shell": {
+    "$type": "dimension",
+    "sidebar-width": { "$value": { "value": 15, "unit": "rem" },   "$description": "240px left navigation." },
+    "chat-width":    { "$value": { "value": 22.5, "unit": "rem" }, "$description": "360px right chat pane (wide)." },
+    "chat-width-md": { "$value": { "value": 20, "unit": "rem" },   "$description": "320px chat pane at 900-1199px." },
+    "header-height": { "$value": { "value": 3.5, "unit": "rem" },  "$description": "56px pane headers." },
+    "main-min":      { "$value": { "value": 30, "unit": "rem" },   "$description": "480px minimum main width before panes collapse." },
+    "content-max":   { "$value": { "value": 60, "unit": "rem" },   "$description": "960px max width of page content inside main." },
+    "prose-max":     { "$value": { "value": 42, "unit": "rem" },   "$description": "Readable measure for long text." }
+  }
+}

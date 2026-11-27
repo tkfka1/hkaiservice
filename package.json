@@ -1,0 +1,71 @@
+{
+  "name": "hkaiservice",
+  "version": "0.1.0",
+  "description": "Korean-first base design system for AI services, written for AI coding agents. App shell: sidebar | main | chat.",
+  "license": "MIT",
+  "author": "tkfka1",
+  "homepage": "https://tkfka1.github.io/hkaiservice/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tkfka1/hkaiservice.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tkfka1/hkaiservice/issues"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css",
+    "ai",
+    "claude",
+    "agents",
+    "DESIGN.md",
+    "korean",
+    "app-shell",
+    "chat-ui"
+  ],
+  "type": "module",
+  "files": [
+    "index.html",
+    "dist",
+    "tokens",
+    "docs",
+    "examples",
+    "agents",
+    "skills",
+    "DESIGN.md",
+    "AGENTS.md",
+    "llms.txt"
+  ],
+  "style": "dist/hkaiservice.css",
+  "exports": {
+    ".": "./dist/hkaiservice.css",
+    "./css": "./dist/hkaiservice.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./hk.js": "./dist/hk.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "dist/hk.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:generated": "node scripts/build.mjs --check",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "lint:css": "stylelint \"src/css/**/*.css\" \"examples/**/*.css\"",
+    "lint:design": "design.md lint DESIGN.md",
+    "test": "npm run check:generated && npm run check:contrast && npm run lint:css && npm run lint:design",
+    "serve": "npx --yes http-server -p 4173 -c-1 .",
+    "test:e2e": "node scripts/e2e.mjs && node scripts/e2e-edge.mjs"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.4.0",
+    "playwright": "1.65.1",
+    "stylelint": "^16.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

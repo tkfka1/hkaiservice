@@ -1,0 +1,129 @@
+# Overlays
+
+Overlays float above the page: a dialog for a decision, a menu for actions on one object, a tooltip for the name of an icon button.
+
+## Use when / Don't use when
+
+- Dialog: the user must confirm or complete a short step before going on, such as deleting a workspace. For a message that needs no decision, use a banner or `HK.toast` ([feedback.md](feedback.md)). For a long form, use a page.
+- Menu: three or more actions for one object, opened from a button. For links to pages, use nav ([nav.md](nav.md)). For choosing a form value, use `.hk-select` ([form.md](form.md)).
+- Tooltip: repeats the visible name of an icon button. For explanations, use `.hk-help` ([form.md](form.md)).
+
+## Markup
+
+Source: `examples/settings.html`, `examples/components.html` and `index.html`.
+
+```html
+<button class="hk-btn hk-btn--danger" type="button" data-hk-dialog-open="delete-ws">워크스페이스 삭제</button>
+<dialog class="hk-dialog" id="delete-ws" aria-labelledby="dw-title" aria-describedby="dw-desc">
+  <form method="dialog">
+    <div class="hk-dialog__header">
+      <h2 class="hk-dialog__title" id="dw-title">워크스페이스를 삭제할까요?</h2>
+      <button class="hk-btn hk-btn--icon" value="cancel" aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="hk-dialog__body"><p id="dw-desc">「하경 컨설팅」의 프로젝트 12개와 모든 대화 기록이 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
+    <div class="hk-dialog__footer">
+      <button class="hk-btn" value="cancel" autofocus>취소</button>
+      <button class="hk-btn hk-btn--danger" value="delete">삭제</button>
+    </div>
+  </form>
+</dialog>
+```
+
+Dialog with a form (from `examples/components.html`). Close and cancel buttons need `formnovalidate` so `required` fields do not block them. `.hk-dialog__body` stacks its children with a 16px gap; plain `<p>` text in it is muted.
+
+```html
+<dialog class="hk-dialog" id="invite" aria-labelledby="invite-title">
+  <form method="dialog" id="invite-form">
+    <div class="hk-dialog__header">
+      <h2 class="hk-dialog__title" id="invite-title">팀원 초대</h2>
+      <button class="hk-btn hk-btn--icon" value="cancel" formnovalidate aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="hk-dialog__body">
+      <p>초대받은 사람은 메일의 링크로 7일 안에 참여할 수 있습니다.</p>
+      <div class="hk-field">
+        <label class="hk-label" for="invite-email">이메일</label>
+        <input class="hk-input" id="invite-email" name="email" type="email" required autocomplete="email">
+      </div>
+    </div>
+    <div class="hk-dialog__footer">
+      <button class="hk-btn" value="cancel" formnovalidate>취소</button>
+      <button class="hk-btn hk-btn--primary" value="invite">초대 보내기</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  const d = document.getElementById("invite");
+  d.addEventListener("close", () => {
+    if (d.returnValue === "invite") HK.toast("초대 메일을 보냈습니다.");
+    document.getElementById("invite-form").reset();
+  });
+</script>
+```
+
+If sending fails, keep the dialog open and show a `.hk-banner--danger` at the top of `.hk-dialog__body`.
+
+Place every `<dialog>` after `.hk-shell`, as a direct child of `<body>`. A dialog is its own view: it may have one primary button even if the page has one too. Destructive actions started from a menu still open a confirm dialog with a `.hk-btn--danger` action.
+
+```html
+<button class="hk-btn" type="button" popovertarget="demo-menu" aria-haspopup="menu" aria-expanded="false">메뉴 열기<svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+<div class="hk-menu" id="demo-menu" popover role="menu" aria-label="예시 메뉴">
+  <button class="hk-menu__item" type="button" role="menuitem"><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-copy"/></svg>복제</button>
+  <button class="hk-menu__item hk-menu__item--danger" type="button" role="menuitem" data-hk-dialog-open="delete-dialog">프로젝트 삭제</button>
+</div>
+```
+
+```html
+<button class="hk-btn hk-btn--icon" type="button" aria-label="검색" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+```
+
+## Variants and states
+
+- Dialog parts: `__header`, `__title`, `__body`, `__footer`. Width is at most 32rem. The body scrolls.
+- Close the dialog with a `<form method="dialog">` button. Its `value` becomes `dialog.returnValue`. Read it in the `close` event.
+- Menu: `.hk-menu__item--danger` for destructive items. A menu item can carry `data-hk-dialog-open`.
+- Tooltip: `data-hk-tooltip="text"` shows the text. An empty attribute shows `aria-label`. `hk.js` creates the `.hk-tooltip` element. Do not write it yourself.
+
+## Accessibility
+
+- Dialog: `hk.js` calls `showModal()`. The browser traps focus, makes the page inert, closes on Escape and returns focus to the button. `hk.js` also closes with `"cancel"` on a click on the backdrop. The handler is delegated, so dialogs added later work too.
+- Name the dialog with `aria-labelledby` and describe it with `aria-describedby`. Put `autofocus` on the safe button. In a destructive dialog that is "취소".
+- Dialog footer buttons repeat the action: "취소" and "삭제".
+- Menu: the invoker has `popovertarget` and `aria-haspopup="menu"`. `hk.js` keeps `aria-expanded` current, places the menu under the invoker (above it if there is no room) and moves focus to the first item.
+- Menu keys: ArrowDown and ArrowUp move with wrap, Home and End jump, Escape and outside click close (native popover), a click on an item closes it. One invoker per menu. Menus added after page load (new list rows) need `HK.initMenus(container)`.
+- Menu items are 32px, and 44px on touch.
+- Tooltip: shown after 400ms of hover, at once on keyboard focus-visible. Hidden on pointer out, blur and scroll. The element is `aria-hidden`, and it is only set up when the device supports hover. Touch users get no tooltip.
+- A tooltip is never the only name. The control needs `aria-label` or visible text.
+
+## Incorrect / Correct
+
+Generic dialog buttons:
+
+```html
+<button class="hk-btn" value="cancel">아니오</button>
+<button class="hk-btn hk-btn--danger" value="ok">확인</button>
+```
+
+```html
+<button class="hk-btn" value="cancel" autofocus>취소</button>
+<button class="hk-btn hk-btn--danger" value="delete">삭제</button>
+```
+
+Tooltip as the only label:
+
+```html
+<button class="hk-btn hk-btn--icon" type="button" data-hk-tooltip="검색"><svg class="hk-icon"><use href="#i-search"/></svg></button>
+```
+
+```html
+<button class="hk-btn hk-btn--icon" type="button" aria-label="검색" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+```
+
+Hand-made dialog instead of the native element:
+
+```html
+<div class="hk-dialog" role="dialog">...</div>
+```
+
+```html
+<dialog class="hk-dialog" id="d1" aria-labelledby="d1-title">...</dialog>
+```

@@ -1,0 +1,52 @@
+{
+  "$description": "Primitive palette (tier 1). Token authors only. Not emitted to CSS; UI code must use semantic tokens from color.*.",
+  "palette": {
+    "$type": "color",
+    "neutral": {
+      "0":    { "$value": { "colorSpace": "oklch", "components": [1, 0, 0] } },
+      "25":   { "$value": { "colorSpace": "oklch", "components": [0.985, 0.003, 260] } },
+      "50":   { "$value": { "colorSpace": "oklch", "components": [0.968, 0.005, 260] } },
+      "100":  { "$value": { "colorSpace": "oklch", "components": [0.945, 0.007, 260] } },
+      "200":  { "$value": { "colorSpace": "oklch", "components": [0.91, 0.009, 260] } },
+      "300":  { "$value": { "colorSpace": "oklch", "components": [0.865, 0.011, 260] } },
+      "400":  { "$value": { "colorSpace": "oklch", "components": [0.72, 0.014, 260] } },
+      "500":  { "$value": { "colorSpace": "oklch", "components": [0.545, 0.017, 260] } },
+      "600":  { "$value": { "colorSpace": "oklch", "components": [0.5, 0.019, 260] } },
+      "700":  { "$value": { "colorSpace": "oklch", "components": [0.4, 0.02, 261] } },
+      "800":  { "$value": { "colorSpace": "oklch", "components": [0.32, 0.019, 262] } },
+      "850":  { "$value": { "colorSpace": "oklch", "components": [0.27, 0.017, 262] } },
+      "900":  { "$value": { "colorSpace": "oklch", "components": [0.225, 0.015, 262] } },
+      "950":  { "$value": { "colorSpace": "oklch", "components": [0.19, 0.013, 262] } },
+      "1000": { "$value": { "colorSpace": "oklch", "components": [0.16, 0.012, 262] } }
+    },
+    "blue": {
+      "50":  { "$value": { "colorSpace": "oklch", "components": [0.97, 0.012, 255] } },
+      "100": { "$value": { "colorSpace": "oklch", "components": [0.935, 0.03, 255] } },
+      "300": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.085, 254] } },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.12, 253] } },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.15, 257] } },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.44, 0.135, 258] } },
+      "800": { "$value": { "colorSpace": "oklch", "components": [0.36, 0.1, 258] } },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.29, 0.07, 258] } }
+    },
+    "red": {
+      "50":  { "$value": { "colorSpace": "oklch", "components": [0.97, 0.012, 20] } },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.13, 22] } },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.52, 0.18, 27] } },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.46, 0.16, 27] } },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.3, 0.075, 25] } }
+    },
+    "green": {
+      "50":  { "$value": { "colorSpace": "oklch", "components": [0.965, 0.025, 150] } },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.77, 0.13, 152] } },
+      "600": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.115, 152] } },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.29, 0.05, 152] } }
+    },
+    "amber": {
+      "50":  { "$value": { "colorSpace": "oklch", "components": [0.975, 0.022, 85] } },
+      "400": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.13, 80] } },
+      "700": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.105, 65] } },
+      "900": { "$value": { "colorSpace": "oklch", "components": [0.31, 0.055, 70] } }
+    }
+  }
+}

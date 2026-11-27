@@ -1,0 +1,50 @@
+{
+  "$description": "Semantic colors, dark theme. Overrides color.* only; same names as the light theme.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas":   { "$value": "{palette.neutral.1000}" },
+      "surface":  { "$value": "{palette.neutral.950}" },
+      "sunken":   { "$value": "{palette.neutral.1000}" },
+      "muted":    { "$value": "{palette.neutral.850}" },
+      "emphasis": { "$value": "{palette.neutral.800}" },
+      "inverse":  { "$value": "{palette.neutral.100}" }
+    },
+    "fg": {
+      "default":  { "$value": "{palette.neutral.100}" },
+      "muted":    { "$value": "{palette.neutral.400}" },
+      "subtle":   { "$value": { "colorSpace": "oklch", "components": [0.66, 0.016, 260] } },
+      "disabled": { "$value": "{palette.neutral.600}" },
+      "inverse":  { "$value": "{palette.neutral.950}" },
+      "on-accent":{ "$value": "{palette.neutral.1000}" }
+    },
+    "border": {
+      "default":  { "$value": "{palette.neutral.800}" },
+      "strong":   { "$value": "{palette.neutral.500}" },
+      "focus":    { "$value": "{palette.blue.400}" }
+    },
+    "accent": {
+      "bg":        { "$value": "{palette.blue.400}" },
+      "bg-hover":  { "$value": "{palette.blue.300}" },
+      "fg":        { "$value": "{palette.blue.400}" },
+      "subtle":    { "$value": "{palette.blue.900}" },
+      "subtle-fg": { "$value": "{palette.blue.300}" }
+    },
+    "danger": {
+      "bg":        { "$value": "{palette.red.400}" },
+      "bg-hover":  { "$value": { "colorSpace": "oklch", "components": [0.8, 0.1, 22] } },
+      "fg":        { "$value": "{palette.red.400}" },
+      "subtle":    { "$value": "{palette.red.900}" }
+    },
+    "success": {
+      "fg":        { "$value": "{palette.green.400}" },
+      "subtle":    { "$value": "{palette.green.900}" }
+    },
+    "warning": {
+      "fg":        { "$value": "{palette.amber.400}" },
+      "subtle":    { "$value": "{palette.amber.900}" }
+    },
+    "scrim":       { "$value": { "colorSpace": "oklch", "components": [0.1, 0.01, 262], "alpha": 0.6 } },
+    "shadow":      { "$value": { "colorSpace": "oklch", "components": [0.1, 0.01, 262], "alpha": 0.5 } }
+  }
+}
