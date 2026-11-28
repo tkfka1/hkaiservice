@@ -1,6 +1,6 @@
 # hkaiservice
 
-AI 서비스용 기본 디자인 시스템입니다. 사람보다 **Claude 같은 AI 코딩 에이전트가 읽고 그대로 따르도록** 만들었습니다.
+AI 서비스용 기본 디자인 시스템입니다. 토스 같은 한국 앱 스타일(회색 바탕 위 흰 패널, 큰 글씨, 둥근 모서리, 선 없는 화면)을 따릅니다. 사람보다 **Claude 같은 AI 코딩 에이전트가 읽고 그대로 따르도록** 만들었습니다.
 
 - **앱 셸 하나로 시작합니다.** 데스크톱은 왼쪽 사이드바, 가운데 메인, 오른쪽 AI 채팅입니다. 모바일은 왼쪽 위 햄버거 메뉴, 메인, 아래쪽 채팅입니다.
 - **토큰만 씁니다.** 색, 간격, 글꼴, 모서리, 그림자, 모션이 모두 `--hk-*` CSS 변수입니다. 라이트/다크 테마와 WCAG AA 대비를 CI에서 검사합니다.
@@ -18,8 +18,8 @@ AI 서비스용 기본 디자인 시스템입니다. 사람보다 **Claude 같�
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hkaiservice.css">
-<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hk.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.2.0/dist/hkaiservice.css">
+<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.2.0/dist/hk.js" defer></script>
 ```
 
 그다음 [`examples/starter.html`](examples/starter.html)을 복사해서 `.hk-content` 안만 바꿉니다. 파일 안의 `../dist/` 경로는 위 CDN 주소나 설치 위치로 바꿉니다.
@@ -27,7 +27,7 @@ AI 서비스용 기본 디자인 시스템입니다. 사람보다 **Claude 같�
 npm 프로젝트에서는 GitHub에서 바로 설치합니다.
 
 ```sh
-npm install github:tkfka1/hkaiservice#v0.1.0
+npm install github:tkfka1/hkaiservice#v0.2.0
 ```
 
 ```js
@@ -64,8 +64,8 @@ import "hkaiservice/hk.js";    // 셸 동작 (드로어, 채팅 시트, 탭, 토
 
 | 모드 | 너비 | 사이드바 | 채팅 |
 | --- | --- | --- | --- |
-| wide | 1200px 이상 | 왼쪽 고정 240px (접기 가능) | 오른쪽 360px (닫기 가능) |
-| medium | 900–1199px | 햄버거로 여는 드로어 | 오른쪽 320px |
+| wide | 1200px 이상 | 왼쪽 고정 256px (접기 가능) | 오른쪽 384px 떠 있는 카드 (닫기 가능) |
+| medium | 900–1199px | 햄버거로 여는 드로어 | 오른쪽 336px |
 | compact | 900px 미만 | 햄버거로 여는 드로어 | 아래쪽 고정, 위로 펼침 |
 
 ## 개발

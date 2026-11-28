@@ -24,10 +24,16 @@
 
     function stop(label = "응답을 멈췄습니다") {
       clearInterval(timer);
+      clearTimeout(timer);
       timer = null;
       if (current) {
         current.removeAttribute("aria-busy");
-        if (label === "응답을 멈췄습니다") current.querySelector(".hk-msg__meta").textContent = "멈춤";
+        if (label === "응답을 멈췄습니다") {
+          const m = current.querySelector(".hk-msg__meta");
+          m.hidden = false;
+          m.textContent = "멈춤";
+          current.querySelector(".hk-typing")?.remove();
+        }
         current = null;
       }
       send.type = "submit";
@@ -41,10 +47,11 @@
       const msg = el("article", "hk-msg hk-msg--assistant");
       msg.setAttribute("aria-label", "어시스턴트 답변");
       msg.setAttribute("aria-busy", "true");
-      const meta = el("div", "hk-msg__meta", "작성 중");
+      const meta = el("div", "hk-msg__meta");
+      meta.hidden = true;
       const body = el("div", "hk-msg__body hk-prose");
+      body.innerHTML = '<span class="hk-typing" aria-hidden="true"><span></span><span></span><span></span></span>';
       const p = el("p");
-      body.append(p);
       msg.append(meta, body);
       log.append(msg);
       current = msg;
@@ -56,11 +63,14 @@
 
       const words = text.split(" ");
       let i = 0;
-      timer = setInterval(() => {
+      const tick = () => {
+        if (!p.isConnected) body.replaceChildren(p); // first token replaces the typing dots
         // Batch several words per tick instead of repainting per character.
         p.textContent = words.slice(0, (i += 2)).join(" ");
-        if (i >= words.length) { meta.textContent = ""; stop("답변을 완료했습니다"); }
-      }, 60);
+        if (i >= words.length) stop("답변을 완료했습니다");
+      };
+      // Simulate time to first token, then stream.
+      timer = setTimeout(() => { if (current === msg) timer = setInterval(tick, 60); }, 700);
     }
 
     function submit(text) {

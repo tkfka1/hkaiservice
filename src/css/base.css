@@ -2,10 +2,11 @@
 @layer hk.base {
   *, *::before, *::after { box-sizing: border-box; }
 
+  /* Root stays at the browser default (16px) so rem tokens keep their meaning; body text is set on body. */
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    font: var(--hk-text-body);
+    font-size: 100%;
     letter-spacing: 0;
     color: var(--hk-color-fg-default);
     background: var(--hk-color-bg-canvas);
@@ -17,14 +18,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body { margin: 0; min-block-size: 100dvh; }
+  body { margin: 0; min-block-size: 100dvh; font: var(--hk-text-body); }
 
-  h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: var(--hk-font-weight-semibold); text-wrap: balance; }
+  h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: var(--hk-font-weight-bold); text-wrap: balance; }
   h1 { font: var(--hk-text-title); }
   h2 { font: var(--hk-text-heading); }
-  h3, h4, h5, h6 { font: var(--hk-text-label); font-size: var(--hk-font-size-md); }
+  h3, h4, h5, h6 { font: var(--hk-text-label); font-size: var(--hk-font-size-md); font-weight: var(--hk-font-weight-bold); }
   p, ul, ol, dl, figure, blockquote, pre { margin: 0; }
-  p { text-wrap: pretty; }
 
   a { color: var(--hk-color-accent-fg); text-underline-offset: 0.2em; }
   a:hover { text-decoration-thickness: 2px; }
@@ -46,7 +46,6 @@
   :focus-visible {
     outline: 2px solid var(--hk-color-border-focus);
     outline-offset: 2px;
-    border-radius: var(--hk-radius-sm);
   }
 
   [hidden] { display: none !important; }

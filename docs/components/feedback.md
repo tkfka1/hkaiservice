@@ -50,11 +50,13 @@ const remove = HK.toast("저장 중", { duration: 8000, closeLabel: "닫기" });
 
 ## Variants and states
 
-- Badge: default, `--accent`, `--success`, `--warning`, `--danger`. `.hk-badge__dot` adds a dot.
-- Banner: `--info`, `--success`, `--warning`, `--danger`, or no modifier. Parts: `__body`, `__title`.
-- Toast options: `duration` in ms (default 5000), `closeLabel` (default "닫기"). It returns a function that removes the toast.
-- Avatar: `.hk-avatar--sm` (24px) instead of 32px. It may contain an `<img>`.
-- Empty: parts are a direct-child icon, `__title`, `__desc` and `__actions`. Say what will appear here and offer one action.
+- Badge: default (gray fill, muted text), `--accent`, `--success`, `--warning`, `--danger` (each a subtle tint with colored text). 24px tall, 8px radius, 13px text at weight 600, no border. `.hk-badge__dot` adds a 6px dot.
+- Banner: `--info`, `--success`, `--warning`, `--danger`, or no modifier. No border, 20px radius, 16px 20px padding. With no modifier it is white; each modifier fills it with the subtle tint and colors the icon. Parts: `__body`, `__title` (17px, weight 600). A banner is its own container, so it can sit directly on the canvas.
+- Toast: a dark pill (`--hk-color-bg-inverse`) with a 20px radius, 17px text at weight 600 and the overlay shadow. Options: `duration` in ms (default 5000), `closeLabel` (default "닫기"). It returns a function that removes the toast.
+- Avatar: a 40px circle with an accent-subtle fill. `.hk-avatar--sm` is 28px. It may contain an `<img>`.
+- Kbd: gray fill, 8px radius, small monospace text.
+- Skeleton: gray bars (1em tall, 8px radius) that pulse. Spinner: 18px ring, gray with an accent arc.
+- Empty: parts are a direct-child icon (in a 56px gray circle), `__title` (heading type), `__desc` (17px, muted, at most 26rem wide) and `__actions`. It has 48px of vertical padding. Say what will appear here and offer one action. Add `.hk-panel` to the same element (`<div class="hk-empty hk-panel">`) to give a page-level empty state its white surface, as the history tab in `index.html` does.
 
 ## Accessibility
 
@@ -63,7 +65,7 @@ const remove = HK.toast("저장 중", { duration: 8000, closeLabel: "닫기" });
 - `HK.toast` appends to one region with `role="status"` and `aria-live="polite"`. Text is inserted as plain text, not HTML. The timer pauses on hover and focus. The close button has an `aria-label` and is 44px on touch. Below 900px the region moves to the top.
 - Toasts have no action button. Do not put the only way to recover in a toast.
 - Hide a skeleton with `aria-hidden="true"` and say what loads in text, for example with a spinner and a sentence.
-- Skeleton animation stops and the spinner slows under `prefers-reduced-motion`.
+- Skeleton and spinner animations stop under `prefers-reduced-motion`.
 - Avatar is decorative. The person's name must appear in text next to it.
 - Use `<kbd>` for each key. For other announcements, call `HK.announce(text)`.
 
@@ -101,6 +103,6 @@ Spinner with no text:
 
 ## Empty state rules
 
-- The empty state replaces the content of its section; keep the section heading above it.
-- Its title is one heading level below the enclosing heading (`<h2>` under the page `<h1>`, `<h3>` inside an `<h2>` section).
+- The empty state replaces the content of its section. Inside a panel, keep the panel title above it. On a page with no panel around it, use `.hk-empty.hk-panel`.
+- Its title is one heading level below the enclosing heading (`<h2>` under the page `<h1>`, `<h3>` inside a panel with an `<h2>` title). When the empty state is the whole section (`.hk-empty.hk-panel`), the title is the section's `<h2>`.
 - Its action is a default `.hk-btn`, not primary, even when it repeats the page header's primary action.

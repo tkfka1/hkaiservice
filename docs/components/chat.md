@@ -4,7 +4,7 @@ Chat components make up the conversation in the assistant pane: messages, format
 
 ## Use when / Don't use when
 
-Use inside `.hk-chat` (the right pane, or the bottom sheet below 900px) for everything the assistant says and the user types.
+Use inside `.hk-chat` (the right pane, or the bottom sheet below 900px) for everything the assistant says and the user types. The pane is a floating white card (24px radius, 384px wide, 336px between 900px and 1199px, inset 12px from the top, right and bottom edges). Content inside it needs no panel.
 
 Don't use when:
 
@@ -41,7 +41,8 @@ Source: `index.html` and `examples/components.html`. Wrap the log in `.hk-chat` 
     </div>
   </article>
   <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변" aria-busy="true">
-    <div class="hk-msg__meta">작성 중</div><div class="hk-msg__body hk-prose"><p>일정 충돌이 있는지 확인하고 있습니다</p></div></article>
+    <div class="hk-msg__body"><span class="hk-typing" aria-hidden="true"><span></span><span></span><span></span></span></div></article>
+<!-- Before the first token: three dots (.hk-typing). Replace them with the text when it starts; while streaming, a pulsing dot follows the last block. -->
   <article class="hk-msg hk-msg--assistant hk-msg--error" aria-label="오류">
     <div class="hk-msg__body">응답을 받지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.</div>
     <div class="hk-msg__actions"><button class="hk-btn hk-btn--ghost hk-btn--sm" type="button"><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-refresh"/></svg>다시 시도</button></div></article>
@@ -67,11 +68,14 @@ HK.announce("답변을 작성하고 있습니다"); // once at start, once at th
 
 ## Variants and states
 
-- `.hk-msg--user`: right-aligned accent bubble. `--assistant`: no bubble, reads like a document. `--error` is added to an assistant message and colors the body with the danger text color.
-- `aria-busy="true"` on a `.hk-msg` shows a blinking caret after the last child of the body. Remove the attribute when the answer ends. Update text in batches, not per character.
-- `.hk-tool[data-status]`: `pending` (warning icon, approval buttons), `running` (spinner, add `open`), `success` (success icon), `error` (danger border and icon).
+- `.hk-msg--user`: right-aligned blue bubble (`--hk-color-accent-bg`) with white text, a 20px radius (8px on the bottom corner at the inline end), at most 85% of the pane width. `--assistant`: no bubble, reads like a document. `--error` is added to an assistant message and gives the body a danger-subtle fill, danger text and a 20px radius.
+- `aria-busy="true"` on a `.hk-msg` shows a pulsing accent dot after the last child of the body. Remove the attribute when the answer ends. Update text in batches, not per character.
+- `.hk-tool[data-status]`: a 12px-radius gray box with no border. `pending` (warning-subtle fill, warning icon, approval buttons), `running` (spinner, add `open`), `success` (success-colored icon), `error` (danger-subtle fill, danger icon and name).
 - `.hk-msg__meta` (small status line), `.hk-msg__actions` (small icon buttons), `.hk-msg__status` (spinner plus text).
-- `.hk-prose` styles headings, lists, quotes, inline code and tables. `.hk-code__header` holds the language and a copy button. `.hk-chip[aria-pressed="true"]` shows a selected filter.
+- `.hk-prose` styles headings, lists, quotes, inline code and tables. Table rows are separated by hairlines and the header text is muted, with no fill. `.hk-code` is a gray block (12px radius, no border); `.hk-code__header` holds the language and a copy button.
+- `.hk-cite` is a 22px accent-subtle circle with a bold number. It turns solid blue with white text on hover. In `.hk-sources`, the number is bold accent text and a row gets a gray fill on hover.
+- `.hk-chip` is a gray pill (36px tall, label type at weight 500, no border). `.hk-chip[aria-pressed="true"]` shows a selected filter with an accent-subtle fill and weight 600.
+- `.hk-composer` is a gray field with a 24px radius and no resting border. On focus it gets a 2px blue border and a white fill.
 
 ## Accessibility
 
@@ -79,7 +83,7 @@ HK.announce("답변을 작성하고 있습니다"); // once at start, once at th
 - `HK.announce(text)` writes to a hidden polite live region. Call it when streaming starts and ends, not per token.
 - `data-hk-composer-input`: Enter submits through `form.requestSubmit()`. Shift+Enter inserts a newline. Enter during Korean IME composition (`isComposing` or `keyCode 229`) is ignored, so a syllable never sends early. It also resizes the textarea where `field-sizing` is unsupported and on form reset.
 - `HK.expandSheet()` opens the conversation sheet below 900px and scrolls to the end. Elsewhere it does nothing. `HK.collapseSheet()` closes it. Escape collapses it when focus is inside the chat.
-- Touch: composer icon buttons and chips grow to 44px. `.hk-tool` summaries stay 32px.
+- Touch: composer icon buttons (36px) and chips (36px) grow to 44px. `.hk-tool` summaries are 44px at all times.
 - A tool step shows status by icon and name, not only color. The summary toggles with Enter and Space.
 - Citations are links with `aria-label="출처 1"`, and the `.hk-sources` list uses the same ids. Add `role="group"` to named chip rows.
 - Copy buttons, regenerate and stop are yours to wire. `hk.js` only provides the behaviors above. `examples/demo-chat.js` shows one wiring and is demo-only.
@@ -100,7 +104,7 @@ Citation as plain text, status by color only:
 
 ```html
 <p>매출은 26% 줄었습니다[1]</p>
-<details class="hk-tool" style="border-color: red"><summary>실패</summary></details>
+<details class="hk-tool" style="background: #fdecee"><summary>실패</summary></details>
 ```
 
 ```html

@@ -12,6 +12,7 @@ Don't use when:
 - The user turns a setting on or off. Use `.hk-switch` ([form.md](form.md)).
 - The user switches between views. Use tabs ([tabs.md](tabs.md)).
 - The user picks a suggestion or filter. Use `.hk-chip` ([chat.md](chat.md)).
+- You want an outlined button. There is none. The default button is a gray filled shape; low-emphasis actions use `--ghost`.
 
 ## Markup
 
@@ -31,31 +32,52 @@ Source: `examples/components.html`. Icons come from the inline sprite in `exampl
 <button class="hk-btn hk-btn--danger" type="button" data-hk-dialog-open="delete-ws">워크스페이스 삭제</button>
 ```
 
+`--lg` is defined in the CSS but no example page uses it:
+
+```html
+<button class="hk-btn hk-btn--primary hk-btn--lg" type="button">시작하기</button>
+```
+
 ## Variants and states
 
 | Class or attribute | Effect |
 | --- | --- |
-| `.hk-btn` | Default. Surface fill, strong border. |
-| `--primary` | Accent fill. One per view. |
-| `--danger` | Destructive action. |
-| `--ghost` | No fill, no border. Low-emphasis actions. |
-| `--sm` | 32px tall instead of 40px. |
-| `--icon` | Square, no border, muted icon. Needs `aria-label`. Combines with `--sm` and `--primary`. |
+| `.hk-btn` | Default. Gray fill (`--hk-color-bg-control`), no border, 12px radius, 44px tall, label type (15px, weight 600). Hover and press use the darker emphasis fill. |
+| `--primary` | Accent blue fill, white text. One per view. |
+| `--danger` | Red fill, white text. Destructive action. |
+| `--ghost` | No fill, no border, muted text. A gray fill appears on hover. Low-emphasis actions. |
+| `--sm` | 36px tall, 8px radius, 12px side padding. |
+| `--lg` | 52px tall, 17px text, 24px side padding. |
+| `--icon` | Circle, 44px wide, no fill, muted icon, gray fill on hover. Needs `aria-label`. Combines with `--sm` (36px circle) and `--primary` (blue circle). |
 | `--block` | Full width. |
-| `disabled`, `aria-disabled="true"` | Muted fill and text. No hover. |
-| `aria-pressed="true"` | Emphasis fill. For toggle buttons. |
+| `disabled`, `aria-disabled="true"` | Gray fill and disabled text color. No hover. |
+| `aria-pressed="true"` | Accent-subtle fill with accent text. For toggle buttons. |
 | `aria-busy="true"` | Hides the label, shows a spinner, blocks pointer input. |
+
+A pressed button scales to 98% for 120ms. Buttons never have a resting border or shadow.
+
+`.hk-btn--danger-subtle` (red text on a light red fill) starts a destructive action from a page. The final confirm button inside the dialog is `.hk-btn--danger`.
 
 ## Accessibility
 
 - Use `<button>`. Enter and Space work natively. Add `type="button"` unless the button submits a form.
 - Focus shows a 2px ring from `base.css`. Do not remove it.
-- Height is 40px (`--hk-size-control-md`), 32px for `--sm`. On `(pointer: coarse)` both become 44px, and `--icon` becomes 44px wide.
+- Height is 44px (`--hk-size-control-md`), 36px for `--sm`, 52px for `--lg`. On `(pointer: coarse)` `--sm` becomes 44px, and `--icon.--sm` becomes 44px wide.
 - Icon-only buttons need `aria-label`. Add `data-hk-tooltip` to show the same text on hover and keyboard focus. `hk.js` reads the label when the attribute is empty.
 - `aria-busy` blocks the pointer only. Keyboard activation still works, so ignore repeat clicks in your handler.
 - `hk.js` listens for clicks on `data-hk-dialog-open="<dialog id>"` and calls `showModal()`. It also handles `data-hk-action` values `nav-toggle`, `nav-close`, `chat-toggle`, `sheet-toggle`, `chat-jump` and `theme-toggle`.
 
 ## Incorrect / Correct
+
+Outlined button (there is no `--outline`, and a border breaks the filled look):
+
+```html
+<button class="hk-btn hk-btn--outline" type="button" style="border: 1px solid #ccc">내보내기</button>
+```
+
+```html
+<button class="hk-btn" type="button">내보내기</button>
+```
 
 Icon button without a name:
 

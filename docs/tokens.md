@@ -9,26 +9,27 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | --- | --- | --- | --- |
 | `--hk-font-family-sans` | fontFamily | `"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | UI and reading text. Pretendard covers Hangul and Latin. |
 | `--hk-font-family-mono` | fontFamily | `ui-monospace, SFMono-Regular, Menlo, Consolas, D2Coding, monospace` | Code, keys, IDs. |
-| `--hk-font-size-xs` | dimension | `0.75rem` | 12px. Badges and metadata only. |
-| `--hk-font-size-sm` | dimension | `0.875rem` | 14px. Controls, sidebar, table cells. |
-| `--hk-font-size-md` | dimension | `1rem` | 16px. Body and chat text. |
-| `--hk-font-size-lg` | dimension | `1.125rem` | 18px. Section headings. |
-| `--hk-font-size-xl` | dimension | `1.375rem` | 22px. Page title. |
-| `--hk-font-size-2xl` | dimension | `1.75rem` | 28px. Onboarding screens only. |
+| `--hk-font-size-xs` | dimension | `0.8125rem` | 13px. Badges, timestamps, captions. |
+| `--hk-font-size-sm` | dimension | `0.9375rem` | 15px. Controls, nav, tables, help text. |
+| `--hk-font-size-md` | dimension | `1.0625rem` | 17px. Body and chat text. |
+| `--hk-font-size-lg` | dimension | `1.25rem` | 20px. Section and panel headings, dialog titles. |
+| `--hk-font-size-xl` | dimension | `1.625rem` | 26px. Page title. |
+| `--hk-font-size-2xl` | dimension | `2rem` | 32px. Onboarding screens only. |
 | `--hk-font-weight-regular` | fontWeight | `400` |  |
-| `--hk-font-weight-medium` | fontWeight | `500` | Labels, buttons, nav. |
-| `--hk-font-weight-semibold` | fontWeight | `600` | Headings. Hangul at 700 looks heavy; do not use bold. |
+| `--hk-font-weight-medium` | fontWeight | `500` | Nav items, table headers. |
+| `--hk-font-weight-semibold` | fontWeight | `600` | Buttons, labels, card titles. |
+| `--hk-font-weight-bold` | fontWeight | `700` | Page titles, section headings, key numbers. |
 | `--hk-font-line-height-tight` | number | `1.35` | Headings and single-line controls. |
-| `--hk-font-line-height-ui` | number | `1.5` | Compact UI text (14px). |
-| `--hk-font-line-height-body` | number | `1.7` | Reading text and chat. Hangul needs more than Latin 1.5. |
-| `--hk-text-display` | typography | `600 1.75rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Onboarding screens only. Never in dense app screens; empty states use text.heading. |
-| `--hk-text-title` | typography | `600 1.375rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Page title in main. One per view. |
-| `--hk-text-heading` | typography | `600 1.125rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Section headings, dialog titles. |
-| `--hk-text-body` | typography | `400 1rem/1.7 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Reading text and chat messages. |
-| `--hk-text-ui` | typography | `400 0.875rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Controls, nav, tables, help text. |
-| `--hk-text-label` | typography | `500 0.875rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Form labels, buttons, nav items. |
-| `--hk-text-caption` | typography | `500 0.75rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Badges, timestamps. Never paragraphs. |
-| `--hk-text-code` | typography | `400 0.875rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, D2Coding, monospace` | Code blocks and inline code. |
+| `--hk-font-line-height-ui` | number | `1.5` | UI text (15px). |
+| `--hk-font-line-height-body` | number | `1.65` | Reading text and chat. |
+| `--hk-text-display` | typography | `700 2rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Onboarding screens only. |
+| `--hk-text-title` | typography | `700 1.625rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Page title. One per view. |
+| `--hk-text-heading` | typography | `700 1.25rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Panel and section headings, dialog titles, empty-state titles. |
+| `--hk-text-body` | typography | `400 1.0625rem/1.65 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Reading text and chat messages. |
+| `--hk-text-ui` | typography | `400 0.9375rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Controls, nav, tables, help text. |
+| `--hk-text-label` | typography | `600 0.9375rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Form labels, buttons, card titles. |
+| `--hk-text-caption` | typography | `500 0.8125rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Badges, timestamps. Never paragraphs. |
+| `--hk-text-code` | typography | `400 0.9375rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, D2Coding, monospace` | Code blocks and inline code. |
 | `--hk-space-0` | dimension | `0` |  |
 | `--hk-space-1` | dimension | `0.25rem` |  |
 | `--hk-space-2` | dimension | `0.5rem` |  |
@@ -40,18 +41,18 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-space-10` | dimension | `2.5rem` |  |
 | `--hk-space-12` | dimension | `3rem` |  |
 | `--hk-space-16` | dimension | `4rem` |  |
-| `--hk-radius-sm` | dimension | `4px` | Badges, checkboxes, kbd. |
-| `--hk-radius-md` | dimension | `8px` | Buttons, inputs, nav items. |
-| `--hk-radius-lg` | dimension | `12px` | Cards, messages, composer. |
-| `--hk-radius-xl` | dimension | `16px` | Dialogs and bottom sheet. |
-| `--hk-radius-full` | dimension | `9999px` | Avatars, switches, pills. |
-| `--hk-size-control-sm` | dimension | `2rem` | 32px. Dense toolbars on desktop only. |
-| `--hk-size-control-md` | dimension | `2.5rem` | 40px. Default control height. |
-| `--hk-size-control-lg` | dimension | `2.75rem` | 44px. Touch target; all controls on coarse pointers. |
+| `--hk-radius-sm` | dimension | `8px` | Badges, checkboxes, segmented tabs, small marks. |
+| `--hk-radius-md` | dimension | `12px` | Buttons, inputs, nav items, menu items, banners. |
+| `--hk-radius-lg` | dimension | `20px` | Panels, cards, messages, code blocks. |
+| `--hk-radius-xl` | dimension | `24px` | Chat pane, composer, dialogs, bottom sheet. |
+| `--hk-radius-full` | dimension | `9999px` | Icon buttons, avatars, switches, chips. |
+| `--hk-size-control-sm` | dimension | `2.25rem` | 36px. Compact buttons inside panels and toolbars. |
+| `--hk-size-control-md` | dimension | `2.75rem` | 44px. Default control height; already a touch target. |
+| `--hk-size-control-lg` | dimension | `3.25rem` | 52px. Prominent actions and mobile primary buttons. |
 | `--hk-size-icon-sm` | dimension | `1rem` |  |
-| `--hk-size-icon-md` | dimension | `1.25rem` |  |
-| `--hk-size-avatar` | dimension | `2rem` |  |
-| `--hk-shadow-overlay` | shadow | `0 8px 24px -4px oklch(16% 0.012 262 / 0.12), 0 2px 6px 0 oklch(16% 0.012 262 / 0.12)` (dark differs) | The only shadow. Drawers, dialogs, menus, toasts. Not for cards. |
+| `--hk-size-icon-md` | dimension | `1.375rem` |  |
+| `--hk-size-avatar` | dimension | `2.5rem` |  |
+| `--hk-shadow-overlay` | shadow | `0 8px 32px -4px oklch(23.74% 0.0195 258.35 / 0.1), 0 2px 8px 0 oklch(23.74% 0.0195 258.35 / 0.1)` (dark differs) | The only shadow. Bottom sheet, drawer, dialogs, menus, toasts. Not for panels or cards. |
 | `--hk-duration-fast` | duration | `120ms` | Hover, press, color changes. |
 | `--hk-duration-base` | duration | `180ms` | Small surfaces: menus, toasts. |
 | `--hk-duration-slow` | duration | `260ms` | Drawer and bottom sheet travel. |
@@ -63,43 +64,48 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-z-drawer` | number | `30` |  |
 | `--hk-z-dialog` | number | `40` |  |
 | `--hk-z-toast` | number | `50` |  |
-| `--hk-shell-sidebar-width` | dimension | `15rem` | 240px left navigation. |
-| `--hk-shell-chat-width` | dimension | `22.5rem` | 360px right chat pane (wide). |
-| `--hk-shell-chat-width-md` | dimension | `20rem` | 320px chat pane at 900-1199px. |
-| `--hk-shell-header-height` | dimension | `3.5rem` | 56px pane headers. |
-| `--hk-shell-main-min` | dimension | `30rem` | 480px minimum main width before panes collapse. |
+| `--hk-shell-sidebar-width` | dimension | `16rem` | 256px left navigation. |
+| `--hk-shell-chat-width` | dimension | `24rem` | 384px right chat pane (wide), including its 12px outer gap. |
+| `--hk-shell-chat-width-md` | dimension | `21rem` | 336px chat pane at 900-1199px. |
+| `--hk-shell-header-height` | dimension | `4rem` | 64px pane headers. |
+| `--hk-shell-main-min` | dimension | `35rem` | 560px minimum main width before panes collapse. |
 | `--hk-shell-content-max` | dimension | `60rem` | 960px max width of page content inside main. |
 | `--hk-shell-prose-max` | dimension | `42rem` | Readable measure for long text. |
-| `--hk-color-bg-canvas` | color | #F9FAFC / #0A0D13 | App background behind the panes. |
-| `--hk-color-bg-surface` | color | #FFFFFF / #11141A | Main pane, cards, inputs, dialogs. |
-| `--hk-color-bg-sunken` | color | #F2F4F8 / #0A0D13 | Sidebar and chat pane background. |
-| `--hk-color-bg-muted` | color | #EAEDF2 / #22272F | Hover fill, assistant message, code block. |
-| `--hk-color-bg-emphasis` | color | #DEE1E7 / #2E333D | Pressed or selected fill. |
-| `--hk-color-bg-inverse` | color | #181C23 / #EAEDF2 | Tooltip and toast background. |
-| `--hk-color-fg-default` | color | #181C23 / #EAEDF2 | Body text and headings. |
-| `--hk-color-fg-muted` | color | #5D646E / #A0A5AE | Secondary text: help text, metadata. |
-| `--hk-color-fg-subtle` | color | #6A707A / #8D939C | Placeholders and timestamps. Never body copy. |
-| `--hk-color-fg-disabled` | color | #A0A5AE / #5D646E | Disabled control text. Exempt from contrast rules. |
-| `--hk-color-fg-inverse` | color | #FFFFFF / #11141A | Text on bg.inverse. |
-| `--hk-color-fg-on-accent` | color | #FFFFFF / #0A0D13 | Text and icons on accent.bg. |
-| `--hk-color-border-default` | color | #DEE1E7 / #2E333D | Dividers and pane edges. Never the only boundary of an input. |
-| `--hk-color-border-strong` | color | #6A707A / #6A707A | Input, checkbox and switch boundaries (3:1 non-text contrast). |
-| `--hk-color-border-focus` | color | #2061B6 / #72AFF5 | 2px focus ring. |
-| `--hk-color-accent-bg` | color | #2061B6 / #72AFF5 | Primary button fill. One primary action per view. |
-| `--hk-color-accent-bg-hover` | color | #1B509B / #9EC8FB | Primary button hover. |
-| `--hk-color-accent-fg` | color | #2061B6 / #72AFF5 | Links and accent text. |
-| `--hk-color-accent-subtle` | color | #DDEBFE / #132B4D | Selected nav item, user message bubble. |
-| `--hk-color-accent-subtle-fg` | color | #1B509B / #9EC8FB | Text on accent.subtle. |
-| `--hk-color-danger-bg` | color | #BA2B28 / #F28885 | Destructive button fill. |
-| `--hk-color-danger-bg-hover` | color | #9E2320 / #F8A4A1 | Destructive button hover. |
-| `--hk-color-danger-fg` | color | #BA2B28 / #F28885 | Error text and icons. |
-| `--hk-color-danger-subtle` | color | #FDF2F2 / #4D1C1A | Error banner and badge fill. |
-| `--hk-color-success-fg` | color | #217541 / #6ECC8A | Success text and icons. |
-| `--hk-color-success-subtle` | color | #E8F9EB / #16321F | Success banner and badge fill. |
-| `--hk-color-warning-fg` | color | #8B5511 / #F0BA59 | Warning text and icons. |
-| `--hk-color-warning-subtle` | color | #FEF6E7 / #422B0D | Warning banner and badge fill. |
-| `--hk-color-scrim` | color | #0A0D1373 / #02030699 | Backdrop behind drawers and dialogs. |
-| `--hk-color-shadow` | color | #0A0D131F / #02030680 | Shadow color for overlays. |
+| `--hk-shell-gap` | dimension | `0.75rem` | 12px gap around the floating chat pane. |
+| `--hk-color-bg-canvas` | color | #F2F4F6 / #101114 | App background: sidebar, main pane, page area. Panels sit on it. |
+| `--hk-color-bg-surface` | color | #FFFFFF / #1B1C21 | Panels, cards, chat pane, dialogs, menus. |
+| `--hk-color-bg-sunken` | color | #F2F4F6 / #26272D | Recessed areas inside a surface: code blocks, tool calls. |
+| `--hk-color-bg-field` | color | #F2F4F6 / #26272D | Filled inputs, select, composer on a surface. |
+| `--hk-color-bg-control` | color | #E9ECEF / #2E2F36 | Default button and chip fill. Visible on canvas and surface. |
+| `--hk-color-bg-muted` | color | #E9ECEF / #2E2F36 | Hover fill for rows and nav items. |
+| `--hk-color-bg-emphasis` | color | #DCE0E5 / #3A3B43 | Pressed fill, switch track, default button hover. |
+| `--hk-color-bg-inverse` | color | #191F28 / #E9ECEF | Tooltip and toast background. |
+| `--hk-color-bg-raised` | color | #FFFFFF / #3A3B43 | Selected segment and selected nav item: one step lighter than the surface it sits on. |
+| `--hk-color-fg-default` | color | #191F28 / #ECEEF1 | Body text and headings. |
+| `--hk-color-fg-muted` | color | #4E5968 / #AEB5BF | Secondary text: help, metadata, unselected tabs. |
+| `--hk-color-fg-subtle` | color | #626C7A / #8E96A1 | Placeholders and timestamps. Never body copy. |
+| `--hk-color-fg-disabled` | color | #A3ABB5 / #626C7A | Disabled control text. Exempt from contrast rules. |
+| `--hk-color-fg-inverse` | color | #FFFFFF / #191F28 | Text on bg.inverse. |
+| `--hk-color-fg-on-accent` | color | #FFFFFF / #FFFFFF | Text and icons on accent.bg and danger.bg. |
+| `--hk-color-border-default` | color | #E9ECEF / #2E3037 | Hairline dividers inside panels (table rows). Use sparingly. |
+| `--hk-color-border-strong` | color | #7F8894 / #8E96A1 | Checkbox and radio boundaries. |
+| `--hk-color-border-focus` | color | #1E6CE6 / #6AA5FA | 2px focus ring and focused field border. |
+| `--hk-color-accent-bg` | color | #1E6CE6 / #1E6CE6 | Primary button fill, user message bubble. One primary action per view. |
+| `--hk-color-accent-bg-hover` | color | #1B64DA / #1B64DA | Primary hover. |
+| `--hk-color-accent-bg-active` | color | #1957C2 / #1957C2 | Primary pressed. |
+| `--hk-color-accent-fg` | color | #1957C2 / #6AA5FA | Links and accent text on canvas or surface. |
+| `--hk-color-accent-subtle` | color | #E8F1FE / #1C2B44 | Selected chip, info banner, accent badge. |
+| `--hk-color-accent-subtle-fg` | color | #1957C2 / #8DBAFB | Text on accent.subtle. |
+| `--hk-color-danger-bg` | color | #D9303E / #D9303E | Destructive button fill. |
+| `--hk-color-danger-bg-hover` | color | #C02633 / #C02633 | Destructive hover. |
+| `--hk-color-danger-fg` | color | #C02633 / #FF6B75 | Error text and icons. |
+| `--hk-color-danger-subtle` | color | #FDECEE / #3A2121 | Error banner, badge, failed tool call. |
+| `--hk-color-success-fg` | color | #077A47 / #4ACB8A | Success text and icons. |
+| `--hk-color-success-subtle` | color | #E6F6EE / #1C2E22 | Success banner and badge. |
+| `--hk-color-warning-fg` | color | #A65F00 / #F7B547 | Warning text and icons. |
+| `--hk-color-warning-subtle` | color | #FFF4E0 / #332A1A | Warning banner and badge. |
+| `--hk-color-scrim` | color | #191F2866 / #02030699 | Backdrop behind drawers and dialogs. |
+| `--hk-color-shadow` | color | #191F281A / #00000180 | Shadow color for overlays. |
 
 ## Component custom properties
 

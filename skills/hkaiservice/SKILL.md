@@ -39,7 +39,7 @@ Paths below are relative to the hkaiservice package root (`node_modules/hkaiserv
 - Shell: `.hk-sidebar` (navigation only) | `<main class="hk-main">` (content in `.hk-content`) | `<aside class="hk-chat">` (assistant only). No top navbar, footer, floating chat button or second chat surface.
 - Tokens only: `var(--hk-*)` for color, spacing, type, radius, shadow, motion. Typography via `font: var(--hk-text-body)` and friends.
 - One `.hk-btn--primary` per view. Destructive actions use `.hk-btn--danger` and a confirm dialog.
-- Data goes in `.hk-list` or `.hk-table`, not grids of cards. Never nest cards.
+- Page = page header on the gray canvas, then one white `.hk-panel` per section. Fields, lists and tables go inside panels. Never nest panels or cards. Data goes in `.hk-list` or `.hk-table`.
 - Icons: inline SVG `.hk-icon` with `aria-hidden="true"`; icon-only buttons have `aria-label`. No emoji.
 - Streaming replies: `aria-busy="true"` on the message, `HK.announce()` at start and end only, Send becomes Stop.
 - Korean: 합니다체, labels that name the action (「변경 사항 저장」), errors say what failed and what to do next.

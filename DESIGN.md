@@ -4,108 +4,112 @@ version: alpha
 name: hkaiservice
 description: Calm, dense, Korean-first UI for AI-assisted services. App shell is sidebar | main | chat.
 colors:
-  primary: "#2061B6"
+  primary: "#1E6CE6"
   on-primary: "#FFFFFF"
-  neutral: "#F9FAFC"
-  error: "#BA2B28"
+  neutral: "#F2F4F6"
+  error: "#C02633"
   light:
-    canvas: "#F9FAFC"
+    canvas: "#F2F4F6"
     surface: "#FFFFFF"
-    sunken: "#F2F4F8"
-    muted: "#EAEDF2"
-    on-surface: "#181C23"
-    on-surface-muted: "#5D646E"
-    on-surface-subtle: "#6A707A"
-    border: "#DEE1E7"
-    border-strong: "#6A707A"
-    focus: "#2061B6"
-    primary: "#2061B6"
-    primary-hover: "#1B509B"
+    sunken: "#F2F4F6"
+    muted: "#E9ECEF"
+    field: "#F2F4F6"
+    control: "#E9ECEF"
+    on-surface: "#191F28"
+    on-surface-muted: "#4E5968"
+    on-surface-subtle: "#626C7A"
+    border: "#E9ECEF"
+    border-strong: "#7F8894"
+    focus: "#1E6CE6"
+    primary: "#1E6CE6"
+    primary-hover: "#1B64DA"
     on-primary: "#FFFFFF"
-    primary-subtle: "#DDEBFE"
-    on-primary-subtle: "#1B509B"
-    error: "#BA2B28"
-    error-subtle: "#FDF2F2"
-    success: "#217541"
-    success-subtle: "#E8F9EB"
-    warning: "#8B5511"
-    warning-subtle: "#FEF6E7"
+    primary-subtle: "#E8F1FE"
+    on-primary-subtle: "#1957C2"
+    error: "#C02633"
+    error-subtle: "#FDECEE"
+    success: "#077A47"
+    success-subtle: "#E6F6EE"
+    warning: "#A65F00"
+    warning-subtle: "#FFF4E0"
   dark:
-    canvas: "#0A0D13"
-    surface: "#11141A"
-    sunken: "#0A0D13"
-    muted: "#22272F"
-    on-surface: "#EAEDF2"
-    on-surface-muted: "#A0A5AE"
-    on-surface-subtle: "#8D939C"
-    border: "#2E333D"
-    border-strong: "#6A707A"
-    focus: "#72AFF5"
-    primary: "#72AFF5"
-    primary-hover: "#9EC8FB"
-    on-primary: "#0A0D13"
-    primary-subtle: "#132B4D"
-    on-primary-subtle: "#9EC8FB"
-    error: "#F28885"
-    error-subtle: "#4D1C1A"
-    success: "#6ECC8A"
-    success-subtle: "#16321F"
-    warning: "#F0BA59"
-    warning-subtle: "#422B0D"
+    canvas: "#101114"
+    surface: "#1B1C21"
+    sunken: "#26272D"
+    muted: "#2E2F36"
+    field: "#26272D"
+    control: "#2E2F36"
+    on-surface: "#ECEEF1"
+    on-surface-muted: "#AEB5BF"
+    on-surface-subtle: "#8E96A1"
+    border: "#2E3037"
+    border-strong: "#8E96A1"
+    focus: "#6AA5FA"
+    primary: "#1E6CE6"
+    primary-hover: "#1B64DA"
+    on-primary: "#FFFFFF"
+    primary-subtle: "#1C2B44"
+    on-primary-subtle: "#8DBAFB"
+    error: "#FF6B75"
+    error-subtle: "#3A2121"
+    success: "#4ACB8A"
+    success-subtle: "#1C2E22"
+    warning: "#F7B547"
+    warning-subtle: "#332A1A"
 typography:
   display:
     fontFamily: Pretendard Variable
-    fontSize: 28px
-    fontWeight: 600
+    fontSize: 32px
+    fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0px
   title:
     fontFamily: Pretendard Variable
-    fontSize: 22px
-    fontWeight: 600
+    fontSize: 26px
+    fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0px
   heading:
     fontFamily: Pretendard Variable
-    fontSize: 18px
-    fontWeight: 600
+    fontSize: 20px
+    fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0px
   body-md:
     fontFamily: Pretendard Variable
-    fontSize: 16px
+    fontSize: 17px
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.65
     letterSpacing: 0px
   body-sm:
     fontFamily: Pretendard Variable
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   label-md:
     fontFamily: Pretendard Variable
-    fontSize: 14px
-    fontWeight: 500
+    fontSize: 15px
+    fontWeight: 600
     lineHeight: 1.5
     letterSpacing: 0px
   label-sm:
     fontFamily: Pretendard Variable
-    fontSize: 12px
+    fontSize: 13px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0px
   code:
     fontFamily: ui-monospace
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
 rounded:
-  sm: 4px
-  md: 8px
-  lg: 12px
-  xl: 16px
+  sm: 8px
+  md: 12px
+  lg: 20px
+  xl: 24px
   full: 9999px
 spacing:
   "1": 4px
@@ -118,9 +122,9 @@ spacing:
   "10": 40px
   "12": 48px
   "16": 64px
-  sidebar-width: 240px
-  chat-width: 360px
-  header-height: 56px
+  sidebar-width: 256px
+  chat-width: 384px
+  header-height: 64px
   content-max: 960px
 motion:
   state-change:
@@ -140,33 +144,38 @@ components:
     backgroundColor: "{colors.light.primary}"
     textColor: "{colors.light.on-primary}"
     rounded: "{rounded.md}"
-    height: 40px
+    height: 44px
     padding: 16px
   button-primary-hover:
     backgroundColor: "{colors.light.primary-hover}"
     textColor: "{colors.light.on-primary}"
   button-secondary:
-    backgroundColor: "{colors.light.surface}"
+    backgroundColor: "{colors.light.control}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
-    height: 40px
+    height: 44px
   input:
-    backgroundColor: "{colors.light.surface}"
+    backgroundColor: "{colors.light.field}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
-    height: 40px
+    height: 44px
+  panel:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
+    rounded: "{rounded.lg}"
+    padding: 24px
   card:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.lg}"
-    padding: 16px
+    padding: 20px
   nav-item-selected:
-    backgroundColor: "{colors.light.primary-subtle}"
-    textColor: "{colors.light.on-primary-subtle}"
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
   message-user:
-    backgroundColor: "{colors.light.primary-subtle}"
-    textColor: "{colors.light.on-surface}"
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.on-primary}"
     rounded: "{rounded.lg}"
   message-assistant:
     backgroundColor: "{colors.light.muted}"
@@ -176,11 +185,17 @@ components:
     backgroundColor: "{colors.light.canvas}"
     textColor: "{colors.light.on-surface}"
   sidebar:
-    backgroundColor: "{colors.light.sunken}"
-    textColor: "{colors.light.on-surface}"
+    backgroundColor: "{colors.light.canvas}"
+    textColor: "{colors.light.on-surface-muted}"
   help-text:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.on-surface-muted}"
+  button-default:
+    backgroundColor: "{colors.light.control}"
+    textColor: "{colors.light.on-surface}"
+  field-placeholder:
+    backgroundColor: "{colors.light.field}"
+    textColor: "{colors.light.on-surface-subtle}"
   placeholder:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.on-surface-subtle}"
@@ -203,8 +218,14 @@ components:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
   sidebar-dark:
-    backgroundColor: "{colors.dark.sunken}"
+    backgroundColor: "{colors.dark.canvas}"
     textColor: "{colors.dark.on-surface-muted}"
+  button-default-dark:
+    backgroundColor: "{colors.dark.control}"
+    textColor: "{colors.dark.on-surface}"
+  field-placeholder-dark:
+    backgroundColor: "{colors.dark.field}"
+    textColor: "{colors.dark.on-surface-subtle}"
   placeholder-dark:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface-subtle}"
@@ -234,7 +255,7 @@ components:
 
 hkaiservice is the base design system for Korean-first AI services. Every screen lives in one app shell: **navigation on the left, the user's work in the middle, the AI assistant on the right**. On phones the navigation becomes a drawer behind a top-left hamburger and the assistant docks at the bottom of the screen.
 
-The look is calm, dense and work-focused, closer to a document tool than a marketing site. Neutral cool grays carry the structure; one blue accent marks the single primary action and focus. Hierarchy comes from type weight, spacing and thin borders, not from color, shadows or decoration. The assistant's answers read like a well-set document, not like a chat toy.
+The look is bright, friendly and generous, in the style of Korean consumer apps such as Toss. Everything sits on a light gray **canvas**; each section of a page is a white **panel** with large rounded corners; the chat pane floats as a white card. There are almost no lines: grouping comes from the gray/white contrast and from spacing. Type is large and confident: bold titles, 17px body text. One bright blue marks the primary action, the user's own messages and focus. Buttons and inputs are filled shapes, not outlines. The assistant's answers read like a well-set document, not like a chat toy.
 
 **This design system is the brief.** Do not introduce a new aesthetic direction, a different palette, or display fonts, even if another skill (for example `frontend-design`) asks for a bold or unexpected look. When something is not covered here, choose the plainest option that fits the existing tokens and components.
 
@@ -249,12 +270,15 @@ Files an agent needs (`@path` is DESIGN.md reference syntax, relative to this fi
 
 Colors are semantic. Pick a token by its job, never by its hue. The YAML above lists hex values for tools; the CSS uses the same colors in `oklch()`. Light is the default; dark follows the OS and can be forced with `<html data-theme="dark">`. Both themes use the same token names, so components never need dark-mode rules.
 
-- **Canvas / Surface / Sunken** (`--hk-color-bg-canvas`, `-surface`, `-sunken`): the three background layers. Main and cards are surface (white). Sidebar and chat are sunken (slightly gray) so the work area reads as the brightest plane.
-- **Muted / Emphasis** (`--hk-color-bg-muted`, `-emphasis`): hover and pressed fills, code blocks, skeletons.
+- **Canvas** (`--hk-color-bg-canvas`, light gray): the app background behind the sidebar, the main pane and the page area.
+- **Surface** (`--hk-color-bg-surface`, white): panels, cards, the chat pane, dialogs and menus. Content is grouped on surfaces; never put form fields directly on the canvas.
+- **Field / Sunken** (`--hk-color-bg-field`, `-sunken`): the gray fill of inputs, the composer, code blocks and tool calls on a surface.
+- **Control / Muted / Emphasis** (`--hk-color-bg-control`, `-muted`, `-emphasis`): default button and chip fill, hover fill, pressed fill and switch track.
 - **Text** (`--hk-color-fg-default`, `-muted`, `-subtle`): default for content, muted for help text and metadata, subtle only for placeholders and timestamps. Subtle is never used for sentences.
-- **Accent blue** (`--hk-color-accent-*`): the primary button, links, focus ring, the selected nav item and the user's own chat bubble. One primary button per view. Never as a large background wash.
+- **Accent blue** (`--hk-color-accent-*`): the primary button, the user's own chat bubble, links, the focus ring, the icon of the selected nav item, citations. One primary button per view. Never as a large background wash.
 - **Status** (`--hk-color-danger-*`, `-success-*`, `-warning-*`): only for state (errors, results, warnings), always paired with text or an icon, never color alone.
-- **Borders**: `--hk-color-border-default` for dividers and pane edges; `--hk-color-border-strong` for every input, checkbox and switch boundary (meets 3:1).
+- **Filled fields and contrast:** a gray field on white is below the 3:1 non-text contrast ratio, so every field must keep a visible `<label>`; focus adds a 2px blue border and invalid fields a red one. This is a deliberate trade-off of the Toss-style look.
+- **Lines**: almost none. `--hk-color-border-default` is a hairline for table rows only. Inputs have no resting border: they are gray filled shapes with a visible label, and get a 2px blue border on focus (red when invalid). `--hk-color-border-strong` is used by native checkboxes and radios.
 
 All text pairs meet WCAG 2.2 AA (4.5:1) in both themes; `npm run check:contrast` enforces it in CI.
 
@@ -269,6 +293,8 @@ The YAML keys follow the DESIGN.md naming convention. In code, always use the CS
 | `surface` | `var(--hk-color-bg-surface)` |
 | `sunken` | `var(--hk-color-bg-sunken)` |
 | `muted` | `var(--hk-color-bg-muted)` |
+| `field` | `var(--hk-color-bg-field)` |
+| `control` | `var(--hk-color-bg-control)` |
 | `on-surface` | `var(--hk-color-fg-default)` |
 | `on-surface-muted` | `var(--hk-color-fg-muted)` |
 | `on-surface-subtle` | `var(--hk-color-fg-subtle)` |
@@ -292,11 +318,12 @@ The YAML keys follow the DESIGN.md naming convention. In code, always use the CS
 
 One family: **Pretendard** (Hangul and Latin), falling back to system Korean fonts. Code uses the system monospace stack. Use the composite text tokens as CSS `font` shorthands: `font: var(--hk-text-body)`.
 
-- **body** 16px / 1.7 for chat and reading. Hangul fills the em box, so line height is higher than typical Latin UI.
-- **ui** 14px / 1.5 for controls, nav, tables and help text. **label** is the same size at weight 500.
-- **title** 22px / 600 for the single page title. **heading** 18px / 600 for sections and dialogs.
-- **caption** 12px for badges and timestamps only, never for paragraphs.
-- **display** 28px appears only on onboarding screens, never in dense app screens. Empty states use **heading**.
+- **body** 17px / 1.65 for chat, reading and input text. Hangul fills the em box, so line height is higher than typical Latin UI.
+- **ui** 15px / 1.5 for nav, tables and help text. **label** is the same size at weight 600 (buttons, form labels, card titles).
+- **title** 26px / bold for the single page title. **heading** 20px / bold for panel titles, dialogs and empty states.
+- **caption** 13px for badges, timestamps and nav group labels, never for paragraphs.
+- **display** 32px / bold appears only on onboarding screens.
+- Key numbers (amounts, counts) use `.hk-card__value` (title size, bold, tabular figures).
 
 <!-- hk:type-map:start -->
 | DESIGN.md key (`typography.*`) | CSS (use as `font:` shorthand) |
@@ -311,13 +338,15 @@ One family: **Pretendard** (Hangul and Latin), falling back to system Korean fon
 | `code` | `font: var(--hk-text-code)` |
 <!-- hk:type-map:end -->
 
-Weights are 400, 500 and 600 only. Hangul at 700 looks heavy; do not use bold headings. Letter spacing is always 0. `word-break: keep-all` is set globally so Korean wraps between words.
+Weights: 400 body, 500 nav and table headers, 600 buttons and labels, 700 titles, headings and key numbers. Do not bold body sentences except a short key phrase in an AI answer. Letter spacing is always 0. `word-break: keep-all` is set globally so Korean wraps between words.
 
 ## Layout
 
-Spacing uses a 4px grid (`--hk-space-1` = 4px … `--hk-space-16` = 64px). Common rhythm: 8px inside controls, 16px inside cards and list rows, 24px between page sections. Page content sits in `.hk-content`, max 960px wide, centered in main; long text is limited to `--hk-shell-prose-max` (672px).
+Spacing uses a 4px grid (`--hk-space-1` = 4px … `--hk-space-16` = 64px). Common rhythm: 24px padding inside a panel (20px on narrow screens), 16px between panels, 12px between list rows. Page content sits in `.hk-content`, max 960px wide, centered in main; long text is limited to `--hk-shell-prose-max` (672px).
 
-Density is moderate: controls are 40px tall (`--hk-size-control-md`), 44px on touch screens. Prefer lists and tables over grids of cards for data. Use `.hk-stack`, `.hk-cluster` and `.hk-grid` utilities for simple arrangement.
+Page structure: page header (title, description, actions) directly on the canvas, then one `.hk-panel` per section. Tables, lists and forms go inside panels and lose their own background. Key numbers can sit above the panels as a row of `.hk-card`s in a `.hk-grid` (at most four).
+
+Controls are large: 44px buttons (`--hk-size-control-md`), 52px inputs and dialog buttons (`--hk-size-control-lg`), 36px small buttons (`.hk-btn--sm`) for secondary actions in panel headers and toolbars (44px on touch screens). Prefer lists and tables over grids of cards for data. Use `.hk-stack`, `.hk-cluster` and `.hk-grid` utilities for simple arrangement.
 
 ## App Shell
 
@@ -327,7 +356,7 @@ The shell is the contract that every page follows. Full spec with markup and ARI
 Wide ≥1200px                      Medium 900–1199px          Compact <900px
 ┌────────┬──────────────┬───────┐ ┌──────────────┬───────┐  ┌──────────────┐
 │Sidebar │ Main         │ Chat  │ │☰ Main        │ Chat  │  │☰ Main        │
-│ 240px  │ fluid        │ 360px │ │ fluid        │ 320px │  │              │
+│ 256px  │ fluid        │ 384px │ │ fluid        │ 336px │  │              │
 │ nav    │ header       │ log   │ │              │       │  │              │
 │        │ .hk-content  │       │ │ (sidebar is  │       │  ├──────────────┤
 │        │              │compose│ │  a drawer)   │compose│  │ Chat ▲       │
@@ -343,17 +372,17 @@ Wide ≥1200px                      Medium 900–1199px          Compact <900px
 
 ## Elevation & Depth
 
-Depth comes from the three background layers and 1px borders. There is a single shadow token, `--hk-shadow-overlay`, used only for things that float above the page: the drawer, the mobile chat sheet, dialogs, menus, tooltips and toasts. Cards, buttons and inputs have no shadow.
+Depth is tonal: white surfaces on a gray canvas, gray fields on white surfaces. There is a single shadow token, `--hk-shadow-overlay`, used only for things that float above the page: the drawer, the mobile chat sheet, dialogs, menus, tooltips, toasts, and a linked card on hover. Panels, buttons and inputs have no shadow and no border.
 
 ## Shapes
 
-Corners are softly rounded and consistent by size: 4px for small marks (badges, checkboxes), 8px for controls (buttons, inputs, nav items), 12px for containers (cards, lists, messages, composer), 16px for dialogs and the mobile sheet, full for avatars, switches and chips. Do not mix sharp and rounded corners in one view.
+Corners are generously rounded and consistent by size: 8px for small marks (badges, small buttons, segmented tab items), 12px for controls (buttons, inputs, nav items, menu items), 20px for containers (panels, cards, messages, banners, code), 24px for the chat pane, composer, dialogs and the mobile sheet, full for icon buttons, avatars, switches, chips and citations. Do not mix sharp and rounded corners in one view.
 
 ## Motion
 
 Motion only answers a user action. Hover and press transitions take 120ms; menus and toasts 180ms; the drawer and sheet 260ms with decelerating easing on enter and accelerating on exit. Nothing animates on page load, nothing loops except loading indicators, and no element moves for decoration. With `prefers-reduced-motion: reduce` all duration tokens become 0ms.
 
-Streaming answers render in small batches (every 30–60ms), not per character, with a blinking caret while `aria-busy="true"`.
+Streaming answers render in small batches (every 30–60ms), not per character, with a pulsing blue dot after the text while `aria-busy="true"`.
 
 ## Voice & Content Strategy
 
@@ -370,15 +399,15 @@ Streaming answers render in small batches (every 30–60ms), not per character, 
 
 Each component has a doc with when to use, markup, states, accessibility and incorrect/correct examples. Read the doc before using a component.
 
-- **Button** → `@docs/components/button.md`: `.hk-btn`, `--primary`, `--danger`, `--ghost`, `--icon`, `--sm`, `--block`.
-- **Form fields** → `@docs/components/form.md`: `.hk-field`, `.hk-label`, `.hk-input`, `.hk-textarea`, `.hk-select`, `.hk-check`, `.hk-switch`, `.hk-help`, `.hk-error-text`.
+- **Button** → `@docs/components/button.md`: `.hk-btn`, `--primary`, `--danger`, `--danger-subtle`, `--ghost`, `--icon`, `--sm`, `--lg`, `--block`; `.hk-actions` for form actions.
+- **Form fields** → `@docs/components/form.md`: `.hk-field`, `.hk-label`, `.hk-input`, `.hk-textarea`, `.hk-select`, `.hk-check`, `.hk-switch`, `.hk-switch--row` (settings rows), `.hk-help`, `.hk-error-text`.
 - **Navigation** → `@docs/components/nav.md`: `.hk-nav`, `.hk-nav__item`, `.hk-nav__label`.
-- **Card and list** → `@docs/components/card-list.md`: `.hk-card`, `.hk-list`.
+- **Panel, card and list** → `@docs/components/card-list.md`: `.hk-panel`, `.hk-card`, `.hk-list`.
 - **Table** → `@docs/components/table.md`: `.hk-table-wrap`, `.hk-table`.
 - **Feedback** → `@docs/components/feedback.md`: `.hk-banner`, `.hk-badge`, `HK.toast()`, `.hk-empty`, `.hk-skeleton`, `.hk-spinner`.
 - **Overlays** → `@docs/components/overlays.md`: `.hk-dialog`, `.hk-menu`, `data-hk-tooltip`.
 - **Tabs** → `@docs/components/tabs.md`: `[data-hk-tabs]`, `.hk-tabs__*`.
-- **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
+- **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-typing`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
 
 Icons are inline SVG line icons on a 24px grid, `stroke: currentcolor`, 1.75 stroke, sized with `.hk-icon` (20px) or `.hk-icon--sm` (16px). The examples include a sprite (`@examples/icons.svg`) that the build inlines into each page; copy the `<svg style="display:none">` block from `examples/starter.html` into your page. Lucide matches the style if you need more.
 
@@ -390,14 +419,17 @@ Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, 
 
 - Do use only `var(--hk-*)` tokens for color, spacing, type, radius, shadow and motion. If a value is missing: in an app, ask the user; in the hkaiservice repo, add a token in `tokens/` and rebuild. Never inline hex, rgb or px colors.
 - Do use `.hk-btn--primary` for the one main action in a view. A dialog is its own view and may have its own primary. Everything else is a default, ghost or icon button.
-- Do confirm destructive actions with a `<dialog>` whose action button is `.hk-btn--danger`, even when the action starts from a menu.
+- Do confirm destructive actions with a `<dialog>` whose action button is `.hk-btn--danger`, even when the action starts from a menu. On the page itself, the button that opens it is `.hk-btn--danger-subtle`. Confirm dialogs have no close icon.
+- Do lay out settings as full-width rows (`.hk-switch--row`): label and description left, switch right.
 - Don't use gradients (backgrounds, text, borders), glow, glassmorphism, blur or decorative shadows.
-- Do use cards only for groups of repeated items of the same kind. Don't wrap every page section in a card and never nest cards. Prefer `.hk-list` and `.hk-table` for data.
+- Do group each page section in one `.hk-panel` on the canvas. Never nest panels or cards. Use `.hk-card` only for a row of key numbers or a collection of similar objects. Prefer `.hk-list` and `.hk-table` for data.
+- Don't put form fields, lists or tables directly on the canvas; they belong in a panel, dialog or the chat pane.
+- Don't draw lines to separate things. Use a panel, spacing, or the canvas/surface contrast.
 - Don't use emoji as icons or in UI copy. Icon-only buttons need `aria-label`.
 - Don't add hero sections, feature grids, testimonials, pricing blocks or marketing CTAs inside the app shell.
 - Don't use ALL-CAPS labels, eyebrow text above headings, "→" in button labels, or numbered markers for things that are not a sequence.
 - Don't put sparkle icons or "AI" badges on every AI feature. The assistant lives in the chat pane; that is enough.
-- Do keep body text at 16px and UI text at 14px. Don't shrink to 12px to fit more.
+- Do keep body text at 17px and UI text at 15px. Don't shrink to 13px to fit more.
 - Do show status with text plus color, never color alone.
 - Do keep the shell structure from `@examples/starter.html`. Don't reorder the panes, don't move chat to the left, don't add a top navbar.
 - Do test at 1440px, 1024px and 390px wide, in light and dark.

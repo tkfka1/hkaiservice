@@ -88,12 +88,12 @@
           </div>
         </div>
 
-        <form class="hk-stack hk-gap-8 hk-prose-width" id="settings-form" novalidate>
-          <section class="hk-section" aria-labelledby="s-general">
-            <h2 id="s-general">일반</h2>
+        <form class="hk-stack hk-prose-width" id="settings-form" novalidate>
+          <section class="hk-panel" aria-labelledby="s-general">
+            <h2 class="hk-panel__title" id="s-general">일반</h2>
             <div class="hk-field">
               <label class="hk-label" for="ws-name">워크스페이스 이름</label>
-              <input class="hk-input" id="ws-name" name="name" value="하경 컨설팅" autocomplete="organization" aria-describedby="ws-name-help">
+              <input class="hk-input" id="ws-name" name="name" value="에이컴퍼니" autocomplete="organization" aria-describedby="ws-name-help">
               <p class="hk-help" id="ws-name-help">팀원 초대 메일과 공유 링크에 표시됩니다.</p>
             </div>
             <div class="hk-field">
@@ -113,10 +113,8 @@
             </div>
           </section>
 
-          <hr>
-
-          <section class="hk-section" aria-labelledby="s-ai">
-            <h2 id="s-ai">AI 어시스턴트</h2>
+          <section class="hk-panel" aria-labelledby="s-ai">
+            <h2 class="hk-panel__title" id="s-ai">AI 어시스턴트</h2>
             <div class="hk-field">
               <label class="hk-label" for="ai-prompt">기본 지시문 <span class="hk-label__optional">(선택)</span></label>
               <textarea class="hk-textarea" id="ai-prompt" name="prompt" aria-describedby="ai-prompt-help">답변은 결론부터 쓰고, 근거 문서와 쪽수를 함께 적어 주세요.</textarea>
@@ -128,26 +126,26 @@
               <label class="hk-check"><input type="radio" name="length" value="normal" checked> 보통: 근거를 포함한 요약</label>
               <label class="hk-check"><input type="radio" name="length" value="long"> 길게: 단계별 설명과 표</label>
             </fieldset>
-            <div class="hk-stack hk-gap-3">
-              <label class="hk-switch"><input type="checkbox" role="switch" name="cite" checked> 답변에 출처 표시</label>
-              <label class="hk-switch"><input type="checkbox" role="switch" name="web"> 웹 검색 허용</label>
-              <label class="hk-switch"><input type="checkbox" role="switch" name="train" disabled> 대화를 모델 학습에 사용 (관리자만 변경 가능)</label>
+            <div class="hk-stack hk-gap-0">
+              <label class="hk-switch hk-switch--row"><input type="checkbox" role="switch" name="cite" checked><span>답변에 출처 표시<span class="hk-row-desc">근거 문서와 쪽수를 답변 아래에 보여 줍니다.</span></span></label>
+              <label class="hk-switch hk-switch--row"><input type="checkbox" role="switch" name="web"><span>웹 검색 허용<span class="hk-row-desc">문서에 없는 내용은 웹에서 찾아 답합니다.</span></span></label>
+              <label class="hk-switch hk-switch--row"><input type="checkbox" role="switch" name="train" disabled><span>모델 학습에 대화 사용<span class="hk-row-desc">관리자만 바꿀 수 있습니다.</span></span></label>
+              <label class="hk-switch hk-switch--row"><input type="checkbox" role="switch" name="summary" checked><span>주간 사용량 메일<span class="hk-row-desc">매주 월요일 오전에 보냅니다.</span></span></label>
             </div>
-            <label class="hk-check"><input type="checkbox" name="summary" checked> 매주 월요일 사용량 요약 메일 받기</label>
           </section>
 
-          <hr>
-
-          <section class="hk-section" aria-labelledby="s-danger">
-            <h2 id="s-danger">워크스페이스 삭제</h2>
-            <p class="hk-text-muted hk-text-ui">프로젝트, 문서, 대화 기록이 모두 삭제되며 되돌릴 수 없습니다.</p>
-            <div><button class="hk-btn hk-btn--danger" type="button" data-hk-dialog-open="delete-ws">워크스페이스 삭제</button></div>
-          </section>
-
-          <div class="hk-cluster">
-            <button class="hk-btn hk-btn--primary" type="submit">변경 사항 저장</button>
-            <button class="hk-btn hk-btn--ghost" type="reset">되돌리기</button>
+          <div class="hk-actions">
+            <button class="hk-btn hk-btn--primary hk-btn--lg" type="submit">변경 사항 저장</button>
+            <button class="hk-btn hk-btn--ghost hk-btn--lg" type="reset">되돌리기</button>
           </div>
+
+          <section class="hk-panel" aria-labelledby="s-danger">
+            <h2 class="hk-panel__title" id="s-danger">워크스페이스 삭제</h2>
+            <p class="hk-text-muted hk-text-ui">프로젝트, 문서, 대화 기록이 모두 삭제되며 되돌릴 수 없습니다.</p>
+            <div><button class="hk-btn hk-btn--danger-subtle" type="button" data-hk-dialog-open="delete-ws">워크스페이스 삭제</button></div>
+          </section>
+
+
         </form>
       </div>
     </div>
@@ -168,6 +166,10 @@
       <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변">
         <div class="hk-msg__body hk-prose"><p>무엇을 도와드릴까요?</p></div>
       </article>
+      <div class="hk-chips" role="group" aria-label="추천 질문">
+        <button class="hk-chip" type="button">이 화면에서 할 수 있는 일 알려줘</button>
+        <button class="hk-chip" type="button">최근 변경 사항 요약해줘</button>
+      </div>
     </div>
     <button class="hk-btn hk-btn--sm hk-chat__jump" type="button" data-hk-action="chat-jump" hidden>최신 메시지로</button>
     <div class="hk-chat__footer">
@@ -175,7 +177,6 @@
         <label class="hk-visually-hidden" for="composer-input">메시지</label>
         <textarea class="hk-composer__input" id="composer-input" name="message" rows="1" placeholder="메시지를 입력하세요" data-hk-composer-input></textarea>
         <div class="hk-composer__actions">
-          <span class="hk-composer__hint">Enter 전송 · Shift+Enter 줄바꿈</span>
           <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기">
             <svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
           </button>
@@ -195,11 +196,10 @@
   <form method="dialog">
     <div class="hk-dialog__header">
       <h2 class="hk-dialog__title" id="dw-title">워크스페이스를 삭제할까요?</h2>
-      <button class="hk-btn hk-btn--icon" value="cancel" aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="hk-dialog__body"><p id="dw-desc">「하경 컨설팅」의 프로젝트 12개와 모든 대화 기록이 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
+    <div class="hk-dialog__body"><p id="dw-desc">「에이컴퍼니」의 프로젝트 12개와 모든 대화 기록이 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
     <div class="hk-dialog__footer">
-      <button class="hk-btn" value="cancel" autofocus>취소</button>
+      <button class="hk-btn" value="cancel">취소</button>
       <button class="hk-btn hk-btn--danger" value="delete">삭제</button>
     </div>
   </form>

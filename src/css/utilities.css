@@ -4,9 +4,10 @@
   .hk-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hk-gap, var(--hk-space-2)); }
   .hk-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--hk-grid-min, 16rem)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hk-grid-min, 16rem)), 1fr));
     gap: var(--hk-gap, var(--hk-space-4));
   }
+  .hk-gap-0 { --hk-gap: 0; }
   .hk-gap-1 { --hk-gap: var(--hk-space-1); }
   .hk-gap-2 { --hk-gap: var(--hk-space-2); }
   .hk-gap-3 { --hk-gap: var(--hk-space-3); }
@@ -14,8 +15,14 @@
   .hk-gap-6 { --hk-gap: var(--hk-space-6); }
   .hk-gap-8 { --hk-gap: var(--hk-space-8); }
   .hk-spacer { flex: 1; }
+  /* Form or page actions. On narrow screens the buttons share the full width. */
+  .hk-actions { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); }
+  @container hk-main (max-width: 40rem) { .hk-actions > .hk-btn { flex: 1; } }
 
   .hk-text-muted { color: var(--hk-color-fg-muted); }
+  .hk-text-success { color: var(--hk-color-success-fg); }
+  .hk-text-danger { color: var(--hk-color-danger-fg); }
+  .hk-text-warning { color: var(--hk-color-warning-fg); }
   .hk-text-ui { font: var(--hk-text-ui); }
   .hk-text-caption { font: var(--hk-text-caption); }
   .hk-num { font-variant-numeric: tabular-nums; }

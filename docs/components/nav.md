@@ -15,7 +15,7 @@ Don't use when:
 
 ## Markup
 
-Source: `index.html` and `examples/components.html`. Nav lives inside `.hk-sidebar` in `.hk-shell`.
+Source: `index.html` and `examples/components.html`. Nav lives inside `.hk-sidebar` in `.hk-shell`. The sidebar sits flush on the gray canvas: no border, no panel.
 
 ```html
 <nav class="hk-sidebar__body" aria-label="주 메뉴">
@@ -33,6 +33,7 @@ Source: `index.html` and `examples/components.html`. Nav lives inside `.hk-sideb
   <button class="hk-nav__item" type="button" data-hk-action="theme-toggle" aria-pressed="false">
     <svg class="hk-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="hk-nav__text">다크 모드</span>
   </button>
+  <a class="hk-nav__item" href="#"><span class="hk-avatar hk-avatar--sm" aria-hidden="true">홍</span><span class="hk-nav__text">홍길동</span></a>
 </div>
 ```
 
@@ -47,18 +48,19 @@ The hamburger that opens the drawer:
 
 ## Variants and states
 
-- `aria-current="page"` on one `.hk-nav__item` gives the accent-subtle fill and medium weight.
-- `.hk-nav__text` truncates with an ellipsis. `.hk-nav__count` is a muted number on the right.
-- `.hk-nav__label` is a group heading. Name its `<ul>` with `aria-labelledby`.
+- `.hk-nav__item` is 44px tall with a 12px radius, 12px side padding, a 15px label at weight 500 and muted text. Hover adds a gray fill and the default text color. The sidebar is 256px wide.
+- `aria-current="page"` on one `.hk-nav__item` gives a white (`--hk-color-bg-surface`) background, bold text in the default color and a blue icon. While the drawer is open (below 1200px, where the sidebar background is white) the selected item uses the gray muted fill instead of white.
+- `.hk-nav__text` truncates with an ellipsis. `.hk-nav__count` is a gray pill with a muted number on the right.
+- `.hk-nav__label` is a 13px muted group heading. Name its `<ul>` with `aria-labelledby`.
 - `.hk-nav__item` also works on a `<button>`, as the theme toggle shows.
-- Consecutive `.hk-nav` lists get 16px between them.
+- Consecutive `.hk-nav` lists get 20px between them.
 
 ## Accessibility
 
 - Wrap the lists in `<nav aria-label>`. Use real `<a href>` links. Mark exactly one item `aria-current="page"`.
 - Icons are decorative: `aria-hidden="true"`, and the text stays visible.
-- Items are 40px tall and 44px on `(pointer: coarse)`.
-- Below 1200px `hk.js` turns the sidebar into a modal drawer. It sets `role="dialog"` and `aria-modal="true"`, and takes the name from `data-hk-drawer-label` (default "메뉴"). It adds `inert` to the other shell children and locks page scroll.
+- Items are 44px tall.
+- Below 1200px `hk.js` turns the sidebar into a modal drawer: a white panel up to 288px wide (at most 85% of the viewport) with 24px rounded outer corners and the overlay shadow. It sets `role="dialog"` and `aria-modal="true"`, and takes the name from `data-hk-drawer-label` (default "메뉴"). It adds `inert` to the other shell children and locks page scroll.
 - On open, focus moves to the `aria-current` item or the first focusable element. Tab and Shift+Tab stay inside the drawer.
 - Escape, the scrim, or a click on a nav link closes the drawer. Escape and the scrim return focus to the invoker.
 - `hk.js` keeps `aria-expanded` on `nav-toggle` buttons in sync and swaps `aria-label` from `data-hk-label-open` and `data-hk-label-closed`.
@@ -67,7 +69,7 @@ The hamburger that opens the drawer:
 
 ## Incorrect / Correct
 
-Current page marked with an invented class:
+Current page marked with an invented class (there is no `--active`; the selected look comes from `aria-current`):
 
 ```html
 <a class="hk-nav__item hk-nav__item--active" href="/projects">프로젝트</a>

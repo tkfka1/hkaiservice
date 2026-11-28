@@ -1,4 +1,4 @@
-/*! hkaiservice v0.1.0 | MIT */
+/*! hkaiservice v0.2.0 | MIT */
 /* hkaiservice behavior. Vanilla JS, no dependencies. Load with <script src="hk.js" defer>.
    Everything is opt-in through data attributes; see docs/shell.md and docs/components/*.md. */
 (() => {
@@ -116,9 +116,11 @@
 
   function expandSheet() {
     if (!shell || mode() !== "compact") return;
+    if (shell.dataset.sheet === "expanded") return;
     shell.dataset.sheet = "expanded";
     syncButtons();
     scrollChatToEnd();
+    requestAnimationFrame(() => scrollChatToEnd());
   }
   function collapseSheet() {
     if (!shell) return;
@@ -128,6 +130,58 @@
 
   // Focus inside the sidebar would be lost when it turns into a hidden drawer: move it to the toggle.
   let lastMode = null;
+  /* Compact chat sheet gestures: tap or drag the header, focus the composer, tap outside. */
+  function initSheet() {
+    const chat = shell?.querySelector(".hk-chat");
+    const header = chat?.querySelector(".hk-chat__header");
+    if (!chat || !header) return;
+    let startY = null, moved = 0;
+    header.addEventListener("pointerdown", (e) => {
+      if (mode() !== "compact" || e.target.closest("button, a, input")) return;
+      startY = e.clientY; moved = 0;
+      header.setPointerCapture?.(e.pointerId);
+      chat.dataset.dragging = "";
+    });
+    header.addEventListener("pointermove", (e) => {
+      if (startY === null) return;
+      moved = e.clientY - startY;
+      const expanded = shell.dataset.sheet === "expanded";
+      // Follow the finger a little so the drag feels connected, without resizing the layout.
+      const offset = expanded ? Math.max(0, moved) : Math.min(0, moved);
+      chat.style.transform = `translateY(${Math.round(offset * 0.5)}px)`;
+    });
+    // Drags are handled on pointerup; taps on "click". Toggling on pointerup would let the browser's
+    // follow-up click land on whatever moved under the finger (e.g. a suggestion chip).
+    let suppressClick = false;
+    const end = () => {
+      if (startY === null) return;
+      startY = null;
+      delete chat.dataset.dragging;
+      chat.style.transform = "";
+      if (Math.abs(moved) < 8) return; // a tap: handled by the click listener
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+      const expanded = shell.dataset.sheet === "expanded";
+      if (!expanded && moved < -40) expandSheet();
+      else if (expanded && moved > 40) collapseSheet();
+    };
+    header.addEventListener("click", (e) => {
+      if (mode() !== "compact" || suppressClick || e.target.closest("button, a, input")) return;
+      shell.dataset.sheet === "expanded" ? collapseSheet() : expandSheet();
+    });
+    header.addEventListener("pointerup", end);
+    header.addEventListener("pointercancel", () => { moved = 0; startY = null; delete chat.dataset.dragging; chat.style.transform = ""; });
+    chat.addEventListener("focusin", (e) => {
+      if (mode() === "compact" && e.target.matches("[data-hk-composer-input]")) expandSheet();
+    });
+    // Tapping the page above an expanded sheet collapses it (the tap still reaches its target).
+    document.addEventListener("pointerdown", (e) => {
+      if (mode() !== "compact" || shell.dataset.sheet !== "expanded") return;
+      if (chat.contains(e.target) || e.target.closest("dialog, .hk-menu, .hk-sidebar, .hk-toast-region")) return;
+      collapseSheet();
+    });
+  }
+
   function onModeChange() {
     if (!shell) return;
     const m = mode();
@@ -175,6 +229,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     lastMode = mode();
+    initSheet();
     mq(WIDE).addEventListener("change", onModeChange);
     mq(COMPACT).addEventListener("change", onModeChange);
     window.visualViewport?.addEventListener("resize", updateViewport);
@@ -270,6 +325,12 @@
   }
 
   /* ---------------- Dialogs (native <dialog>) ---------------- */
+  // Focus the dialog itself (no ring on a button the user did not choose) unless a field asks for autofocus.
+  function openDialog(d) {
+    if (!d || d.open) return;
+    d.showModal();
+    if (!d.querySelector("[autofocus]")) { d.tabIndex = -1; d.focus(); }
+  }
   function initDialogs() {
     // Delegated so dialogs added after load also close on backdrop click.
     document.addEventListener("click", (e) => {
@@ -287,7 +348,7 @@
         invoker?.setAttribute("aria-expanded", String(e.newState === "open"));
         if (e.newState !== "open" || !invoker) return;
         const r = invoker.getBoundingClientRect();
-        const w = menu.offsetWidth, h = menu.offsetHeight, gap = 4;
+        const w = menu.offsetWidth, h = menu.offsetHeight, gap = 8;
         const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
         const below = r.bottom + gap + h <= window.innerHeight - 8;
         Object.assign(menu.style, { position: "fixed", inset: "auto", margin: "0", left: `${left}px`, top: `${below ? r.bottom + gap : Math.max(8, r.top - gap - h)}px` });
@@ -387,7 +448,7 @@
   function onClick(e) {
     const el = e.target.closest("[data-hk-action], [data-hk-dialog-open]");
     if (!el) return;
-    if (el.dataset.hkDialogOpen) { document.getElementById(el.dataset.hkDialogOpen)?.showModal(); return; }
+    if (el.dataset.hkDialogOpen) { openDialog(document.getElementById(el.dataset.hkDialogOpen)); return; }
     switch (el.dataset.hkAction) {
       case "nav-toggle": toggleNav(el); break;
       case "nav-close": closeDrawer(); break;
@@ -429,7 +490,7 @@
     document.addEventListener("keydown", onKeydown);
   }
 
-  window.HK = { version: "0.1.0", init, initTabs, initMenus, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.2.0", init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

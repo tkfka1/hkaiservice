@@ -79,7 +79,7 @@
       <button class="hk-nav__item" type="button" data-hk-action="theme-toggle" aria-pressed="false">
         <svg class="hk-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="hk-nav__text">다크 모드</span>
       </button>
-      <a class="hk-nav__item" href="#"><span class="hk-avatar hk-avatar--sm" aria-hidden="true">김</span><span class="hk-nav__text">김하경</span></a>
+      <a class="hk-nav__item" href="#"><span class="hk-avatar hk-avatar--sm" aria-hidden="true">홍</span><span class="hk-nav__text">홍길동</span></a>
     </div>
   </div>
   <div class="hk-scrim" aria-hidden="true"></div>
@@ -91,7 +91,7 @@
               data-hk-label-open="메뉴 접기" data-hk-label-closed="메뉴 열기" aria-label="메뉴" data-hk-tooltip>
         <svg class="hk-icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
-      <span class="hk-main__title">프로젝트 / 3분기 실적 분석</span>
+      <span class="hk-main__title"><a class="hk-main__crumb" href="#">프로젝트</a>3분기 실적 분석</span>
       <div class="hk-main__actions">
         <button class="hk-btn hk-btn--icon" type="button" aria-label="검색" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button class="hk-btn hk-btn--icon" type="button" data-hk-action="chat-toggle" aria-controls="hk-chat" aria-expanded="true"
@@ -139,10 +139,15 @@
           </div>
 
           <section class="hk-tabs__panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="0">
-            <div class="hk-stack hk-gap-6">
+            <div class="hk-stack">
+              <div class="hk-grid" style="--hk-grid-min: 9rem">
+                <div class="hk-card"><p class="hk-card__meta">3분기 매출</p><p class="hk-card__value">1,037억 원</p><p class="hk-text-ui hk-text-success">전 분기 대비 +3.6%</p></div>
+                <div class="hk-card"><p class="hk-card__meta">확인이 필요한 항목</p><p class="hk-card__value">3건</p><p class="hk-text-ui hk-text-danger">수치 불일치 1건</p></div>
+              </div>
+              <section class="hk-panel" aria-labelledby="revenue-title">
+                <div class="hk-panel__header"><h2 class="hk-panel__title" id="revenue-title">사업부별 매출</h2><span class="hk-text-muted hk-text-ui">단위: 억 원</span></div>
               <div class="hk-table-wrap">
                 <table class="hk-table">
-                  <caption>사업부별 매출 (단위: 억 원)</caption>
                   <thead>
                     <tr><th scope="col">사업부</th><th scope="col" class="hk-num">2분기</th><th scope="col" class="hk-num">3분기</th><th scope="col" class="hk-num">증감</th><th scope="col">상태</th></tr>
                   </thead>
@@ -154,10 +159,11 @@
                   </tbody>
                 </table>
               </div>
+              </section>
 
-              <section class="hk-section" aria-labelledby="findings-title">
-                <div class="hk-section__header">
-                  <h2 id="findings-title">주요 발견</h2>
+              <section class="hk-panel" aria-labelledby="findings-title">
+                <div class="hk-panel__header">
+                  <h2 class="hk-panel__title" id="findings-title">주요 발견</h2>
                   <button class="hk-btn hk-btn--ghost hk-btn--sm" type="button">전체 보기</button>
                 </div>
                 <ul class="hk-list">
@@ -188,15 +194,17 @@
           </section>
 
           <section class="hk-tabs__panel" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" tabindex="0" hidden>
+            <div class="hk-panel">
             <ul class="hk-list">
-              <li class="hk-list__item"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg><div class="hk-list__main"><span class="hk-list__title">3분기 IR 자료.pdf</span><span class="hk-list__meta">42쪽 · 2026-11-20</span></div><span class="hk-badge hk-badge--success">분석 완료</span></li>
-              <li class="hk-list__item"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg><div class="hk-list__main"><span class="hk-list__title">영업 보고서_9월.docx</span><span class="hk-list__meta">18쪽 · 2026-10-02</span></div><span class="hk-badge hk-badge--success">분석 완료</span></li>
-              <li class="hk-list__item"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg><div class="hk-list__main"><span class="hk-list__title">협력사 단가표.xlsx</span><span class="hk-list__meta">시트 6개 · 2026-11-27</span></div><span class="hk-badge hk-badge--danger">읽기 실패</span></li>
+              <li class="hk-list__item"><span class="hk-list__icon"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg></span><div class="hk-list__main"><span class="hk-list__title">3분기 IR 자료.pdf</span><span class="hk-list__meta">42쪽 · 2026-11-20</span></div><span class="hk-badge hk-badge--success">분석 완료</span></li>
+              <li class="hk-list__item"><span class="hk-list__icon"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg></span><div class="hk-list__main"><span class="hk-list__title">영업 보고서_9월.docx</span><span class="hk-list__meta">18쪽 · 2026-10-02</span></div><span class="hk-badge hk-badge--success">분석 완료</span></li>
+              <li class="hk-list__item"><span class="hk-list__icon"><svg class="hk-icon" aria-hidden="true"><use href="#i-file"/></svg></span><div class="hk-list__main"><span class="hk-list__title">협력사 단가표.xlsx</span><span class="hk-list__meta">시트 6개 · 2026-11-27</span></div><span class="hk-badge hk-badge--danger">읽기 실패</span></li>
             </ul>
+            </div>
           </section>
 
           <section class="hk-tabs__panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
-            <div class="hk-empty">
+            <div class="hk-empty hk-panel">
               <svg class="hk-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
               <h2 class="hk-empty__title">아직 기록이 없습니다</h2>
               <p class="hk-empty__desc">분석을 다시 실행하면 이전 결과와 비교한 기록이 여기에 쌓입니다.</p>
@@ -270,7 +278,6 @@
         <textarea class="hk-composer__input" id="composer-input" name="message" rows="1" placeholder="문서에 대해 물어보세요" data-hk-composer-input></textarea>
         <div class="hk-composer__actions">
           <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="파일 첨부" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-paperclip"/></svg></button>
-          <span class="hk-composer__hint">Enter 전송 · Shift+Enter 줄바꿈</span>
           <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기" data-demo-send>
             <svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
           </button>
@@ -284,11 +291,10 @@
   <form method="dialog">
     <div class="hk-dialog__header">
       <h2 class="hk-dialog__title" id="delete-title">프로젝트를 삭제할까요?</h2>
-      <button class="hk-btn hk-btn--icon" value="cancel" aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="hk-dialog__body"><p id="delete-desc">「3분기 실적 분석」과 문서 8개, 대화 기록이 모두 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
     <div class="hk-dialog__footer">
-      <button class="hk-btn" value="cancel" autofocus>취소</button>
+      <button class="hk-btn" value="cancel">취소</button>
       <button class="hk-btn hk-btn--danger" value="delete">삭제</button>
     </div>
   </form>

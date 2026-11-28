@@ -15,7 +15,7 @@ Run before reporting UI work as done. Every item should be a yes.
 - [ ] No raw colors, gradients, font families, numeric z-index or font weights in new CSS (`npx stylelint` passes).
 - [ ] Every element uses an existing `.hk-*` component where one exists; markup matches its doc.
 - [ ] Exactly one `.hk-btn--primary` per view (dialogs count as their own view).
-- [ ] No card nested in a card; data in `.hk-list` or `.hk-table`.
+- [ ] Each section is one `.hk-panel` on the canvas; no form field, list or table directly on the canvas; no panel or card nested in another; data in `.hk-list` or `.hk-table`.
 - [ ] Works in dark mode without extra CSS.
 
 ## Accessibility

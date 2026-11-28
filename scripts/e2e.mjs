@@ -35,8 +35,8 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
   const { p, ctx, errors } = await page("index.html", { width: 1440, height: 900 });
   const [s, m, c] = [await box(p, ".hk-sidebar"), await box(p, ".hk-main"), await box(p, ".hk-chat")];
   check(s && m && c && s.x < m.x && m.x < c.x, "wide: sidebar | main | chat order");
-  check(Math.round(s.width) === 240 && Math.round(c.width) === 360, `wide: sidebar 240px, chat 360px (got ${s.width}, ${c.width})`);
-  check(m.width >= 480, `wide: main ≥ 480px (${m.width})`);
+  check(Math.round(s.width) === 256 && Math.round(c.width) === 372, `wide: sidebar 256px, chat 384px column incl. 12px gap (got ${s.width}, ${c.width})`);
+  check(m.width >= 560, `wide: main ≥ 560px (${m.width})`);
   check(await noHScroll(p), "wide: no horizontal scroll");
   check(!(await visible(p, '[data-hk-action="nav-close"]')) && !(await visible(p, '[data-hk-action="sheet-toggle"]')), "wide: drawer close and sheet toggle hidden");
   check(await visible(p, "[data-demo-send]") && (await p.locator("[data-demo-send]").evaluate((b) => getComputedStyle(b).backgroundColor)) !== "rgba(0, 0, 0, 0)", "wide: send button has a filled background");
@@ -100,7 +100,7 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
   check(!(await visible(p, ".hk-sidebar")), "medium: sidebar hidden by default");
   check(!(await visible(p, '[data-hk-action="sheet-toggle"]')), "medium: sheet toggle hidden");
   const [m, c] = [await box(p, ".hk-main"), await box(p, ".hk-chat")];
-  check(m.x < c.x && Math.round(c.width) === 320, `medium: main | chat, chat 320px (${c.width})`);
+  check(m.x < c.x && Math.round(c.width) === 324, `medium: main | chat, chat 336px column incl. gap (${c.width})`);
   await p.screenshot({ path: `${SHOTS}/medium.png` });
   const toggle = '.hk-main [data-hk-action="nav-toggle"]';
   await p.click(toggle);
@@ -148,7 +148,7 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
   await p.click('[data-hk-action="sheet-toggle"]');
   check(await visible(p, ".hk-chat__log"), "compact: sheet toggle expands conversation");
   const c2 = await box(p, ".hk-chat");
-  check(c2.height > vp.height * 0.45 && c2.height < vp.height * 0.8, `compact: expanded sheet 45–80% of height (${Math.round(c2.height)}px)`);
+  check(c2.y <= 80 && c2.y + c2.height >= vp.height - 2, `compact: expanded sheet fills the screen below the main header (top ${Math.round(c2.y)}px)`);
   await p.screenshot({ path: `${SHOTS}/compact-expanded.png` });
   await p.focus("#composer-input");
   await p.keyboard.press("Escape");

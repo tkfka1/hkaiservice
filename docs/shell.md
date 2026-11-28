@@ -6,11 +6,11 @@ Every hkaiservice page uses one shell: navigation (left), main (center), AI chat
 
 | Mode | Width | Sidebar | Main | Chat |
 | --- | --- | --- | --- | --- |
-| wide | ≥ 1200px | inline, 240px, user can collapse | fluid, min ~480px | inline, 360px, user can close |
-| medium | 900–1199px | modal drawer from the left (hamburger) | fluid | inline, 320px, user can close |
+| wide | ≥ 1200px | inline on the canvas, 256px, user can collapse | fluid on the canvas, min 560px | floating white card, 384px column (12px gap), user can close |
+| medium | 900–1199px | modal drawer from the left (hamburger) | fluid | floating card, 336px column, user can close |
 | compact | < 900px | modal drawer from the left (hamburger) | fills the screen | docked at the bottom: composer always visible, conversation expands upward |
 
-Breakpoints are fixed in CSS (`1200px`, `900px`); they are not tokens because media queries cannot read custom properties. Pane sizes are tokens: `--hk-shell-sidebar-width`, `--hk-shell-chat-width`, `--hk-shell-chat-width-md`, `--hk-shell-header-height`.
+Breakpoints are fixed in CSS (`1200px`, `900px`); they are not tokens because media queries cannot read custom properties. Pane sizes are tokens: `--hk-shell-sidebar-width`, `--hk-shell-chat-width`, `--hk-shell-chat-width-md`, `--hk-shell-header-height`, `--hk-shell-gap`.
 
 ## Required markup
 
@@ -36,7 +36,7 @@ Breakpoints are fixed in CSS (`1200px`, `900px`); they are not tokens because me
     <header class="hk-main__header">
       <button class="hk-btn hk-btn--icon" type="button" data-hk-action="nav-toggle" aria-controls="hk-sidebar"
               aria-expanded="true" data-hk-label-open="메뉴 접기" data-hk-label-closed="메뉴 열기" aria-label="메뉴">…</button>
-      <span class="hk-main__title">현재 위치</span>
+      <span class="hk-main__title"><a class="hk-main__crumb" href="/projects">상위 화면</a>현재 화면</span>
       <div class="hk-main__actions">
         <button class="hk-btn hk-btn--icon" type="button" data-hk-action="chat-toggle" aria-controls="hk-chat"
                 aria-expanded="true" data-hk-label-open="채팅 닫기" data-hk-label-closed="채팅 열기" aria-label="채팅">…</button>
@@ -91,7 +91,8 @@ Drawer (medium and compact):
 Compact chat:
 
 - Peek state shows the header and composer only (about 160px). The page stays interactive; the sheet is not modal.
-- `sheet-toggle`, `HK.expandSheet()`, or sending a message expands the conversation to about 60% of the viewport. Esc inside the chat collapses it.
+- Expanding: tap the chat header or the chevron, drag the header up, focus the composer, send a message, or call `HK.expandSheet()`. The expanded sheet covers everything below the main header.
+- Collapsing: tap the header or the chevron again, drag the header down, tap the page above the sheet, or press Esc inside the chat.
 - When the on-screen keyboard opens and the browser does not resize the layout (iOS Safari), `hk.js` sets `--hk-viewport-height` from `visualViewport` so the composer stays above the keyboard.
 - Bottom padding respects `env(safe-area-inset-bottom)`.
 

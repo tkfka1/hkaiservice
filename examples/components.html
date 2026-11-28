@@ -72,7 +72,7 @@
               data-hk-label-open="메뉴 접기" data-hk-label-closed="메뉴 열기" aria-label="메뉴" data-hk-tooltip>
         <svg class="hk-icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
-      <span class="hk-main__title">디자인 시스템 / 컴포넌트</span>
+      <span class="hk-main__title"><a class="hk-main__crumb" href="../">디자인 시스템</a>컴포넌트</span>
       <div class="hk-main__actions">
         <button class="hk-btn hk-btn--icon" type="button" data-hk-action="chat-toggle" aria-controls="hk-chat" aria-expanded="true"
                 data-hk-label-open="채팅 닫기" data-hk-label-closed="채팅 열기" aria-label="채팅" data-hk-tooltip>
@@ -89,8 +89,8 @@
           </div>
         </div>
 
-        <section class="hk-section" aria-labelledby="c-button">
-          <h2 id="c-button">Button</h2>
+        <section class="hk-panel" aria-labelledby="c-button">
+          <h2 class="hk-panel__title" id="c-button">버튼</h2>
           <div class="hk-cluster">
             <button class="hk-btn hk-btn--primary" type="button">변경 사항 저장</button>
             <button class="hk-btn" type="button">취소</button>
@@ -101,6 +101,7 @@
           </div>
           <div class="hk-cluster">
             <button class="hk-btn hk-btn--sm" type="button"><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>작은 버튼</button>
+            <button class="hk-btn hk-btn--lg hk-btn--primary" type="button">큰 버튼</button>
             <button class="hk-btn hk-btn--icon" type="button" aria-label="검색" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
             <button class="hk-btn hk-btn--icon" type="button" aria-label="설정" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
             <button class="hk-btn hk-btn--icon hk-btn--primary" type="button" aria-label="보내기" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
@@ -108,8 +109,8 @@
           </div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-form">
-          <h2 id="c-form">Form</h2>
+        <section class="hk-panel" aria-labelledby="c-form">
+          <h2 class="hk-panel__title" id="c-form">입력</h2>
           <div class="hk-grid">
             <div class="hk-field">
               <label class="hk-label" for="f1">프로젝트 이름</label>
@@ -143,15 +144,15 @@
           </div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-feedback">
-          <h2 id="c-feedback">Badge, banner, toast</h2>
+        <section class="hk-panel" aria-labelledby="c-feedback">
+          <h2 class="hk-panel__title" id="c-feedback">배지, 배너, 토스트</h2>
           <div class="hk-cluster">
             <span class="hk-badge">기본</span>
             <span class="hk-badge hk-badge--accent">새 기능</span>
             <span class="hk-badge hk-badge--success"><span class="hk-badge__dot"></span>완료</span>
             <span class="hk-badge hk-badge--warning"><span class="hk-badge__dot"></span>확인 필요</span>
             <span class="hk-badge hk-badge--danger"><span class="hk-badge__dot"></span>실패</span>
-            <span class="hk-avatar" aria-hidden="true">김</span>
+            <span class="hk-avatar" aria-hidden="true">홍</span>
             <span class="hk-text-ui">단축키 <kbd class="hk-kbd">Ctrl</kbd> + <kbd class="hk-kbd">K</kbd></span>
           </div>
           <div class="hk-banner hk-banner--info"><svg class="hk-icon" aria-hidden="true"><use href="#i-info"/></svg><div class="hk-banner__body"><p class="hk-banner__title">새 문서 형식을 지원합니다</p><p>이제 한글(HWP) 파일도 올릴 수 있습니다.</p></div></div>
@@ -160,8 +161,8 @@
           <div><button class="hk-btn" type="button" data-demo-toast="변경 사항을 저장했습니다.">토스트 보기</button></div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-tabs">
-          <h2 id="c-tabs">Tabs</h2>
+        <section class="hk-panel" aria-labelledby="c-tabs">
+          <h2 class="hk-panel__title" id="c-tabs">탭</h2>
           <div data-hk-tabs>
             <div class="hk-tabs__list" role="tablist" aria-label="예시 탭">
               <button class="hk-tabs__tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">개요</button>
@@ -174,9 +175,10 @@
           </div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-list">
-          <h2 id="c-list">Card, list, table</h2>
-          <div class="hk-grid">
+        <section class="hk-section" aria-labelledby="c-cards">
+          <h2 id="c-cards">카드</h2>
+          <p class="hk-text-muted hk-text-ui">카드는 회색 바탕 위에 둡니다. 패널 안에 넣지 않습니다.</p>
+          <div class="hk-grid" style="--hk-grid-min: 13rem">
             <a class="hk-card" href="#">
               <div class="hk-card__header"><span class="hk-card__title">계약서 검토</span><span class="hk-badge hk-badge--success">완료</span></div>
               <p class="hk-card__meta">문서 3개 · 2일 전</p>
@@ -190,6 +192,10 @@
               <p class="hk-card__meta">문서 1개 · 방금</p>
             </a>
           </div>
+        </section>
+
+        <section class="hk-panel" aria-labelledby="c-list">
+          <h2 class="hk-panel__title" id="c-list">목록과 표</h2>
           <ul class="hk-list">
             <li class="hk-list__item"><span class="hk-avatar" aria-hidden="true">이</span><div class="hk-list__main"><span class="hk-list__title">이서준</span><span class="hk-list__meta">편집자 · seojun@company.com</span></div><button class="hk-btn hk-btn--icon" type="button" aria-label="이서준 더 보기"><svg class="hk-icon" aria-hidden="true"><use href="#i-more"/></svg></button></li>
             <li class="hk-list__item"><span class="hk-avatar" aria-hidden="true">박</span><div class="hk-list__main"><span class="hk-list__title">박지민</span><span class="hk-list__meta">보기 전용 · jimin@company.com</span></div><button class="hk-btn hk-btn--icon" type="button" aria-label="박지민 더 보기"><svg class="hk-icon" aria-hidden="true"><use href="#i-more"/></svg></button></li>
@@ -205,8 +211,8 @@
           </div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-loading">
-          <h2 id="c-loading">Loading and empty</h2>
+        <section class="hk-panel" aria-labelledby="c-loading">
+          <h2 class="hk-panel__title" id="c-loading">로딩과 빈 상태</h2>
           <div class="hk-stack hk-gap-2" aria-hidden="true">
             <span class="hk-skeleton" style="inline-size: 40%"></span>
             <span class="hk-skeleton" style="inline-size: 90%"></span>
@@ -221,8 +227,8 @@
           </div>
         </section>
 
-        <section class="hk-section" aria-labelledby="c-overlay">
-          <h2 id="c-overlay">Dialog and menu</h2>
+        <section class="hk-panel" aria-labelledby="c-overlay">
+          <h2 class="hk-panel__title" id="c-overlay">대화상자와 메뉴</h2>
           <div class="hk-cluster">
             <button class="hk-btn" type="button" data-hk-dialog-open="demo-dialog">팀원 초대</button>
             <button class="hk-btn" type="button" popovertarget="demo-menu" aria-haspopup="menu" aria-expanded="false">메뉴 열기<svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
@@ -271,7 +277,7 @@
       <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변">
         <div class="hk-msg__body hk-prose">
           <p>담당자별 할 일입니다<a class="hk-cite" href="#" aria-label="출처 1">1</a>.</p>
-          <table><thead><tr><th>담당</th><th>할 일</th><th>기한</th></tr></thead><tbody><tr><td>김하경</td><td>예산안 수정</td><td>12-02</td></tr><tr><td>이서준</td><td>고객 인터뷰 3건</td><td>12-05</td></tr></tbody></table>
+          <table><thead><tr><th>담당</th><th>할 일</th><th>기한</th></tr></thead><tbody><tr><td>홍길동</td><td>예산안 수정</td><td>12-02</td></tr><tr><td>이서준</td><td>고객 인터뷰 3건</td><td>12-05</td></tr></tbody></table>
           <p>CSV로 내보내려면 아래 코드를 쓰세요.</p>
           <div class="hk-code">
             <div class="hk-code__header"><span>python</span><button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="코드 복사" data-hk-tooltip><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
@@ -282,8 +288,7 @@ with open("tasks.csv", "w", newline="") as f:
         </div>
       </article>
       <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변" aria-busy="true">
-        <div class="hk-msg__meta">작성 중</div>
-        <div class="hk-msg__body hk-prose"><p>일정 충돌이 있는지 확인하고 있습니다</p></div>
+        <div class="hk-msg__body"><span class="hk-typing" aria-hidden="true"><span></span><span></span><span></span></span></div>
       </article>
       <article class="hk-msg hk-msg--assistant hk-msg--error" aria-label="오류">
         <div class="hk-msg__body">응답을 받지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.</div>
@@ -296,7 +301,6 @@ with open("tasks.csv", "w", newline="") as f:
         <label class="hk-visually-hidden" for="composer-input">메시지</label>
         <textarea class="hk-composer__input" id="composer-input" name="message" rows="1" placeholder="메시지를 입력하세요" data-hk-composer-input></textarea>
         <div class="hk-composer__actions">
-          <span class="hk-composer__hint">Enter 전송 · Shift+Enter 줄바꿈</span>
           <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기" data-demo-send>
             <svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
           </button>

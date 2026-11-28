@@ -18,9 +18,8 @@ Source: `examples/settings.html`, `examples/components.html` and `index.html`.
   <form method="dialog">
     <div class="hk-dialog__header">
       <h2 class="hk-dialog__title" id="dw-title">워크스페이스를 삭제할까요?</h2>
-      <button class="hk-btn hk-btn--icon" value="cancel" aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="hk-dialog__body"><p id="dw-desc">「하경 컨설팅」의 프로젝트 12개와 모든 대화 기록이 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
+    <div class="hk-dialog__body"><p id="dw-desc">「에이컴퍼니」의 프로젝트 12개와 모든 대화 기록이 삭제됩니다. 삭제한 뒤에는 되돌릴 수 없습니다.</p></div>
     <div class="hk-dialog__footer">
       <button class="hk-btn" value="cancel" autofocus>취소</button>
       <button class="hk-btn hk-btn--danger" value="delete">삭제</button>
@@ -62,6 +61,8 @@ Dialog with a form (from `examples/components.html`). Close and cancel buttons n
 
 If sending fails, keep the dialog open and show a `.hk-banner--danger` at the top of `.hk-dialog__body`.
 
+Confirm dialogs have no close icon: 「취소」 closes them. Form dialogs may keep the icon.
+
 Place every `<dialog>` after `.hk-shell`, as a direct child of `<body>`. A dialog is its own view: it may have one primary button even if the page has one too. Destructive actions started from a menu still open a confirm dialog with a `.hk-btn--danger` action.
 
 ```html
@@ -78,19 +79,20 @@ Place every `<dialog>` after `.hk-shell`, as a direct child of `<body>`. A dialo
 
 ## Variants and states
 
-- Dialog parts: `__header`, `__title`, `__body`, `__footer`. Width is at most 32rem. The body scrolls.
+- Dialog parts: `__header`, `__title`, `__body`, `__footer`. The dialog is white with a 24px radius, no border and the overlay shadow. Width is at most 30rem (480px), or the viewport minus 32px. The title is heading type (20px, bold), the body text is 17px, and the body scrolls.
+- Footer buttons share the width equally (a grid of equal columns) and are 52px tall with 17px text. Use two buttons, cancel first. Do not add `--block` or `--sm`.
 - Close the dialog with a `<form method="dialog">` button. Its `value` becomes `dialog.returnValue`. Read it in the `close` event.
-- Menu: `.hk-menu__item--danger` for destructive items. A menu item can carry `data-hk-dialog-open`.
-- Tooltip: `data-hk-tooltip="text"` shows the text. An empty attribute shows `aria-label`. `hk.js` creates the `.hk-tooltip` element. Do not write it yourself.
+- Menu: a white popover with a 20px radius, 8px padding, at least 13rem wide, with the overlay shadow. Items are 44px tall with a 12px radius and 17px text. Hover and keyboard focus show a gray fill. `.hk-menu__item--danger` marks destructive items. A menu item can carry `data-hk-dialog-open`.
+- Tooltip: a dark (`--hk-color-bg-inverse`) 8px-radius label in 13px text, at most 16rem wide. `data-hk-tooltip="text"` shows the text. An empty attribute shows `aria-label`. `hk.js` creates the `.hk-tooltip` element. Do not write it yourself.
 
 ## Accessibility
 
-- Dialog: `hk.js` calls `showModal()`. The browser traps focus, makes the page inert, closes on Escape and returns focus to the button. `hk.js` also closes with `"cancel"` on a click on the backdrop. The handler is delegated, so dialogs added later work too.
+- Dialog: `hk.js` calls `showModal()` and focuses the dialog itself, so no button gets a focus ring the user did not choose. If you open a dialog from your own code, call `HK.openDialog(el)`. Put `autofocus` on a field to focus it instead. The browser traps focus, makes the page inert, closes on Escape and returns focus to the button. `hk.js` also closes with `"cancel"` on a click on the backdrop. The handler is delegated, so dialogs added later work too.
 - Name the dialog with `aria-labelledby` and describe it with `aria-describedby`. Put `autofocus` on the safe button. In a destructive dialog that is "취소".
 - Dialog footer buttons repeat the action: "취소" and "삭제".
 - Menu: the invoker has `popovertarget` and `aria-haspopup="menu"`. `hk.js` keeps `aria-expanded` current, places the menu under the invoker (above it if there is no room) and moves focus to the first item.
 - Menu keys: ArrowDown and ArrowUp move with wrap, Home and End jump, Escape and outside click close (native popover), a click on an item closes it. One invoker per menu. Menus added after page load (new list rows) need `HK.initMenus(container)`.
-- Menu items are 32px, and 44px on touch.
+- Menu items are 44px tall on every pointer.
 - Tooltip: shown after 400ms of hover, at once on keyboard focus-visible. Hidden on pointer out, blur and scroll. The element is `aria-hidden`, and it is only set up when the device supports hover. Touch users get no tooltip.
 - A tooltip is never the only name. The control needs `aria-label` or visible text.
 

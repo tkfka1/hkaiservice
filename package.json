@@ -1,6 +1,6 @@
 {
   "name": "hkaiservice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Korean-first base design system for AI services, written for AI coding agents. App shell: sidebar | main | chat.",
   "license": "MIT",
   "author": "tkfka1",
@@ -58,7 +58,7 @@
     "lint:design": "design.md lint DESIGN.md",
     "test": "npm run check:generated && npm run check:contrast && npm run lint:css && npm run lint:design",
     "serve": "npx --yes http-server -p 4173 -c-1 .",
-    "test:e2e": "node scripts/e2e.mjs && node scripts/e2e-edge.mjs"
+    "test:e2e": "node scripts/e2e.mjs && node scripts/e2e-edge.mjs && node scripts/e2e-sheet.mjs"
   },
   "devDependencies": {
     "@google/design.md": "^0.4.0",

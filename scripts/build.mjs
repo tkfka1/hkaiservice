@@ -78,7 +78,7 @@ const px = (tokens, p) => { const d = resolve(tokens, tokens.get(p).value); retu
 const q = (s) => `"${s}"`;
 const COLOR_MAP = [
   ["canvas", "color.bg.canvas"], ["surface", "color.bg.surface"], ["sunken", "color.bg.sunken"],
-  ["muted", "color.bg.muted"], ["on-surface", "color.fg.default"], ["on-surface-muted", "color.fg.muted"],
+  ["muted", "color.bg.muted"], ["field", "color.bg.field"], ["control", "color.bg.control"], ["on-surface", "color.fg.default"], ["on-surface-muted", "color.fg.muted"],
   ["on-surface-subtle", "color.fg.subtle"], ["border", "color.border.default"], ["border-strong", "color.border.strong"],
   ["focus", "color.border.focus"], ["primary", "color.accent.bg"], ["primary-hover", "color.accent.bg-hover"],
   ["on-primary", "color.fg.on-accent"], ["primary-subtle", "color.accent.subtle"], ["on-primary-subtle", "color.accent.subtle-fg"],
@@ -138,37 +138,42 @@ components:
     backgroundColor: "{colors.light.primary-hover}"
     textColor: "{colors.light.on-primary}"
   button-secondary:
-    backgroundColor: "{colors.light.surface}"
+    backgroundColor: "{colors.light.control}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
     height: ${px(light, "size.control-md")}
   input:
-    backgroundColor: "{colors.light.surface}"
+    backgroundColor: "{colors.light.field}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
     height: ${px(light, "size.control-md")}
+  panel:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
+    rounded: "{rounded.lg}"
+    padding: 24px
   card:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.lg}"
-    padding: 16px
+    padding: 20px
   nav-item-selected:
-    backgroundColor: "{colors.light.primary-subtle}"
-    textColor: "{colors.light.on-primary-subtle}"
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
     rounded: "{rounded.md}"
   message-user:
-    backgroundColor: "{colors.light.primary-subtle}"
-    textColor: "{colors.light.on-surface}"
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.on-primary}"
     rounded: "{rounded.lg}"
   message-assistant:
     backgroundColor: "{colors.light.muted}"
     textColor: "{colors.light.on-surface}"
     rounded: "{rounded.lg}"
-${[["app-canvas", "canvas", "on-surface"], ["sidebar", "sunken", "on-surface"], ["help-text", "surface", "on-surface-muted"],
+${[["app-canvas", "canvas", "on-surface"], ["sidebar", "canvas", "on-surface-muted"], ["help-text", "surface", "on-surface-muted"], ["button-default", "control", "on-surface"], ["field-placeholder", "field", "on-surface-subtle"],
    ["placeholder", "surface", "on-surface-subtle"], ["link", "surface", "primary"], ["badge-danger", "error-subtle", "error"],
    ["badge-success", "success-subtle", "success"], ["badge-warning", "warning-subtle", "warning"]]
   .map(([n, bg, fg]) => `  ${n}:\n    backgroundColor: "{colors.light.${bg}}"\n    textColor: "{colors.light.${fg}}"`).join("\n")}
-${[["button-primary", "primary", "on-primary"], ["surface", "surface", "on-surface"], ["sidebar", "sunken", "on-surface-muted"],
+${[["button-primary", "primary", "on-primary"], ["surface", "surface", "on-surface"], ["sidebar", "canvas", "on-surface-muted"], ["button-default", "control", "on-surface"], ["field-placeholder", "field", "on-surface-subtle"],
    ["placeholder", "surface", "on-surface-subtle"], ["nav-item-selected", "primary-subtle", "on-primary-subtle"],
    ["message-assistant", "muted", "on-surface"], ["badge-danger", "error-subtle", "error"], ["badge-success", "success-subtle", "success"],
    ["badge-warning", "warning-subtle", "warning"], ["app-canvas", "canvas", "on-surface"]]

@@ -1,4 +1,5 @@
 /* hkaiservice app shell: sidebar | main | chat.
+   Look: everything sits on the gray canvas; page content is grouped in white panels; the chat pane floats as a white card.
    Layer order puts hk.shell after hk.components so shell rules (e.g. hiding mode-specific buttons) win.
    Modes (viewport width):
      wide    >= 1200px : three panes. Sidebar and chat can be collapsed by the user.
@@ -27,14 +28,13 @@
   .hk-shell[data-chat="closed"] { --_chat-w: 0px; }
   .hk-shell[data-chat="closed"] .hk-chat { display: none; }
 
-  /* ---------- Sidebar ---------- */
+  /* ---------- Sidebar: flush on the canvas, no border ---------- */
   .hk-sidebar {
     grid-area: sidebar;
     display: flex;
     flex-direction: column;
     min-block-size: 0;
-    background: var(--hk-color-bg-sunken);
-    border-inline-end: 1px solid var(--hk-color-border-default);
+    background: var(--hk-color-bg-canvas);
   }
   .hk-sidebar__header {
     display: flex;
@@ -42,7 +42,7 @@
     gap: var(--hk-space-2);
     flex: none;
     block-size: var(--hk-shell-header-height);
-    padding-inline: var(--hk-space-4) var(--hk-space-2);
+    padding-inline: var(--hk-space-5) var(--hk-space-3);
   }
   .hk-sidebar__brand {
     display: flex;
@@ -50,47 +50,45 @@
     gap: var(--hk-space-2);
     margin-inline-end: auto;
     color: var(--hk-color-fg-default);
-    font: var(--hk-text-label);
+    font: var(--hk-text-heading);
     font-size: var(--hk-font-size-md);
-    font-weight: var(--hk-font-weight-semibold);
     text-decoration: none;
   }
   .hk-sidebar__mark {
     display: inline-grid;
     place-items: center;
     flex: none;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
+    inline-size: 2rem;
+    block-size: 2rem;
     border-radius: var(--hk-radius-md);
-    background: var(--hk-color-fg-default);
-    color: var(--hk-color-bg-surface);
+    background: var(--hk-color-accent-bg);
+    color: var(--hk-color-fg-on-accent);
     font: var(--hk-text-caption);
-    font-weight: var(--hk-font-weight-semibold);
+    font-weight: var(--hk-font-weight-bold);
   }
   .hk-sidebar__body {
     flex: 1;
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--hk-space-2);
+    padding: var(--hk-space-2) var(--hk-space-3);
   }
   .hk-sidebar__footer {
     flex: none;
-    padding: var(--hk-space-2);
-    border-block-start: 1px solid var(--hk-color-border-default);
+    padding: var(--hk-space-3);
   }
   .hk-sidebar [data-hk-action="nav-close"] { display: none; }
 
   .hk-scrim { display: none; }
 
-  /* ---------- Main ---------- */
+  /* ---------- Main: canvas background, content grouped in panels ---------- */
   .hk-main {
     grid-area: main;
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
     min-block-size: 0;
-    background: var(--hk-color-bg-surface);
+    background: var(--hk-color-bg-canvas);
     container: hk-main / inline-size;
   }
   .hk-main__header {
@@ -99,8 +97,7 @@
     gap: var(--hk-space-2);
     flex: none;
     block-size: var(--hk-shell-header-height);
-    padding-inline: var(--hk-space-2) var(--hk-space-3);
-    border-block-end: 1px solid var(--hk-color-border-default);
+    padding-inline: var(--hk-space-3) var(--hk-space-4);
     padding-block-start: env(safe-area-inset-top, 0px);
     box-sizing: content-box;
   }
@@ -108,12 +105,14 @@
     flex: 1;
     min-inline-size: 0;
     overflow: hidden;
+    color: var(--hk-color-fg-default);
     font: var(--hk-text-label);
     font-size: var(--hk-font-size-md);
-    font-weight: var(--hk-font-weight-semibold);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  .hk-main__crumb { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-medium); text-decoration: none; }
+  .hk-main__crumb::after { content: " / "; color: var(--hk-color-fg-subtle); }
   .hk-main__actions { display: flex; align-items: center; gap: var(--hk-space-1); }
   .hk-main__body {
     flex: 1;
@@ -123,19 +122,18 @@
     scrollbar-gutter: stable;
   }
 
-  /* Page content inside main. */
   .hk-content {
     inline-size: 100%;
     max-inline-size: var(--hk-shell-content-max);
     margin-inline: auto;
-    padding: var(--hk-space-6) var(--hk-space-6) var(--hk-space-12);
+    padding: var(--hk-space-2) var(--hk-space-8) var(--hk-space-16);
     display: flex;
     flex-direction: column;
-    gap: var(--hk-space-6);
+    gap: var(--hk-space-4);
   }
   .hk-content--full { max-inline-size: none; }
   @container hk-main (max-width: 40rem) {
-    .hk-content { padding: var(--hk-space-4) var(--hk-space-4) var(--hk-space-8); gap: var(--hk-space-5); }
+    .hk-content { padding: var(--hk-space-1) var(--hk-space-4) var(--hk-space-10); gap: var(--hk-space-3); }
   }
 
   .hk-page-header {
@@ -143,16 +141,17 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--hk-space-3) var(--hk-space-4);
+    gap: var(--hk-space-4);
+    padding-block: var(--hk-space-4) var(--hk-space-3);
   }
-  .hk-page-header__text { display: flex; flex-direction: column; gap: var(--hk-space-1); min-inline-size: 0; }
+  .hk-page-header__text { display: flex; flex-direction: column; gap: var(--hk-space-2); min-inline-size: 0; }
   .hk-page-header__desc { color: var(--hk-color-fg-muted); font: var(--hk-text-ui); }
   .hk-page-header__actions { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); }
 
-  .hk-section { display: flex; flex-direction: column; gap: var(--hk-space-3); }
+  .hk-section { display: flex; flex-direction: column; gap: var(--hk-space-4); }
   .hk-section__header { display: flex; align-items: center; justify-content: space-between; gap: var(--hk-space-3); }
 
-  /* ---------- Chat pane ---------- */
+  /* ---------- Chat pane: a floating white card ---------- */
   .hk-chat {
     grid-area: chat;
     position: relative;
@@ -160,24 +159,25 @@
     flex-direction: column;
     min-block-size: 0;
     min-inline-size: 0;
-    background: var(--hk-color-bg-sunken);
-    border-inline-start: 1px solid var(--hk-color-border-default);
+    margin: var(--hk-shell-gap) var(--hk-shell-gap) var(--hk-shell-gap) 0;
+    border-radius: var(--hk-radius-xl);
+    background: var(--hk-color-bg-surface);
+    overflow: hidden;
     container: hk-chat / inline-size;
   }
   .hk-chat__header {
     display: flex;
     align-items: center;
-    gap: var(--hk-space-2);
+    gap: var(--hk-space-1);
     flex: none;
-    block-size: var(--hk-shell-header-height);
-    padding-inline: var(--hk-space-4) var(--hk-space-2);
-    border-block-end: 1px solid var(--hk-color-border-default);
+    block-size: calc(var(--hk-shell-header-height) - var(--hk-shell-gap));
+    padding-inline: var(--hk-space-5) var(--hk-space-3);
   }
   .hk-chat__title {
     flex: 1;
     min-inline-size: 0;
-    font: var(--hk-text-label);
-    font-weight: var(--hk-font-weight-semibold);
+    font: var(--hk-text-heading);
+    font-size: var(--hk-font-size-md);
   }
   .hk-chat [data-hk-action="sheet-toggle"] { display: none; }
   .hk-chat__log {
@@ -186,10 +186,12 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    padding: var(--hk-space-4);
+    padding: var(--hk-space-2) var(--hk-space-5) var(--hk-space-4);
     display: flex;
     flex-direction: column;
-    gap: var(--hk-space-4);
+    gap: var(--hk-space-5);
+    /* stylelint-disable-next-line function-disallowed-list -- alpha mask for the scroll edge, not a visible gradient */
+    mask-image: linear-gradient(transparent, currentcolor var(--hk-space-4));
   }
   .hk-chat__jump {
     position: absolute;
@@ -202,7 +204,7 @@
   }
   .hk-chat__footer {
     flex: none;
-    padding: var(--hk-space-3);
+    padding: var(--hk-space-2) var(--hk-space-3) var(--hk-space-3);
     padding-block-end: max(var(--hk-space-3), env(safe-area-inset-bottom, 0px));
   }
 
@@ -225,7 +227,9 @@
       inline-size: min(18rem, 85vw);
       padding-block-start: env(safe-area-inset-top, 0px);
       padding-inline-start: env(safe-area-inset-left, 0px);
-      border-inline-end: 0;
+      background: var(--hk-color-bg-surface);
+      border-start-end-radius: var(--hk-radius-xl);
+      border-end-end-radius: var(--hk-radius-xl);
       box-shadow: var(--hk-shadow-overlay);
       transform: translateX(-100%);
       visibility: hidden;
@@ -249,7 +253,7 @@
     }
   }
 
-  /* ---------- compact: chat docked at the bottom ---------- */
+  /* ---------- compact: chat docked at the bottom as a sheet ---------- */
   @media (max-width: 899.98px) {
     .hk-shell,
     .hk-shell[data-sidebar="collapsed"],
@@ -264,50 +268,49 @@
     .hk-chat [data-hk-action="sheet-toggle"] { display: inline-flex; }
 
     .hk-chat {
-      border-inline-start: 0;
-      border-block-start: 1px solid var(--hk-color-border-default);
-      border-start-start-radius: var(--hk-radius-xl);
-      border-start-end-radius: var(--hk-radius-xl);
-      box-shadow: var(--hk-shadow-overlay);
+      margin: calc(-1 * var(--hk-radius-xl)) 0 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      box-shadow: 0 -1px 0 var(--hk-color-border-default), var(--hk-shadow-overlay);
       z-index: var(--hk-z-sheet);
-      margin-block-start: calc(-1 * var(--hk-radius-xl));
+      transition: transform var(--hk-duration-base) var(--hk-ease-standard);
     }
     .hk-chat__header {
       block-size: var(--hk-size-control-lg);
-      border-block-end: 0;
-      padding-inline: var(--hk-space-4) var(--hk-space-1);
+      padding-block-start: var(--hk-space-2);
+      padding-inline: var(--hk-space-5) var(--hk-space-2);
+      cursor: pointer;
+      touch-action: none; /* hk.js handles vertical drags on the header */
+      user-select: none;
     }
+    .hk-chat [data-hk-action="sheet-toggle"] .hk-icon { transition: transform var(--hk-duration-base) var(--hk-ease-standard); }
+    .hk-shell[data-sheet="expanded"] .hk-chat [data-hk-action="sheet-toggle"] .hk-icon { transform: rotate(180deg); }
     .hk-chat__header::before {
       content: "";
       position: absolute;
-      inset-block-start: var(--hk-space-1);
+      inset-block-start: var(--hk-space-2);
       inset-inline: 0;
       margin-inline: auto;
-      inline-size: 2.25rem;
-      block-size: 0.25rem;
+      inline-size: 2.5rem;
+      block-size: 0.3125rem;
       border-radius: var(--hk-radius-full);
-      background: var(--hk-color-border-strong);
+      background: var(--hk-color-bg-emphasis);
     }
-    /* Peek: only header + composer. Expanded: log grows up to ~60% of the viewport. */
+    /* Peek: header + composer. Expanded: the sheet covers everything below the main header. */
     .hk-chat__log { display: none; }
-    .hk-shell[data-sheet="expanded"] .hk-chat__log {
-      display: flex;
-      flex: none;
-      block-size: clamp(10rem, calc(var(--hk-viewport-height, 100dvh) * 0.6 - 9rem), 36rem);
-      border-block-start: 1px solid var(--hk-color-border-default);
+    .hk-shell[data-sheet="expanded"] .hk-chat {
+      block-size: calc(var(--hk-viewport-height, 100dvh) - var(--hk-shell-header-height) - env(safe-area-inset-top, 0px));
     }
+    .hk-shell[data-sheet="expanded"] .hk-chat__log { display: flex; flex: 1; }
+    .hk-chat[data-dragging] { transition: none; }
     .hk-shell:not([data-sheet="expanded"]) .hk-chat__jump { display: none; }
     .hk-chat__footer { padding-block-start: 0; }
     .hk-main__header { padding-inline-end: var(--hk-space-2); }
     .hk-main__body { padding-block-end: var(--hk-radius-xl); }
   }
 
-  @media (pointer: coarse) {
-    .hk-main__header,
-    .hk-sidebar__header { min-block-size: var(--hk-size-control-lg); }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .hk-shell .hk-sidebar, .hk-shell[data-drawer="open"] .hk-sidebar { transition: none; }
+    .hk-shell .hk-sidebar,
+    .hk-shell[data-drawer="open"] .hk-sidebar { transition: none; }
   }
 }

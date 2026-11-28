@@ -8,8 +8,8 @@
   <title>새 화면 · hkaiservice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <!-- Paths point into this repo. In your app use your installed copy, or the CDN:
-       https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hkaiservice.css
-       https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.1.0/dist/hk.js -->
+       https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.2.0/dist/hkaiservice.css
+       https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.2.0/dist/hk.js -->
   <link rel="stylesheet" href="../dist/hkaiservice.css">
   <script src="../dist/hk.js" defer></script>
 </head>
@@ -96,7 +96,7 @@
           </div>
         </div>
 
-        <div class="hk-empty">
+        <div class="hk-empty hk-panel">
           <svg class="hk-icon" aria-hidden="true"><use href="#i-folder"/></svg>
           <h2 class="hk-empty__title">아직 프로젝트가 없습니다</h2>
           <p class="hk-empty__desc">프로젝트를 만들고 문서를 올리면 AI 어시스턴트가 내용을 분석합니다.</p>
@@ -121,6 +121,10 @@
       <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변">
         <div class="hk-msg__body hk-prose"><p>무엇을 도와드릴까요?</p></div>
       </article>
+      <div class="hk-chips" role="group" aria-label="추천 질문">
+        <button class="hk-chip" type="button">이 화면에서 할 수 있는 일 알려줘</button>
+        <button class="hk-chip" type="button">최근 변경 사항 요약해줘</button>
+      </div>
     </div>
     <button class="hk-btn hk-btn--sm hk-chat__jump" type="button" data-hk-action="chat-jump" hidden>최신 메시지로</button>
     <div class="hk-chat__footer">
@@ -128,7 +132,6 @@
         <label class="hk-visually-hidden" for="composer-input">메시지</label>
         <textarea class="hk-composer__input" id="composer-input" name="message" rows="1" placeholder="메시지를 입력하세요" data-hk-composer-input></textarea>
         <div class="hk-composer__actions">
-          <span class="hk-composer__hint">Enter 전송 · Shift+Enter 줄바꿈</span>
           <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기">
             <svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
           </button>

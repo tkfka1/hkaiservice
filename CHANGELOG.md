@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-11-28)
+
+Visual refresh in a Toss-like style. Breaking for anyone overriding sizes.
+
+- Gray canvas with white panels; almost no borders. New `.hk-panel` component; forms, lists and tables go inside panels.
+- Larger type: body 17px, UI 15px, title 26px bold, heading 20px bold. Weight 700 allowed for titles.
+- Larger radii (8/12/20/24px), larger controls (44px buttons, 52px inputs), new `.hk-btn--lg`.
+- Default button is gray filled; inputs are filled; tabs are segmented; user chat bubble is blue; chat pane floats as a card.
+- Shell widths: sidebar 256px, chat 384px (wide) / 336px (medium).
+- New tokens: `--hk-color-bg-field`, `--hk-color-bg-control`, `--hk-color-accent-bg-active`, `--hk-font-weight-bold`, `--hk-shell-gap`.
+
 ## 0.1.0 (2026-11-28)
 
 First public version.
