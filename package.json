@@ -27,6 +27,7 @@
   "type": "module",
   "files": [
     "index.html",
+    "template",
     "dist",
     "tokens",
     "docs",

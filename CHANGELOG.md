@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `template/`: standalone starter folder (CDN assets, AGENTS.md, CLAUDE.md). Use with `npx degit tkfka1/hkaiservice/template my-service` or GitHub "Use this template".
+
 ## 0.2.0 (2026-11-28)
 
 Visual refresh in a Toss-like style. Breaking for anyone overriding sizes.

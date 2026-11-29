@@ -15,6 +15,16 @@ AI 서비스용 기본 디자인 시스템입니다. 토스 같은 한국 앱 �
 
 ## 빠른 시작
 
+### 1. 템플릿으로 새 서비스 시작 (가장 쉬움)
+
+```sh
+npx degit tkfka1/hkaiservice/template my-service
+```
+
+`my-service/`에 바로 동작하는 화면(`index.html`)과 AI 에이전트 규칙(`AGENTS.md`, `CLAUDE.md`)이 생깁니다. 빌드나 설치는 필요 없습니다. 저장소 전체를 복사하려면 GitHub의 **Use this template** 버튼을 누릅니다.
+
+### 2. 기존 페이지에 불러오기
+
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -22,7 +32,7 @@ AI 서비스용 기본 디자인 시스템입니다. 토스 같은 한국 앱 �
 <script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.2.0/dist/hk.js" defer></script>
 ```
 
-그다음 [`examples/starter.html`](examples/starter.html)을 복사해서 `.hk-content` 안만 바꿉니다. 파일 안의 `../dist/` 경로는 위 CDN 주소나 설치 위치로 바꿉니다.
+그다음 [`template/index.html`](template/index.html)의 셸 구조를 그대로 쓰고 `.hk-content` 안만 바꿉니다.
 
 npm 프로젝트에서는 GitHub에서 바로 설치합니다.
 
@@ -57,7 +67,8 @@ import "hkaiservice/hk.js";    // 셸 동작 (드로어, 채팅 시트, 탭, 토
 | `docs/tokens.md` | 모든 `--hk-*` 토큰 표 (자동 생성) |
 | `tokens/` | 원본 토큰 (W3C DTCG 2025.10 JSON) |
 | `dist/` | 빌드 결과: `hkaiservice.css`, `tokens.css`, `tokens.json`, `hk.js` |
-| `examples/` | 시작 템플릿, 컴포넌트 모음, 설정 화면 |
+| `template/` | 복사해서 바로 쓰는 시작 폴더 (CDN 사용, AGENTS.md 포함) |
+| `examples/` | 컴포넌트 모음, 설정 화면, 저장소 안에서 쓰는 시작 화면 |
 | `docs/research/` | 설계 근거로 삼은 조사 노트와 출처 |
 
 ### 반응형 모드
