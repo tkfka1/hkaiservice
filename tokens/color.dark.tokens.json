@@ -48,6 +48,9 @@
         "$value": "{palette.grey.800}"
       },
       "on-accent": {
+        "$value": "{theme.dark.on}"
+      },
+      "on-danger": {
         "$value": "{palette.grey.0}"
       }
     },
@@ -59,27 +62,27 @@
         "$value": "{palette.dark.subtle}"
       },
       "focus": {
-        "$value": "{palette.blue.400}"
+        "$value": "{theme.dark.focus}"
       }
     },
     "accent": {
       "bg": {
-        "$value": "{palette.blue.500}"
+        "$value": "{theme.dark.bg}"
       },
       "bg-hover": {
-        "$value": "{palette.blue.600}"
+        "$value": "{theme.dark.bg-hover}"
       },
       "bg-active": {
-        "$value": "{palette.blue.700}"
+        "$value": "{theme.dark.bg-active}"
       },
       "fg": {
-        "$value": "{palette.blue.400}"
+        "$value": "{theme.dark.fg}"
       },
       "subtle": {
-        "$value": "{palette.blue.900}"
+        "$value": "{theme.dark.subtle}"
       },
       "subtle-fg": {
-        "$value": "{palette.blue.300}"
+        "$value": "{theme.dark.subtle-fg}"
       }
     },
     "danger": {

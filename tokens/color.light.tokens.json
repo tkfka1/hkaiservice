@@ -62,8 +62,12 @@
         "$description": "Text on bg.inverse."
       },
       "on-accent": {
-        "$value": "{palette.grey.0}",
+        "$value": "{theme.light.on}",
         "$description": "Text and icons on accent.bg and danger.bg."
+      },
+      "on-danger": {
+        "$value": "{palette.grey.0}",
+        "$description": "Text and icons on danger.bg (always white)."
       }
     },
     "border": {
@@ -76,33 +80,33 @@
         "$description": "Checkbox and radio boundaries."
       },
       "focus": {
-        "$value": "{palette.blue.500}",
+        "$value": "{theme.light.focus}",
         "$description": "2px focus ring and focused field border."
       }
     },
     "accent": {
       "bg": {
-        "$value": "{palette.blue.500}",
+        "$value": "{theme.light.bg}",
         "$description": "Primary button fill, user message bubble. One primary action per view."
       },
       "bg-hover": {
-        "$value": "{palette.blue.600}",
+        "$value": "{theme.light.bg-hover}",
         "$description": "Primary hover."
       },
       "bg-active": {
-        "$value": "{palette.blue.700}",
+        "$value": "{theme.light.bg-active}",
         "$description": "Primary pressed."
       },
       "fg": {
-        "$value": "{palette.blue.700}",
+        "$value": "{theme.light.fg}",
         "$description": "Links and accent text on canvas or surface."
       },
       "subtle": {
-        "$value": "{palette.blue.50}",
+        "$value": "{theme.light.subtle}",
         "$description": "Selected chip, info banner, accent badge."
       },
       "subtle-fg": {
-        "$value": "{palette.blue.700}",
+        "$value": "{theme.light.subtle-fg}",
         "$description": "Text on accent.subtle."
       }
     },

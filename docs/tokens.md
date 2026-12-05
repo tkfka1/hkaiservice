@@ -87,6 +87,7 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-color-fg-disabled` | color | #A3ABB5 / #626C7A | Disabled control text. Exempt from contrast rules. |
 | `--hk-color-fg-inverse` | color | #FFFFFF / #191F28 | Text on bg.inverse. |
 | `--hk-color-fg-on-accent` | color | #FFFFFF / #FFFFFF | Text and icons on accent.bg and danger.bg. |
+| `--hk-color-fg-on-danger` | color | #FFFFFF / #FFFFFF | Text and icons on danger.bg (always white). |
 | `--hk-color-border-default` | color | #E9ECEF / #2E3037 | Hairline dividers inside panels (table rows). Use sparingly. |
 | `--hk-color-border-strong` | color | #7F8894 / #8E96A1 | Checkbox and radio boundaries. |
 | `--hk-color-border-focus` | color | #1E6CE6 / #6AA5FA | 2px focus ring and focused field border. |
@@ -106,6 +107,21 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-color-warning-subtle` | color | #FFF4E0 / #332A1A | Warning banner and badge. |
 | `--hk-color-scrim` | color | #191F2866 / #02030699 | Backdrop behind drawers and dialogs. |
 | `--hk-color-shadow` | color | #191F281A / #00000180 | Shadow color for overlays. |
+
+## Accent themes
+
+Set `<html data-accent="NAME">` (or call `HK.accent.set("NAME")`). Only these variables change: \`--hk-color-fg-on-accent\`, \`--hk-color-border-focus\`, \`--hk-color-accent-bg\`, \`--hk-color-accent-bg-hover\`, \`--hk-color-accent-bg-active\`, \`--hk-color-accent-fg\`, \`--hk-color-accent-subtle\`, \`--hk-color-accent-subtle-fg\`.
+
+| Theme | Light primary | Dark primary | Description |
+| --- | --- | --- | --- |
+| `blue` (default) | #1E6CE6 | #1E6CE6 | Default. Bright Toss-like blue. General services. |
+| `teal` | #058081 | #058081 | Calm blue-green. Productivity, B2B. |
+| `green` | #02853C | #02853C | Trust and growth. Finance, health. |
+| `orange` | #BD5403 | #BD5403 | Energetic. Commerce, food, events. |
+| `pink` | #CA3A80 | #CA3A80 | Soft and friendly. Consumer, lifestyle. |
+| `graphite` | #191F28 | #ECEEF1 | No hue, near-black accent. Developer and pro tools. |
+
+`--hk-swatch-NAME` holds each theme's light primary color, for theme pickers only.
 
 ## Component custom properties
 

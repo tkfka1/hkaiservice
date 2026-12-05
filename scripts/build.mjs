@@ -3,7 +3,7 @@
 //        node scripts/build.mjs --check  (exit 1 if any generated file is stale)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { ROOT, loadThemes, resolve, cssValue, cssVar, isPublic, toHex } from "./lib/tokens.mjs";
+import { ROOT, loadThemes, accentNames, accentDescription, DEFAULT_ACCENT, resolve, cssValue, cssVar, isPublic, toHex } from "./lib/tokens.mjs";
 
 const pkg = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
 const CHECK = process.argv.includes("--check");
@@ -22,6 +22,31 @@ const block = (sel, tokens, paths, scheme) =>
   `${sel} {\n${scheme ? `  color-scheme: ${scheme};\n` : ""}${paths.map((p) => `  ${cssVar(p)}: ${val(tokens, p)};`).join("\n")}\n}`;
 const darkPaths = publicPaths.filter((p) => val(light, p) !== val(dark, p));
 
+// ---------- accent themes ----------
+const ACCENTS = accentNames();
+const accentPaths = publicPaths.filter((p) => /^color\.(accent\.|border\.focus$|fg\.on-accent$)/.test(p));
+const themeMaps = Object.fromEntries(ACCENTS.map((n) => [n, loadThemes(n)]));
+const swatches = ACCENTS.map((n) => `  --hk-swatch-${n}: ${val(themeMaps[n].light, "color.accent.bg")};`).join("\n");
+const accentBlocks = ACCENTS.filter((n) => n !== DEFAULT_ACCENT).map((n) => {
+  const { light: L, dark: D } = themeMaps[n];
+  const decl = (t) => accentPaths.map((p) => `  ${cssVar(p)}: ${val(t, p)};`).join("\n");
+  const sel = `[data-accent="${n}"]`;
+  return `/* ${n}: ${accentDescription(n)} */
+${sel} {
+${decl(L)}
+}
+[data-theme="dark"]${sel},
+[data-theme="dark"] ${sel} {
+${decl(D)}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])${sel},
+  :root:not([data-theme="light"]) ${sel} {
+${decl(D).replace(/^/gm, "  ")}
+  }
+}`;
+}).join("\n\n");
+
 const tokensCss = `${BANNER}
 /* Light is the default. Dark follows the OS unless <html data-theme="light|dark"> overrides it. */
 @layer hk.tokens {
@@ -32,6 +57,13 @@ ${block("[data-theme=\"dark\"]", dark, darkPaths, "dark")}
 @media (prefers-color-scheme: dark) {
 ${block(":root:not([data-theme=\"light\"])", dark, darkPaths, "dark").replace(/^/gm, "  ")}
 }
+
+/* Accent themes: <html data-accent="NAME">. Default is ${DEFAULT_ACCENT}. Works with any light/dark mode. */
+:root {
+${swatches}
+}
+
+${accentBlocks}
 
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -56,7 +88,12 @@ for (const p of publicPaths) {
   }
   json[p] = entry;
 }
-emit("dist/tokens.json", JSON.stringify({ name: "hkaiservice", version: pkg.version, tokens: json }, null, 2));
+const themesJson = Object.fromEntries(ACCENTS.map((n) => [n, {
+  description: accentDescription(n),
+  light: Object.fromEntries(accentPaths.map((p) => [cssVar(p), val(themeMaps[n].light, p)])),
+  dark: Object.fromEntries(accentPaths.map((p) => [cssVar(p), val(themeMaps[n].dark, p)])),
+}]));
+emit("dist/tokens.json", JSON.stringify({ name: "hkaiservice", version: pkg.version, defaultAccent: DEFAULT_ACCENT, accents: themesJson, tokens: json }, null, 2));
 
 // ---------- bundle ----------
 const LAYERS = "@layer hk.tokens, hk.base, hk.components, hk.shell, hk.utilities;";
@@ -198,6 +235,9 @@ const iconIds = [...src("examples/icons.svg").matchAll(/<symbol id="i-([a-z0-9-]
 let designOut = design.replace(fm, frontMatter);
 designOut = region(designOut, "color-map", colorTable);
 designOut = region(designOut, "type-map", typeTable);
+const hexOf = (t, p) => toHex(resolve(t, t.get(p).value));
+designOut = region(designOut, "accent-list", ["| `data-accent` | Light primary | Dark primary | Use |", "| --- | --- | --- | --- |",
+  ...ACCENTS.map((n) => `| \`${n}\`${n === DEFAULT_ACCENT ? " (default)" : ""} | ${hexOf(themeMaps[n].light, "color.accent.bg")} | ${hexOf(themeMaps[n].dark, "color.accent.bg")} | ${accentDescription(n)} |`)].join("\n"));
 designOut = region(designOut, "icon-list", `Available icons (\`<use href="#i-NAME"/>\`): ${iconIds.join(", ")}.`);
 emit(designPath, designOut);
 
@@ -218,6 +258,16 @@ Color values are shown as light / dark hex for reference; the CSS uses \`oklch()
 | Variable | Type | Value | Use |
 | --- | --- | --- | --- |
 ${rows.join("\n")}
+
+## Accent themes
+
+Set \`<html data-accent="NAME">\` (or call \`HK.accent.set("NAME")\`). Only these variables change: ${accentPaths.map((p) => `\\\`${cssVar(p)}\\\``).join(", ")}.
+
+| Theme | Light primary | Dark primary | Description |
+| --- | --- | --- | --- |
+${ACCENTS.map((n) => `| \`${n}\`${n === DEFAULT_ACCENT ? " (default)" : ""} | ${toHex(resolve(themeMaps[n].light, themeMaps[n].light.get("color.accent.bg").value))} | ${toHex(resolve(themeMaps[n].dark, themeMaps[n].dark.get("color.accent.bg").value))} | ${accentDescription(n)} |`).join("\n")}
+
+\`--hk-swatch-NAME\` holds each theme's light primary color, for theme pickers only.
 
 ## Component custom properties
 

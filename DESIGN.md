@@ -261,6 +261,7 @@ The look is bright, friendly and generous, in the style of Korean consumer apps 
 
 Files an agent needs (`@path` is DESIGN.md reference syntax, relative to this file; this file is long, so read it on demand rather than importing it into CLAUDE.md):
 
+- Themes: `@docs/theming.md` (accent themes and light/dark).
 - Tokens: `@dist/tokens.css` (CSS variables) and `@dist/tokens.json` (resolved values with descriptions). Source: `tokens/*.tokens.json`.
 - Styles and behavior: `@dist/hkaiservice.css`, `@dist/hk.js`.
 - Shell contract: `@docs/shell.md`. Component rules: `docs/components/*.md`. Page recipes: `docs/patterns/*.md`.
@@ -281,6 +282,23 @@ Colors are semantic. Pick a token by its job, never by its hue. The YAML above l
 - **Lines**: almost none. `--hk-color-border-default` is a hairline for table rows only. Inputs have no resting border: they are gray filled shapes with a visible label, and get a 2px blue border on focus (red when invalid). `--hk-color-border-strong` is used by native checkboxes and radios.
 
 All text pairs meet WCAG 2.2 AA (4.5:1) in both themes; `npm run check:contrast` enforces it in CI.
+
+### Accent themes
+
+The primary color comes from an accent theme. **Blue is the default.** A product picks one theme for its brand with `<html data-accent="NAME">`; users may also switch it at runtime with `HK.accent.set("NAME")`. Accent themes are independent of light/dark mode (`data-theme`), so every theme works in both. Only the accent roles change (`--hk-color-accent-*`, `--hk-color-border-focus`, `--hk-color-fg-on-accent`); grays, status colors and layout stay the same, so a screen built with one theme is correct in all of them.
+
+<!-- hk:accent-list:start -->
+| `data-accent` | Light primary | Dark primary | Use |
+| --- | --- | --- | --- |
+| `blue` (default) | #1E6CE6 | #1E6CE6 | Default. Bright Toss-like blue. General services. |
+| `teal` | #058081 | #058081 | Calm blue-green. Productivity, B2B. |
+| `green` | #02853C | #02853C | Trust and growth. Finance, health. |
+| `orange` | #BD5403 | #BD5403 | Energetic. Commerce, food, events. |
+| `pink` | #CA3A80 | #CA3A80 | Soft and friendly. Consumer, lifestyle. |
+| `graphite` | #191F28 | #ECEEF1 | No hue, near-black accent. Developer and pro tools. |
+<!-- hk:accent-list:end -->
+
+Rules: pick the theme once per product, not per screen. Never mix accent themes on one page. Status colors (success green, danger red) stay fixed even under the green or pink theme. Do not invent new themes in app code; add them to `tokens/accents.tokens.json` in the hkaiservice repo, where the contrast gate checks them.
 
 Status badges map to meaning, not to taste: `--success` done or healthy, `--warning` needs attention or waiting (「확인 필요」, 「초대 대기」), `--danger` failed or blocked, `--accent` new or highlighted, default (no modifier) neutral or in progress.
 
@@ -406,6 +424,7 @@ Each component has a doc with when to use, markup, states, accessibility and inc
 - **Table** → `@docs/components/table.md`: `.hk-table-wrap`, `.hk-table`.
 - **Feedback** → `@docs/components/feedback.md`: `.hk-banner`, `.hk-badge`, `HK.toast()`, `.hk-empty`, `.hk-skeleton`, `.hk-spinner`.
 - **Overlays** → `@docs/components/overlays.md`: `.hk-dialog`, `.hk-menu`, `data-hk-tooltip`.
+- **Theme pickers** → `@docs/theming.md`: `.hk-swatches`, `.hk-swatch`, `.hk-segmented`, `data-hk-accent`, `data-hk-mode`.
 - **Tabs** → `@docs/components/tabs.md`: `[data-hk-tabs]`, `.hk-tabs__*`.
 - **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-typing`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
 

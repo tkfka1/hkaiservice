@@ -22,9 +22,28 @@ export function flatten(tree, prefix = [], inheritedType, out = new Map()) {
   return out;
 }
 
-export function loadThemes() {
+export const DEFAULT_ACCENT = "blue";
+export function accentNames() {
+  return Object.keys(read("accents.tokens.json").accent).filter((k) => !k.startsWith("$"));
+}
+export function accentDescription(name) {
+  return read("accents.tokens.json").accent[name].$description ?? "";
+}
+
+// Load light and dark token maps with one accent theme selected.
+// theme.<mode>.<role> aliases point into accent.<name>.<mode>.<role>; semantic colors alias theme.*.
+export function loadThemes(accent = DEFAULT_ACCENT) {
+  const accents = flatten(read("accents.tokens.json"));
+  if (![...accents.keys()].some((k) => k.startsWith(`accent.${accent}.`))) throw new Error(`Unknown accent theme "${accent}"`);
+  const selected = new Map();
+  for (const [k, v] of accents) {
+    const m = k.match(new RegExp(`^accent\\.${accent}\\.(light|dark)\\.(.+)$`));
+    if (m) selected.set(`theme.${m[1]}.${m[2]}`, { type: "color", value: `{${k}}`, description: "" });
+  }
   const base = new Map([
     ...flatten(read("palette.tokens.json")),
+    ...accents,
+    ...selected,
     ...flatten(read("foundation.tokens.json")),
     ...flatten(read("color.light.tokens.json")),
   ]);
@@ -117,4 +136,4 @@ export function cssValue(type, v) {
 }
 
 export const cssVar = (p) => `--hk-${p.replaceAll(".", "-")}`;
-export const isPublic = (p) => !p.startsWith("palette.");
+export const isPublic = (p) => !/^(palette|accent|theme)\./.test(p);

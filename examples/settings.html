@@ -113,6 +113,26 @@
             </div>
           </section>
 
+          <section class="hk-panel" aria-labelledby="s-look">
+            <h2 class="hk-panel__title" id="s-look">화면</h2>
+            <fieldset class="hk-segmented">
+              <legend>모드</legend>
+              <label><input type="radio" name="mode" value="system" data-hk-mode checked>시스템</label>
+              <label><input type="radio" name="mode" value="light" data-hk-mode>라이트</label>
+              <label><input type="radio" name="mode" value="dark" data-hk-mode>다크</label>
+            </fieldset>
+            <fieldset class="hk-swatches">
+              <legend>테마 색</legend>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-teal)"><input type="radio" name="accent" value="teal" data-hk-accent><span>틸</span></label>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-orange)"><input type="radio" name="accent" value="orange" data-hk-accent><span>오렌지</span></label>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-pink)"><input type="radio" name="accent" value="pink" data-hk-accent><span>핑크</span></label>
+                <label class="hk-swatch" style="--_swatch: var(--hk-swatch-graphite)"><input type="radio" name="accent" value="graphite" data-hk-accent><span>그래파이트</span></label>
+            </fieldset>
+            <p class="hk-help">바꾸면 바로 적용되고 이 브라우저에 저장됩니다.</p>
+          </section>
+
           <section class="hk-panel" aria-labelledby="s-ai">
             <h2 class="hk-panel__title" id="s-ai">AI 어시스턴트</h2>
             <div class="hk-field">

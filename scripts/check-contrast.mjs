@@ -1,5 +1,5 @@
 // WCAG 2.2 contrast gate for semantic color pairs, both themes. Exit 1 on failure.
-import { loadThemes, resolve, contrast, inGamut } from "./lib/tokens.mjs";
+import { loadThemes, accentNames, resolve, contrast, inGamut } from "./lib/tokens.mjs";
 
 // [foreground, background, minimum ratio, note]
 const PAIRS = [
@@ -12,8 +12,10 @@ const PAIRS = [
   ["color.fg.on-accent", "color.accent.bg", 4.5],
   ["color.fg.on-accent", "color.accent.bg-hover", 4.5],
   ["color.fg.on-accent", "color.accent.bg-active", 4.5],
-  ["color.fg.on-accent", "color.danger.bg", 4.5],
-  ["color.fg.on-accent", "color.danger.bg-hover", 4.5],
+  ["color.fg.on-danger", "color.danger.bg", 4.5],
+  ["color.fg.on-danger", "color.danger.bg-hover", 4.5],
+  ["color.accent.fg", "color.bg.raised", 3], // selected nav icon
+  ["color.accent.subtle-fg", "color.bg.canvas", 3],
   ["color.accent.fg", "color.bg.canvas", 4.5],
   ["color.accent.fg", "color.bg.surface", 4.5],
   ["color.accent.subtle-fg", "color.accent.subtle", 4.5],
@@ -36,21 +38,27 @@ const PAIRS = [
 
 let failed = 0;
 const rows = [];
-for (const [name, tokens] of Object.entries(loadThemes())) {
+const ACCENT_ONLY = (fg, bg) => /accent|focus|on-accent/.test(fg + bg);
+for (const accent of accentNames()) {
+for (const [mode, tokens] of Object.entries(loadThemes(accent))) {
+  const name = `${accent}/${mode}`;
   for (const [path, t] of tokens) {
+    if (accent !== "blue" && !path.startsWith(`accent.${accent}`)) continue;
     if (t.type === "color" && !inGamut(resolve(tokens, t.value))) {
       console.error(`✗ ${name}: ${path} is outside sRGB gamut`);
       failed++;
     }
   }
   for (const [fg, bg, min] of PAIRS) {
+    if (accent !== "blue" && !ACCENT_ONLY(fg, bg)) continue; // non-accent pairs are identical across themes
     const r = contrast(resolve(tokens, tokens.get(fg).value), resolve(tokens, tokens.get(bg).value));
     // Truncate, never round up: 4.49 must fail a 4.5 gate.
     const shown = Math.floor(r * 100) / 100;
     const ok = shown >= min;
     if (!ok) failed++;
-    rows.push(`${ok ? "✓" : "✗"} ${name.padEnd(5)} ${shown.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}`);
+    rows.push(`${ok ? "✓" : "✗"} ${name.padEnd(14)} ${shown.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}`);
   }
+}
 }
 console.log(rows.join("\n"));
 if (failed) {

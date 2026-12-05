@@ -110,7 +110,8 @@ HK.expandSheet(); HK.collapseSheet();
 HK.scrollChatToEnd();
 HK.announce("답변을 완료했습니다");   // polite live region
 HK.toast("변경 사항을 저장했습니다.");
-HK.theme.set("dark" | "light" | null); HK.theme.get();
+HK.theme.set("dark" | "light" | null); HK.theme.get();   // light/dark mode
+HK.accent.set("green" | null); HK.accent.get();          // accent theme, see docs/theming.md
 HK.initTabs(root);                   // after inserting tabs dynamically
 HK.initMenus(root);                  // after inserting .hk-menu[popover] dynamically (e.g. new list rows)
 HK.init();                           // runs automatically on DOMContentLoaded; do not call it again

@@ -1,4 +1,4 @@
-/*! hkaiservice v0.2.0 | MIT */
+/*! hkaiservice v0.3.0 | MIT */
 /* hkaiservice behavior. Vanilla JS, no dependencies. Load with <script src="hk.js" defer>.
    Everything is opt-in through data attributes; see docs/shell.md and docs/components/*.md. */
 (() => {
@@ -6,7 +6,8 @@
 
   const WIDE = "(min-width: 1200px)";
   const COMPACT = "(max-width: 899.98px)";
-  const KEY = { sidebar: "hk:sidebar", chat: "hk:chat", theme: "hk:theme" };
+  const KEY = { sidebar: "hk:sidebar", chat: "hk:chat", theme: "hk:theme", accent: "hk:accent" };
+  const ACCENT_NAME = /^[a-z][a-z0-9-]*$/;
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), summary';
 
   const store = {
@@ -20,6 +21,10 @@
   // Apply the saved theme as early as possible to avoid a flash.
   const savedTheme = store.get(KEY.theme);
   if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+  // A saved user choice wins over the accent set in the HTML; the HTML value is the product default.
+  const htmlAccent = document.documentElement.dataset.accent || "blue";
+  const savedAccent = store.get(KEY.accent);
+  if (savedAccent && ACCENT_NAME.test(savedAccent)) document.documentElement.dataset.accent = savedAccent;
 
   /* ---------------- Live announcements ---------------- */
   let liveRegion;
@@ -441,8 +446,34 @@
       else delete document.documentElement.dataset.theme;
       store.set(KEY.theme, t === "light" || t === "dark" ? t : null);
       $$('[data-hk-action="theme-toggle"]').forEach((b) => b.setAttribute("aria-pressed", String(theme.get() === "dark")));
+      syncPickers();
     },
   };
+
+  /* ---------------- Accent theme ---------------- */
+  const accent = {
+    get() { return document.documentElement.dataset.accent || "blue"; },
+    // set(name) saves the user's choice; set(null) returns to the product default from the HTML.
+    set(name) {
+      const value = name && ACCENT_NAME.test(name) ? name : htmlAccent;
+      if (value === "blue") delete document.documentElement.dataset.accent;
+      else document.documentElement.dataset.accent = value;
+      store.set(KEY.accent, name && value !== htmlAccent ? value : null);
+      syncPickers();
+    },
+  };
+
+  /* Pickers: <input type="radio" data-hk-accent value="green"> and <input type="radio" data-hk-mode value="system|light|dark"> */
+  function syncPickers() {
+    $$("input[data-hk-accent]").forEach((i) => { i.checked = i.value === accent.get(); });
+    const m = document.documentElement.dataset.theme || "system";
+    $$("input[data-hk-mode]").forEach((i) => { i.checked = i.value === m; });
+  }
+  function onChange(e) {
+    const i = e.target;
+    if (i.matches?.("input[data-hk-accent]") && i.checked) accent.set(i.value);
+    else if (i.matches?.("input[data-hk-mode]") && i.checked) theme.set(i.value === "system" ? null : i.value);
+  }
 
   /* ---------------- Global delegation ---------------- */
   function onClick(e) {
@@ -487,10 +518,11 @@
     theme.set(store.get(KEY.theme));
     mq("(prefers-color-scheme: dark)").addEventListener("change", () => theme.set(store.get(KEY.theme)));
     document.addEventListener("click", onClick);
+    document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKeydown);
   }
 
-  window.HK = { version: "0.2.0", init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.3.0", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

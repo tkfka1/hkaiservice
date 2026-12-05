@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-05)
+
+- Accent themes: `data-accent="blue|teal|green|orange|pink|graphite"` on `<html>`, independent of light/dark. Defined in `tokens/accents.tokens.json`; every theme × mode passes the WCAG AA gate (222 checks).
+- `HK.accent.get()/set()` with persistence; pickers `.hk-swatches` / `.hk-swatch` (`data-hk-accent`) and `.hk-segmented` (`data-hk-mode`).
+- New tokens: `--hk-color-fg-on-danger`, `--hk-swatch-*`. Danger buttons no longer use `on-accent`.
+- Fix: selected nav icon in dark mode now meets 3:1 contrast.
+- Settings example has a 화면 panel (mode + theme); components page has a theme switcher.
+- `docs/theming.md`.
 
 - `template/`: standalone starter folder (CDN assets, AGENTS.md, CLAUDE.md). Use with `npx degit tkfka1/hkaiservice/template my-service` or GitHub "Use this template".
 
