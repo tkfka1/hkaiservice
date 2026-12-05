@@ -1,6 +1,6 @@
 {
   "name": "hkaiservice",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Korean-first base design system for AI services, written for AI coding agents. App shell: sidebar | main | chat.",
   "license": "MIT",
   "author": "tkfka1",

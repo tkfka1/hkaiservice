@@ -71,7 +71,9 @@
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--hk-space-2) var(--hk-space-3);
+    padding: var(--hk-space-2) var(--hk-space-3) var(--hk-space-6);
+    /* stylelint-disable-next-line function-disallowed-list -- alpha mask for the scroll edge */
+    mask-image: linear-gradient(currentcolor calc(100% - var(--hk-space-6)), transparent);
   }
   .hk-sidebar__footer {
     flex: none;

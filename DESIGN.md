@@ -48,7 +48,7 @@ colors:
     primary: "#1E6CE6"
     primary-hover: "#1B64DA"
     on-primary: "#FFFFFF"
-    primary-subtle: "#1C2B44"
+    primary-subtle: "#1F3559"
     on-primary-subtle: "#8DBAFB"
     error: "#FF6B75"
     error-subtle: "#3A2121"

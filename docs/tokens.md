@@ -98,7 +98,7 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-color-accent-bg-hover` | color | #1B64DA / #1B64DA | Primary hover. |
 | `--hk-color-accent-bg-active` | color | #1957C2 / #1957C2 | Primary pressed. |
 | `--hk-color-accent-fg` | color | #1957C2 / #6AA5FA | Links and accent text on canvas or surface. |
-| `--hk-color-accent-subtle` | color | #E8F1FE / #1C2B44 | Selected chip, info banner, accent badge. |
+| `--hk-color-accent-subtle` | color | #E8F1FE / #1F3559 | Selected chip, info banner, accent badge. |
 | `--hk-color-accent-subtle-fg` | color | #1957C2 / #8DBAFB | Text on accent.subtle. |
 | `--hk-color-danger-bg` | color | #D9303E / #D9303E | Destructive button fill. |
 | `--hk-color-danger-bg-hover` | color | #C02633 / #C02633 | Destructive hover. |

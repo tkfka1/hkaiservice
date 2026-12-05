@@ -1,4 +1,4 @@
-/*! hkaiservice v0.3.1 | MIT */
+/*! hkaiservice v0.3.2 | MIT */
 /* hkaiservice behavior. Vanilla JS, no dependencies. Load with <script src="hk.js" defer>.
    Everything is opt-in through data attributes; see docs/shell.md and docs/components/*.md. */
 (() => {
@@ -531,7 +531,7 @@
     document.addEventListener("keydown", onKeydown);
   }
 
-  window.HK = { version: "0.3.1", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.3.2", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

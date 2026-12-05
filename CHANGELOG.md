@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-12-05)
+
+- Dark: visible fill for citations, accent badges and selected chips (accent subtle 1.20 → 1.32:1), skeletons on a lighter fill.
+- Disabled fields show a dashed edge and dimmed text instead of fading the whole field.
+- Drawer list fades at the bottom so it is clear that it scrolls.
+
 ## 0.3.1 (2026-12-05)
 
 Mobile usability and dark mode.

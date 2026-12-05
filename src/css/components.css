@@ -127,7 +127,7 @@
   .hk-select select[aria-invalid="true"] { border-color: var(--hk-color-danger-fg); box-shadow: inset 0 0 0 1px var(--hk-color-danger-fg); }
   .hk-input:disabled,
   .hk-textarea:disabled,
-  .hk-select select:disabled { opacity: 0.55; cursor: not-allowed; }
+  .hk-select select:disabled { color: var(--hk-color-fg-disabled); border-style: dashed; border-color: var(--hk-color-border-strong); cursor: not-allowed; }
 
   /* Select: <div class="hk-select"><select>…</select></div>. The wrapper draws the chevron. */
   .hk-select { position: relative; }
@@ -550,7 +550,7 @@
     display: block;
     block-size: 1em;
     border-radius: var(--hk-radius-sm);
-    background: var(--hk-color-bg-control);
+    background: var(--hk-color-bg-emphasis);
     animation: hk-pulse 1.6s var(--hk-ease-standard) infinite;
   }
 
