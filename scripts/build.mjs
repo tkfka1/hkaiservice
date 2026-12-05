@@ -27,6 +27,7 @@ const ACCENTS = accentNames();
 const accentPaths = publicPaths.filter((p) => /^color\.(accent\.|border\.focus$|fg\.on-accent$)/.test(p));
 const themeMaps = Object.fromEntries(ACCENTS.map((n) => [n, loadThemes(n)]));
 const swatches = ACCENTS.map((n) => `  --hk-swatch-${n}: ${val(themeMaps[n].light, "color.accent.bg")};`).join("\n");
+const swatchesDark = ACCENTS.map((n) => `  --hk-swatch-${n}: ${val(themeMaps[n].dark, "color.accent.bg")};`).join("\n");
 const accentBlocks = ACCENTS.filter((n) => n !== DEFAULT_ACCENT).map((n) => {
   const { light: L, dark: D } = themeMaps[n];
   const decl = (t) => accentPaths.map((p) => `  ${cssVar(p)}: ${val(t, p)};`).join("\n");
@@ -61,6 +62,14 @@ ${block(":root:not([data-theme=\"light\"])", dark, darkPaths, "dark").replace(/^
 /* Accent themes: <html data-accent="NAME">. Default is ${DEFAULT_ACCENT}. Works with any light/dark mode. */
 :root {
 ${swatches}
+}
+[data-theme="dark"] {
+${swatchesDark}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+${swatchesDark.replace(/^/gm, "  ")}
+  }
 }
 
 ${accentBlocks}

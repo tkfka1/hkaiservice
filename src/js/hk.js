@@ -118,16 +118,23 @@
     if (open) shell.querySelector("[data-hk-composer-input]")?.focus();
   }
 
+  function setSheetModal(on) {
+    const chat = shell.querySelector(".hk-chat"), main = shell.querySelector(".hk-main");
+    if (on) { chat?.setAttribute("role", "dialog"); chat?.setAttribute("aria-modal", "true"); main?.setAttribute("inert", ""); }
+    else { chat?.removeAttribute("role"); chat?.removeAttribute("aria-modal"); main?.removeAttribute("inert"); }
+  }
   function expandSheet() {
     if (!shell || mode() !== "compact") return;
     if (shell.dataset.sheet === "expanded") return;
     shell.dataset.sheet = "expanded";
+    setSheetModal(true);
     syncButtons();
     scrollChatToEnd();
     requestAnimationFrame(() => scrollChatToEnd());
   }
   function collapseSheet() {
     if (!shell) return;
+    if (shell.dataset.sheet === "expanded") setSheetModal(false);
     delete shell.dataset.sheet;
     syncButtons();
   }
@@ -178,12 +185,14 @@
     chat.addEventListener("focusin", (e) => {
       if (mode() === "compact" && e.target.matches("[data-hk-composer-input]")) expandSheet();
     });
-    // Tapping the page above an expanded sheet collapses it (the tap still reaches its target).
-    document.addEventListener("pointerdown", (e) => {
-      if (mode() !== "compact" || shell.dataset.sheet !== "expanded") return;
-      if (chat.contains(e.target) || e.target.closest("dialog, .hk-menu, .hk-sidebar, .hk-toast-region")) return;
-      collapseSheet();
-    });
+    // Tapping the scrim above an expanded sheet collapses it. Handled on click so the tap
+    // cannot fall through to the page header once the scrim disappears.
+    scrim?.addEventListener("click", () => { if (shell.dataset.sheet === "expanded") collapseSheet(); });
+    // Editing a field in the page hides the docked chat (CSS) so the keyboard leaves room.
+    const FIELD = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select, [contenteditable]";
+    const main = shell.querySelector(".hk-main");
+    main?.addEventListener("focusin", (e) => { if (e.target.matches(FIELD)) shell.dataset.mainFocus = ""; });
+    main?.addEventListener("focusout", (e) => { if (!e.relatedTarget?.matches?.(FIELD) || !main.contains(e.relatedTarget)) delete shell.dataset.mainFocus; });
   }
 
   function onModeChange() {
@@ -194,7 +203,7 @@
     }
     lastMode = m;
     if (m === "wide") closeDrawer({ restoreFocus: false });
-    if (mode() !== "compact") delete shell.dataset.sheet;
+    if (mode() !== "compact") collapseSheet();
     syncButtons();
     updateViewport();
   }
@@ -521,7 +530,7 @@
     document.addEventListener("keydown", onKeydown);
   }
 
-  window.HK = { version: "0.3.0", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.3.1", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

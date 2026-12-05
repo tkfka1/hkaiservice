@@ -38,6 +38,10 @@
       "raised": {
         "$value": "{palette.grey.0}",
         "$description": "Selected segment and selected nav item: one step lighter than the surface it sits on."
+      },
+      "track": {
+        "$value": "{palette.grey.200}",
+        "$description": "Switch track when off."
       }
     },
     "fg": {
@@ -82,6 +86,30 @@
       "focus": {
         "$value": "{theme.light.focus}",
         "$description": "2px focus ring and focused field border."
+      },
+      "field": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0
+        },
+        "$description": "Resting border of inputs. Transparent in light (filled style); visible in dark for 3:1 boundaries."
+      },
+      "elevated": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0
+        },
+        "$description": "Edge of panels and overlays. Transparent in light; a faint light line in dark where shadows don't show."
       }
     },
     "accent": {

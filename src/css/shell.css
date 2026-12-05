@@ -76,6 +76,7 @@
   .hk-sidebar__footer {
     flex: none;
     padding: var(--hk-space-3);
+    border-block-start: 1px solid var(--hk-color-border-default);
   }
   .hk-sidebar [data-hk-action="nav-close"] { display: none; }
 
@@ -111,8 +112,11 @@
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  @media (pointer: coarse) {
+    .hk-main__crumb { display: inline-flex; align-items: center; min-block-size: var(--hk-size-control-md); }
+  }
   .hk-main__crumb { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-medium); text-decoration: none; }
-  .hk-main__crumb::after { content: " / "; color: var(--hk-color-fg-subtle); }
+  .hk-main__crumb::after { content: "/"; margin-inline: var(--hk-space-2); color: var(--hk-color-fg-subtle); }
   .hk-main__actions { display: flex; align-items: center; gap: var(--hk-space-1); }
   .hk-main__body {
     flex: 1;
@@ -271,7 +275,7 @@
       margin: calc(-1 * var(--hk-radius-xl)) 0 0;
       border-end-start-radius: 0;
       border-end-end-radius: 0;
-      box-shadow: 0 -1px 0 var(--hk-color-border-default), var(--hk-shadow-overlay);
+      box-shadow: 0 -1px 0 var(--hk-color-border-default), inset 0 1px 0 var(--hk-color-border-elevated), var(--hk-shadow-overlay);
       z-index: var(--hk-z-sheet);
       transition: transform var(--hk-duration-base) var(--hk-ease-standard);
     }
@@ -294,19 +298,40 @@
       inline-size: 2.5rem;
       block-size: 0.3125rem;
       border-radius: var(--hk-radius-full);
-      background: var(--hk-color-bg-emphasis);
+      background: var(--hk-color-fg-disabled);
     }
     /* Peek: header + composer. Expanded: the sheet covers everything below the main header. */
     .hk-chat__log { display: none; }
+    /* Peek: one-row composer (attach | input | send) and a slim header, so the page keeps most of the screen. */
+    .hk-shell:not([data-sheet="expanded"]) .hk-chat__header { block-size: 2.75rem; padding-block-start: var(--hk-space-3); }
+    .hk-shell:not([data-sheet="expanded"]) .hk-composer {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--hk-space-1);
+      padding: var(--hk-space-1) var(--hk-space-1) var(--hk-space-1) var(--hk-space-2);
+    }
+    .hk-shell:not([data-sheet="expanded"]) .hk-composer__actions { display: contents; }
+    .hk-shell:not([data-sheet="expanded"]) .hk-composer__actions > :first-child:not(:last-child) { order: -1; }
+    .hk-shell:not([data-sheet="expanded"]) .hk-composer__input { flex: 1; min-inline-size: 0; max-block-size: 1.75rem; overflow: hidden; white-space: nowrap; }
     .hk-shell[data-sheet="expanded"] .hk-chat {
       block-size: calc(var(--hk-viewport-height, 100dvh) - var(--hk-shell-header-height) - env(safe-area-inset-top, 0px));
     }
     .hk-shell[data-sheet="expanded"] .hk-chat__log { display: flex; flex: 1; }
     .hk-chat[data-dragging] { transition: none; }
     .hk-shell:not([data-sheet="expanded"]) .hk-chat__jump { display: none; }
+    /* Editing a field on the page: hide the docked chat so the keyboard leaves room for the form. */
+    .hk-shell[data-main-focus]:not([data-sheet="expanded"]) .hk-chat { display: none; }
+    /* Expanded sheet is modal: a scrim over the page header; tapping it collapses the sheet. */
+    .hk-shell[data-sheet="expanded"] .hk-scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: calc(var(--hk-z-sheet) - 1);
+      background: var(--hk-color-scrim);
+    }
     .hk-chat__footer { padding-block-start: 0; }
     .hk-main__header { padding-inline-end: var(--hk-space-2); }
-    .hk-main__body { padding-block-end: var(--hk-radius-xl); }
+    .hk-main__body { padding-block-end: var(--hk-radius-xl); scroll-padding-block-end: var(--hk-space-6); }
   }
 
   @media (prefers-reduced-motion: reduce) {

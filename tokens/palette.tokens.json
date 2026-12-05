@@ -141,66 +141,60 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.1779,
+            0.155,
             0.0064,
-            271.04
-          ],
-          "hex": "#101114"
+            271
+          ]
         }
       },
       "surface": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.2276,
+            0.245,
             0.0098,
-            276.63
-          ],
-          "hex": "#1B1C21"
+            277
+          ]
         }
       },
       "field": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.2742,
-            0.0111,
-            278.13
-          ],
-          "hex": "#26272D"
+            0.295,
+            0.011,
+            277
+          ]
         }
       },
       "control": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.307,
-            0.0126,
-            279.18
-          ],
-          "hex": "#2E2F36"
+            0.315,
+            0.012,
+            278
+          ]
         }
       },
       "emphasis": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.3545,
-            0.0139,
-            280.01
-          ],
-          "hex": "#3A3B43"
+            0.37,
+            0.013,
+            278
+          ]
         }
       },
       "border": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.31,
-            0.0128,
-            272.97
-          ],
-          "hex": "#2E3037"
+            0.34,
+            0.013,
+            278
+          ]
         }
       },
       "text": {
@@ -234,6 +228,36 @@
             256.31
           ],
           "hex": "#8E96A1"
+        }
+      },
+      "raised": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.44,
+            0.013,
+            278
+          ]
+        }
+      },
+      "track": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.55,
+            0.018,
+            262
+          ]
+        }
+      },
+      "field-edge": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.55,
+            0.018,
+            262
+          ]
         }
       }
     },

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1 (2026-12-05)
+
+Mobile usability and dark mode.
+
+- Mobile chat peek is a one-row composer (165px → 110px).
+- Expanded mobile chat sheet is modal (main `inert`, scrim over the header; tapping the scrim collapses it without falling through).
+- Editing a page field on a phone hides the docked chat so the keyboard leaves room for the form.
+- Dialogs open as a bottom sheet under 600px.
+- 44px tap areas for citations, breadcrumb links and theme swatches; drawer footer divider; recent conversations no longer indented.
+- Dark mode: more separation between canvas and panels (1.11 → 1.20:1), faint edges on panels, cards, menus and dialogs, field borders and switch tracks that meet 3:1, lighter selected tab, visible graphite swatch, visible sheet handle.
+- New tokens: `--hk-color-bg-track`, `--hk-color-border-field`, `--hk-color-border-elevated`. Contrast gate: 226 checks.
+
 ## 0.3.0 (2026-12-05)
 
 - Accent themes: `data-accent="blue|teal|green|orange|pink|graphite"` on `<html>`, independent of light/dark. Defined in `tokens/accents.tokens.json`; every theme × mode passes the WCAG AA gate (222 checks).

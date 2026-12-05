@@ -28,7 +28,10 @@
         "$value": "{palette.grey.100}"
       },
       "raised": {
-        "$value": "{palette.dark.emphasis}"
+        "$value": "{palette.dark.raised}"
+      },
+      "track": {
+        "$value": "{palette.dark.track}"
       }
     },
     "fg": {
@@ -63,6 +66,20 @@
       },
       "focus": {
         "$value": "{theme.dark.focus}"
+      },
+      "field": {
+        "$value": "{palette.dark.field-edge}"
+      },
+      "elevated": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            0
+          ],
+          "alpha": 0.09
+        }
       }
     },
     "accent": {

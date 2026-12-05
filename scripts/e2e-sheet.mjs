@@ -12,7 +12,9 @@ const box = await p.locator(".hk-chat").boundingBox(); ok(box.y < 90, `expanded 
 const logH = await p.evaluate(()=>document.querySelector(".hk-chat__log").clientHeight); ok(logH > 300, `log height ${logH}`);
 ok(await p.evaluate(()=>{const l=document.querySelector(".hk-chat__log");return l.scrollHeight-l.scrollTop-l.clientHeight<2}), "scrolled to latest");
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('[data-hk-action="sheet-toggle"] .hk-icon')).transform!=="none"), "chevron flipped");
-await p.tap(".hk-main__title"); await p.waitForTimeout(250); ok(await sheet()==="peek","tap above collapses");
+ok(await p.evaluate(()=>document.querySelector(".hk-main").inert && document.querySelector(".hk-chat").getAttribute("aria-modal")==="true"), "expanded sheet is modal (main inert)");
+await p.touchscreen.tap(200, 30); await p.waitForTimeout(250); ok(await sheet()==="peek","tap on scrim above collapses");
+ok(await p.evaluate(()=>!document.querySelector(".hk-main").inert && document.querySelector(".hk-shell").dataset.drawer!=="open"), "collapse restores main and the tap did not open the drawer");
 // drag up on header
 const hb = await p.locator(".hk-chat__header").boundingBox();
 const drag = async (dy) => { const x=hb.x+60, y=hb.y+20; await p.dispatchEvent(".hk-chat__header","pointerdown",{clientX:x,clientY:y,pointerId:1,isPrimary:true,bubbles:true});
@@ -32,6 +34,20 @@ await p.tap('[data-hk-action="sheet-toggle"]'); await p.waitForTimeout(250);
 const before = await p.locator(".hk-msg--user").count();
 await p.tap(".hk-chat__title"); await p.waitForTimeout(400);
 ok(await p.locator(".hk-msg--user").count() === before, "tapping the header does not send a suggestion underneath");
+// Peek is compact; editing a page field hides the docked chat.
+await p.tap('[data-hk-action="sheet-toggle"]'); await p.waitForTimeout(250);
+const peekH = (await p.locator(".hk-chat").boundingBox()).height;
+ok(peekH <= 125, `peek sheet is at most 125px (${Math.round(peekH)})`);
+await p.goto(`${BASE}/examples/settings.html`); await p.waitForFunction(()=>window.HK);
+await p.tap("#ws-name"); await p.waitForTimeout(200);
+ok(!(await p.locator(".hk-chat").isVisible()), "focusing a page field hides the docked chat");
+await p.evaluate(()=>document.activeElement.blur()); await p.waitForTimeout(200);
+ok(await p.locator(".hk-chat").isVisible(), "blurring brings the chat back");
+// Dialog on phones is a bottom sheet.
+await p.goto(`${BASE}/index.html`); await p.waitForFunction(()=>window.HK);
+await p.evaluate(()=>HK.openDialog(document.getElementById("delete-dialog"))); await p.waitForTimeout(400);
+const db = await p.locator("#delete-dialog").boundingBox();
+ok(Math.abs(db.y + db.height - 664) < 2 && Math.round(db.width) === 390, `confirm dialog is a bottom sheet (bottom ${Math.round(db.y+db.height)})`);
 ok(errs.length===0, "no errors "+errs.join("|"));
 console.log(r.join("\n")); await b.close();
 const failed = r.filter((l) => l.startsWith("✗")).length;

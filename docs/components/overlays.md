@@ -63,6 +63,8 @@ If sending fails, keep the dialog open and show a `.hk-banner--danger` at the to
 
 Confirm dialogs have no close icon: 「취소」 closes them. Form dialogs may keep the icon.
 
+Below 600px wide, dialogs open as a bottom sheet (full width, buttons within thumb reach, safe-area padding). No markup change is needed.
+
 Place every `<dialog>` after `.hk-shell`, as a direct child of `<body>`. A dialog is its own view: it may have one primary button even if the page has one too. Destructive actions started from a menu still open a confirm dialog with a `.hk-btn--danger` action.
 
 ```html

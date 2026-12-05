@@ -72,15 +72,16 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-shell-content-max` | dimension | `60rem` | 960px max width of page content inside main. |
 | `--hk-shell-prose-max` | dimension | `42rem` | Readable measure for long text. |
 | `--hk-shell-gap` | dimension | `0.75rem` | 12px gap around the floating chat pane. |
-| `--hk-color-bg-canvas` | color | #F2F4F6 / #101114 | App background: sidebar, main pane, page area. Panels sit on it. |
-| `--hk-color-bg-surface` | color | #FFFFFF / #1B1C21 | Panels, cards, chat pane, dialogs, menus. |
-| `--hk-color-bg-sunken` | color | #F2F4F6 / #26272D | Recessed areas inside a surface: code blocks, tool calls. |
-| `--hk-color-bg-field` | color | #F2F4F6 / #26272D | Filled inputs, select, composer on a surface. |
-| `--hk-color-bg-control` | color | #E9ECEF / #2E2F36 | Default button and chip fill. Visible on canvas and surface. |
-| `--hk-color-bg-muted` | color | #E9ECEF / #2E2F36 | Hover fill for rows and nav items. |
-| `--hk-color-bg-emphasis` | color | #DCE0E5 / #3A3B43 | Pressed fill, switch track, default button hover. |
+| `--hk-color-bg-canvas` | color | #F2F4F6 / #0B0C0F | App background: sidebar, main pane, page area. Panels sit on it. |
+| `--hk-color-bg-surface` | color | #FFFFFF / #1F2025 | Panels, cards, chat pane, dialogs, menus. |
+| `--hk-color-bg-sunken` | color | #F2F4F6 / #2B2C32 | Recessed areas inside a surface: code blocks, tool calls. |
+| `--hk-color-bg-field` | color | #F2F4F6 / #2B2C32 | Filled inputs, select, composer on a surface. |
+| `--hk-color-bg-control` | color | #E9ECEF / #303138 | Default button and chip fill. Visible on canvas and surface. |
+| `--hk-color-bg-muted` | color | #E9ECEF / #303138 | Hover fill for rows and nav items. |
+| `--hk-color-bg-emphasis` | color | #DCE0E5 / #3E3F47 | Pressed fill, switch track, default button hover. |
 | `--hk-color-bg-inverse` | color | #191F28 / #E9ECEF | Tooltip and toast background. |
-| `--hk-color-bg-raised` | color | #FFFFFF / #3A3B43 | Selected segment and selected nav item: one step lighter than the surface it sits on. |
+| `--hk-color-bg-raised` | color | #FFFFFF / #51525A | Selected segment and selected nav item: one step lighter than the surface it sits on. |
+| `--hk-color-bg-track` | color | #DCE0E5 / #6C727C | Switch track when off. |
 | `--hk-color-fg-default` | color | #191F28 / #ECEEF1 | Body text and headings. |
 | `--hk-color-fg-muted` | color | #4E5968 / #AEB5BF | Secondary text: help, metadata, unselected tabs. |
 | `--hk-color-fg-subtle` | color | #626C7A / #8E96A1 | Placeholders and timestamps. Never body copy. |
@@ -88,9 +89,11 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-color-fg-inverse` | color | #FFFFFF / #191F28 | Text on bg.inverse. |
 | `--hk-color-fg-on-accent` | color | #FFFFFF / #FFFFFF | Text and icons on accent.bg and danger.bg. |
 | `--hk-color-fg-on-danger` | color | #FFFFFF / #FFFFFF | Text and icons on danger.bg (always white). |
-| `--hk-color-border-default` | color | #E9ECEF / #2E3037 | Hairline dividers inside panels (table rows). Use sparingly. |
+| `--hk-color-border-default` | color | #E9ECEF / #36373F | Hairline dividers inside panels (table rows). Use sparingly. |
 | `--hk-color-border-strong` | color | #7F8894 / #8E96A1 | Checkbox and radio boundaries. |
 | `--hk-color-border-focus` | color | #1E6CE6 / #6AA5FA | 2px focus ring and focused field border. |
+| `--hk-color-border-field` | color | #00000000 / #6C727C | Resting border of inputs. Transparent in light (filled style); visible in dark for 3:1 boundaries. |
+| `--hk-color-border-elevated` | color | #00000000 / #FFFFFF17 | Edge of panels and overlays. Transparent in light; a faint light line in dark where shadows don't show. |
 | `--hk-color-accent-bg` | color | #1E6CE6 / #1E6CE6 | Primary button fill, user message bubble. One primary action per view. |
 | `--hk-color-accent-bg-hover` | color | #1B64DA / #1B64DA | Primary hover. |
 | `--hk-color-accent-bg-active` | color | #1957C2 / #1957C2 | Primary pressed. |

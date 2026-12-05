@@ -90,9 +90,11 @@ Drawer (medium and compact):
 
 Compact chat:
 
-- Peek state shows the header and composer only (about 160px). The page stays interactive; the sheet is not modal.
+- Peek state shows a slim header and a one-row composer (about 110px). The page stays interactive; the sheet is not modal.
+- When a field in the page (input, textarea, select) has focus, the docked chat hides so the keyboard leaves room for the form; it returns on blur.
 - Expanding: tap the chat header or the chevron, drag the header up, focus the composer, send a message, or call `HK.expandSheet()`. The expanded sheet covers everything below the main header.
-- Collapsing: tap the header or the chevron again, drag the header down, tap the page above the sheet, or press Esc inside the chat.
+- The expanded sheet is modal: `.hk-chat` gets `role="dialog"` and `aria-modal="true"`, `.hk-main` becomes `inert`, and a scrim covers the page header.
+- Collapsing: tap the header or the chevron again, drag the header down, tap the scrim above the sheet, or press Esc inside the chat.
 - When the on-screen keyboard opens and the browser does not resize the layout (iOS Safari), `hk.js` sets `--hk-viewport-height` from `visualViewport` so the composer stays above the keyboard.
 - Bottom padding respects `env(safe-area-inset-bottom)`.
 

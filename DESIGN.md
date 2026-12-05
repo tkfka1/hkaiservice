@@ -33,16 +33,16 @@ colors:
     warning: "#A65F00"
     warning-subtle: "#FFF4E0"
   dark:
-    canvas: "#101114"
-    surface: "#1B1C21"
-    sunken: "#26272D"
-    muted: "#2E2F36"
-    field: "#26272D"
-    control: "#2E2F36"
+    canvas: "#0B0C0F"
+    surface: "#1F2025"
+    sunken: "#2B2C32"
+    muted: "#303138"
+    field: "#2B2C32"
+    control: "#303138"
     on-surface: "#ECEEF1"
     on-surface-muted: "#AEB5BF"
     on-surface-subtle: "#8E96A1"
-    border: "#2E3037"
+    border: "#36373F"
     border-strong: "#8E96A1"
     focus: "#6AA5FA"
     primary: "#1E6CE6"
@@ -278,7 +278,7 @@ Colors are semantic. Pick a token by its job, never by its hue. The YAML above l
 - **Text** (`--hk-color-fg-default`, `-muted`, `-subtle`): default for content, muted for help text and metadata, subtle only for placeholders and timestamps. Subtle is never used for sentences.
 - **Accent blue** (`--hk-color-accent-*`): the primary button, the user's own chat bubble, links, the focus ring, the icon of the selected nav item, citations. One primary button per view. Never as a large background wash.
 - **Status** (`--hk-color-danger-*`, `-success-*`, `-warning-*`): only for state (errors, results, warnings), always paired with text or an icon, never color alone.
-- **Filled fields and contrast:** a gray field on white is below the 3:1 non-text contrast ratio, so every field must keep a visible `<label>`; focus adds a 2px blue border and invalid fields a red one. This is a deliberate trade-off of the Toss-style look.
+- **Filled fields and contrast:** a gray field on white is below the 3:1 non-text contrast ratio, so every field must keep a visible `<label>`; focus adds a 2px blue border and invalid fields a red one. This is a deliberate trade-off of the Toss-style look in light mode. In dark mode fields also get a 1px border (`--hk-color-border-field`) that meets 3:1, and panels, cards and overlays get a faint edge (`--hk-color-border-elevated`) because shadows do not show on dark backgrounds.
 - **Lines**: almost none. `--hk-color-border-default` is a hairline for table rows only. Inputs have no resting border: they are gray filled shapes with a visible label, and get a 2px blue border on focus (red when invalid). `--hk-color-border-strong` is used by native checkboxes and radios.
 
 All text pairs meet WCAG 2.2 AA (4.5:1) in both themes; `npm run check:contrast` enforces it in CI.

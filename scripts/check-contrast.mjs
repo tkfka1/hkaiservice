@@ -29,6 +29,9 @@ const PAIRS = [
   ["color.warning.fg", "color.warning.subtle", 4.5],
   // non-text: focus ring and primary fill must stand out from every background (WCAG 1.4.11)
   ["color.border.strong", "color.bg.surface", 3],
+  ["color.bg.raised", "color.bg.control", 1.15],
+  ["color.border.field", "color.bg.surface", 3, "dark"], // WCAG 1.4.11 field boundary (light uses filled style)
+  ["color.bg.track", "color.bg.surface", 3, "dark"], // selected segment must stand out from its track
   ["color.border.focus", "color.bg.surface", 3],
   ["color.border.focus", "color.bg.canvas", 3],
   ["color.border.focus", "color.bg.field", 3],
@@ -49,7 +52,8 @@ for (const [mode, tokens] of Object.entries(loadThemes(accent))) {
       failed++;
     }
   }
-  for (const [fg, bg, min] of PAIRS) {
+  for (const [fg, bg, min, only] of PAIRS) {
+    if (only && only !== mode) continue;
     if (accent !== "blue" && !ACCENT_ONLY(fg, bg)) continue; // non-accent pairs are identical across themes
     const r = contrast(resolve(tokens, tokens.get(fg).value), resolve(tokens, tokens.get(bg).value));
     // Truncate, never round up: 4.49 must fail a 4.5 gate.

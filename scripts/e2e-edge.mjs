@@ -6,8 +6,8 @@ const ok=(c,m)=>r.push(`${c?"✓":"✗"} ${m}`);
 // long dialog scroll
 { const p = await (await b.newContext({viewport:{width:390,height:700}})).newPage();
   await p.goto(`${BASE}/index.html`); await p.waitForFunction(()=>window.HK);
-  await p.evaluate(()=>{const d=document.querySelector("#delete-dialog .hk-dialog__body p"); d.textContent="긴 내용 ".repeat(3000); document.getElementById("delete-dialog").showModal();});
-  const m = await p.evaluate(()=>{const d=document.getElementById("delete-dialog");const body=d.querySelector(".hk-dialog__body");const f=d.querySelector(".hk-dialog__footer").getBoundingClientRect();return {dh:d.getBoundingClientRect().height, bh:body.clientHeight, sh:body.scrollHeight, footerVisible:f.bottom<=700}});
+  await p.evaluate(()=>{const d=document.querySelector("#delete-dialog .hk-dialog__body p"); d.textContent="긴 내용 ".repeat(3000); document.getElementById("delete-dialog").showModal();}); await p.waitForTimeout(450);
+  const m = await p.evaluate(()=>{const d=document.getElementById("delete-dialog");const body=d.querySelector(".hk-dialog__body");const f=d.querySelector(".hk-dialog__footer").getBoundingClientRect();return {dh:d.getBoundingClientRect().height, bh:body.clientHeight, sh:body.scrollHeight, footerVisible:f.bottom<=innerHeight+1, fb:f.bottom}});
   ok(m.dh<700 && m.bh<m.sh && m.footerVisible, `long dialog scrolls inside body ${JSON.stringify(m)}`); }
 // Escape with dialog over drawer; inert preservation; focus on reflow
 { const ctx = await b.newContext({viewport:{width:1024,height:768}}); const p = await ctx.newPage();
