@@ -14,7 +14,7 @@ Paths below are relative to the hkaiservice package root (`node_modules/hkaiserv
 
 1. Read `DESIGN.md` (rules, voice) and `docs/shell.md` (shell contract).
 2. Pick the closest recipe in `docs/patterns/` and the closest example page: `examples/starter.html` (blank), `index.html` (workspace + chat), `examples/settings.html` (forms).
-3. For a new project, start from `template/` (`npx degit tkfka1/hkaiservice/template my-service`); it loads hkaiservice from the CDN and needs no path changes. Otherwise copy the shell from `examples/starter.html` unchanged, except the two `../dist/` asset paths and the `../` brand link, which you point at your installed copy or the CDN (see the comment in the file). Edit only: nav items, `.hk-main__title`, the content inside `.hk-content`, and the chat handler.
+3. For a new project, start from `template/` (`npx degit tkfka1/hkaiservice/template my-service`), or `template-workbench/` for dense tools that manage many live objects (compact density, list | detail); it loads hkaiservice from the CDN and needs no path changes. Otherwise copy the shell from `examples/starter.html` unchanged, except the two `../dist/` asset paths and the `../` brand link, which you point at your installed copy or the CDN (see the comment in the file). Edit only: nav items, `.hk-main__title`, the content inside `.hk-content`, and the chat handler.
 4. For each piece of UI, open its doc in `docs/components/` and copy the markup. Use only classes and `data-hk-*` hooks that exist there.
 5. If you need a value that has no token, stop and ask, or add it to `tokens/*.tokens.json` when working in the hkaiservice repo. Never inline colors.
 6. Write Korean copy per the Voice section of `DESIGN.md`.

@@ -350,6 +350,25 @@ emit("template/index.html", tpl);
 emit("template/AGENTS.md", src("agents/AGENTS.snippet.cdn.md"));
 emit("template/CLAUDE.md", "@AGENTS.md\n");
 
+// ---------- template-workbench/: dense tool starter (compact density, list | detail) ----------
+let wb = emitted("examples/workbench.html") ?? src("examples/workbench.html");
+wb = wb
+  .replace('href="../dist/hkaiservice.css"', `href="${CDN}/hkaiservice.css"`)
+  .replace('src="../dist/hk.js"', `src="${CDN}/hk.js"`)
+  .replace('src="workbench.js"', 'src="app.js"')
+  .replace('class="hk-sidebar__brand" href="../"', 'class="hk-sidebar__brand" href="./"')
+  .replace('href="settings.html"', 'href="#"')
+  .replace(/^<!doctype html>\n<!--[^]*?-->\n/i, `<!doctype html>
+<!-- hkaiservice v${pkg.version} workbench template (compact density, list | detail).
+     Generated from examples/workbench.html. Replace the sample agents with your data; keep the shell.
+     Patterns: https://github.com/tkfka1/hkaiservice/blob/main/docs/patterns/workbench.md -->
+`);
+if (/\.\.\//.test(wb)) throw new Error("template-workbench/index.html still has a ../ path");
+emit("template-workbench/index.html", wb);
+emit("template-workbench/app.js", src("examples/workbench.js").replace("/* Demo only: wiring for examples/workbench.html.", "/* Starter wiring (from examples/workbench.js)."));
+emit("template-workbench/AGENTS.md", src("agents/AGENTS.snippet.cdn.md").replace("## UI: hkaiservice design system", "## UI: hkaiservice design system (workbench: compact density, list | detail shell)"));
+emit("template-workbench/CLAUDE.md", "@AGENTS.md\n");
+
 // ---------- write or check ----------
 let stale = 0;
 for (const [rel, content] of outputs) {

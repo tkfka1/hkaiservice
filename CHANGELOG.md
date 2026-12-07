@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 (2026-12-08)
+
+- `template-workbench/`: starter for dense tools (compact density, list | detail shell, status board, palette). `npx degit tkfka1/hkaiservice/template-workbench my-tool`.
+
 ## 0.4.1 (2026-12-08)
 
 - Clicking the backdrop closes the command palette, like other dialogs.

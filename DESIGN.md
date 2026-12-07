@@ -366,7 +366,7 @@ Page structure: page header (title, description, actions) directly on the canvas
 
 ### Density
 
-Two densities share every token name. **Comfortable** (default) suits consumer services and forms: the sizes below. **Compact** (`<html data-density="compact">`) suits tools that keep many live objects on screen, such as agent dashboards, job queues and admin lists: body 14px, UI 13px, title 18px, 36px buttons, 196px sidebar, tighter spacing. Touch screens keep 40px+ controls in compact. Pick one density per product; users may switch it in settings with `HK.density`. Independently, users can scale text with `HK.textSize` (작게/보통/크게). See `@docs/theming.md`.
+Two densities share every token name. **Comfortable** (default) suits consumer services and forms: the sizes below. **Compact** (`<html data-density="compact">`) suits tools that keep many live objects on screen, such as agent dashboards, job queues and admin lists: body 14px, UI 13px, title 18px, 36px buttons, 196px sidebar, tighter spacing. Touch screens keep 40px+ controls in compact. Pick one density per product (dense tools start from `template-workbench/`, which is compact); users may switch it in settings with `HK.density`. Independently, users can scale text with `HK.textSize` (작게/보통/크게). See `@docs/theming.md`.
 
 Controls are large: 44px buttons (`--hk-size-control-md`), 52px inputs and dialog buttons (`--hk-size-control-lg`), 36px small buttons (`.hk-btn--sm`) for secondary actions in panel headers and toolbars (44px on touch screens). Prefer lists and tables over grids of cards for data. Use `.hk-stack`, `.hk-cluster` and `.hk-grid` utilities for simple arrangement.
 

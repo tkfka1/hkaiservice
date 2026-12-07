@@ -829,7 +829,7 @@
     });
   }
 
-  window.HK = { version: "0.4.1", accent, textSize, density, shortcuts, copy: copyText, openPalette, openDetail, closeDetail, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.4.2", accent, textSize, density, shortcuts, copy: copyText, openPalette, openDetail, closeDetail, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

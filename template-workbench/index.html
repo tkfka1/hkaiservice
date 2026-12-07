@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- hkaiservice v0.4.2 workbench template (compact density, list | detail).
+     Generated from examples/workbench.html. Replace the sample agents with your data; keep the shell.
+     Patterns: https://github.com/tkfka1/hkaiservice/blob/main/docs/patterns/workbench.md -->
+<html lang="ko" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>워크벤치 · hkaiservice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.2/dist/hkaiservice.css">
+  <script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.2/dist/hk.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<!-- hk:icons:start -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21 11.5-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9 17h6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+</svg>
+<!-- hk:icons:end -->
+
+<div class="hk-shell" data-hk-shell data-hk-right="detail">
+  <a class="hk-skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="hk-sidebar" id="hk-sidebar" data-hk-drawer-label="메뉴">
+    <div class="hk-sidebar__header">
+      <a class="hk-sidebar__brand" href="./"><span class="hk-sidebar__mark" aria-hidden="true">hk</span>에이전트 워크벤치</a>
+      <button class="hk-btn hk-btn--icon" type="button" data-hk-action="nav-close" aria-label="메뉴 닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <nav class="hk-sidebar__body" aria-label="주 메뉴">
+      <ul class="hk-nav">
+        <li><a class="hk-nav__item" href="#" aria-current="page"><svg class="hk-icon" aria-hidden="true"><use href="#i-users"/></svg><span class="hk-nav__text">내 그룹</span><span class="hk-nav__count">1</span></a></li>
+        <li><a class="hk-nav__item" href="#"><svg class="hk-icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="hk-nav__text">워크스페이스</span></a></li>
+        <li><a class="hk-nav__item" href="#"><svg class="hk-icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="hk-nav__text">새 에이전트</span></a></li>
+        <li><a class="hk-nav__item" href="#"><svg class="hk-icon" aria-hidden="true"><use href="#i-gauge"/></svg><span class="hk-nav__text">사용량</span></a></li>
+        <li><a class="hk-nav__item" href="#"><svg class="hk-icon" aria-hidden="true"><use href="#i-server"/></svg><span class="hk-nav__text">호스트</span></a></li>
+        <li><a class="hk-nav__item" href="#"><svg class="hk-icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="hk-nav__text">설정</span></a></li>
+      </ul>
+    </nav>
+    <div class="hk-sidebar__footer">
+      <p class="hk-nav__item" role="status"><span class="hk-dot" data-status="success" aria-hidden="true"></span><span class="hk-nav__text">실시간 연결됨</span></p>
+      <button class="hk-nav__item" type="button" data-hk-action="theme-toggle" aria-pressed="false"><svg class="hk-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="hk-nav__text">다크 모드</span></button>
+    </div>
+  </div>
+  <div class="hk-scrim" aria-hidden="true"></div>
+
+  <main class="hk-main" id="main">
+    <header class="hk-main__header">
+      <button class="hk-btn hk-btn--icon" type="button" data-hk-action="nav-toggle" aria-controls="hk-sidebar" aria-expanded="true"
+              data-hk-label-open="메뉴 접기" data-hk-label-closed="메뉴 열기" aria-label="메뉴" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <span class="hk-main__title">내 그룹</span>
+      <div class="hk-main__actions">
+        <button class="hk-btn hk-btn--ghost hk-btn--sm hk-kbd-hint" type="button" data-hk-action="palette-open" aria-label="에이전트 찾기"><kbd class="hk-kbd" data-hk-mod></kbd><kbd class="hk-kbd">K</kbd></button>
+        <button class="hk-btn hk-btn--primary hk-btn--sm" type="button">새 에이전트</button>
+      </div>
+    </header>
+
+    <div class="hk-main__body">
+      <div class="hk-content hk-content--full">
+        <div class="hk-page-header">
+          <div class="hk-page-header__text">
+            <h1>내 그룹</h1>
+            <p class="hk-page-header__desc">호스트 2개 · 에이전트 6개</p>
+          </div>
+        </div>
+
+        <div class="hk-chips hk-chips--scroll" role="group" aria-label="상태로 거르기">
+          <button class="hk-chip" type="button" aria-pressed="false" data-status="attention"><span class="hk-dot" aria-hidden="true"></span>확인 필요 <b class="hk-chip__count">1</b></button>
+          <button class="hk-chip" type="button" aria-pressed="false" data-status="running"><span class="hk-dot" aria-hidden="true"></span>실행 중 <b class="hk-chip__count">2</b></button>
+          <button class="hk-chip" type="button" aria-pressed="false" data-status="error"><span class="hk-dot" aria-hidden="true"></span>오류 <b class="hk-chip__count">1</b></button>
+          <button class="hk-chip" type="button" aria-pressed="false" data-status="idle"><span class="hk-dot" aria-hidden="true"></span>대기 <b class="hk-chip__count">2</b></button>
+        </div>
+
+        <div class="hk-toolbar" role="search">
+          <label class="hk-visually-hidden" for="wb-search">목록 검색</label>
+          <input class="hk-input" id="wb-search" type="search" placeholder="제목, 경로, 메모로 찾기 ( / )">
+          <div class="hk-select"><select aria-label="호스트"><option>모든 호스트</option><option>맥북</option><option>사무실 서버</option></select></div>
+          <div class="hk-select"><select aria-label="프로바이더"><option>모든 프로바이더</option><option>Claude</option><option>Codex</option></select></div>
+          <button class="hk-btn" type="button">선택</button>
+        </div>
+
+        <div class="hk-board">
+          <section class="hk-board__col" aria-labelledby="col-1">
+            <h2 class="hk-board__head" id="col-1"><span class="hk-dot" data-status="running" aria-hidden="true"></span>이번 주 출시 <span class="hk-board__count">3</span></h2>
+
+            <article class="hk-card hk-card--object" data-status="attention" data-agent="a2">
+              <div class="hk-card__top"><span class="hk-badge" data-status="attention">권한 요청</span><time>2분 전</time></div>
+              <button class="hk-card__open" type="button">로그인 버그 수정</button>
+              <p class="hk-card__meta">claude-sonnet-5</p>
+              <div class="hk-approval hk-approval--inline">
+                <span>명령 실행: npm test -- auth</span>
+                <button class="hk-btn hk-btn--primary hk-btn--sm" type="button">허용</button>
+                <button class="hk-btn hk-btn--sm" type="button">거절</button>
+              </div>
+              <div class="hk-card__tags"><span class="hk-tag">맥북</span><span class="hk-tag">shop</span></div>
+            </article>
+
+            <article class="hk-card hk-card--object" data-status="running" data-agent="a1" aria-current="true">
+              <div class="hk-card__top"><span class="hk-badge" data-status="running">실행 중</span><time>1분 전</time></div>
+              <button class="hk-card__open" type="button">결제 모듈 리팩터링</button>
+              <p class="hk-card__meta">claude-sonnet-5 · 메모: 금요일 배포 전 끝내기</p>
+              <p class="hk-card__quote">PaymentService를 세 파일로 나누고 있습니다. 테스트 12개 중 9개 통과.</p>
+              <div class="hk-card__tags"><span class="hk-tag">맥북</span><span class="hk-tag">shop</span></div>
+            </article>
+
+            <article class="hk-card hk-card--object" data-status="idle" data-agent="a3">
+              <div class="hk-card__top"><span class="hk-badge">대기</span><time>25분 전</time></div>
+              <button class="hk-card__open" type="button">README 한국어 번역</button>
+              <p class="hk-card__meta">gpt-6.2-sol</p>
+              <p class="hk-card__quote">번역을 마쳤습니다. 용어집 3개 항목을 확인해 주세요.</p>
+              <div class="hk-card__tags"><span class="hk-tag">맥북</span><span class="hk-tag">shop</span></div>
+            </article>
+          </section>
+
+          <section class="hk-board__col" aria-labelledby="col-2">
+            <h2 class="hk-board__head" id="col-2"><span class="hk-dot" data-status="attention" aria-hidden="true"></span>운영 <span class="hk-board__count">2</span></h2>
+            <article class="hk-card hk-card--object" data-status="running" data-agent="a6">
+              <div class="hk-card__top"><span class="hk-badge" data-status="running">실행 중</span><time>3분 전</time></div>
+              <button class="hk-card__open" type="button">데이터 마이그레이션</button>
+              <p class="hk-card__meta">qwen</p>
+              <p class="hk-card__quote">orders 테이블 2/5 단계 진행 중</p>
+              <div class="hk-card__tags"><span class="hk-tag">사무실 서버</span><span class="hk-tag">db</span></div>
+            </article>
+            <article class="hk-card hk-card--object" data-status="error" data-agent="a4">
+              <div class="hk-card__top"><span class="hk-badge" data-status="error">오류</span><time>40분 전</time></div>
+              <button class="hk-card__open" type="button">배포 스크립트 정리</button>
+              <p class="hk-card__meta">claude-sonnet-5</p>
+              <p class="hk-card__quote">SSH 키가 없어 서버에 접속하지 못했습니다.</p>
+              <div class="hk-card__tags"><span class="hk-tag">맥북</span><span class="hk-tag">infra</span></div>
+            </article>
+          </section>
+
+          <section class="hk-board__col" aria-labelledby="col-3">
+            <h2 class="hk-board__head" id="col-3">미분류 <span class="hk-board__count">1</span></h2>
+            <article class="hk-card hk-card--object" data-status="idle" data-agent="a5">
+              <div class="hk-card__top"><span class="hk-badge">대기</span><time>1시간 전</time></div>
+              <button class="hk-card__open" type="button">주간 리포트 초안</button>
+              <p class="hk-card__meta">auto</p>
+              <p class="hk-card__quote">지난주 배포 기록으로 리포트 써줘</p>
+              <div class="hk-card__tags"><span class="hk-tag">맥북</span><span class="hk-tag">infra</span></div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="hk-detail" aria-labelledby="detail-title">
+    <div class="hk-detail__resize"></div>
+    <header class="hk-detail__header">
+      <button class="hk-btn hk-btn--icon" type="button" data-hk-action="detail-back" aria-label="목록으로"><svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <div class="hk-detail__heading">
+        <h2 class="hk-detail__title" id="detail-title">결제 모듈 리팩터링</h2>
+        <p class="hk-detail__meta"><span class="hk-dot" data-status="running" aria-hidden="true"></span>실행 중 · claude-sonnet-5 · 맥북 · shop</p>
+      </div>
+      <div class="hk-detail__actions">
+        <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="메모" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-note"/></svg></button>
+        <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="파일" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-folder"/></svg></button>
+        <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="터미널" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-terminal"/></svg></button>
+        <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" popovertarget="detail-menu" aria-haspopup="menu" aria-expanded="false" aria-label="더 보기"><svg class="hk-icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+        <div class="hk-menu" id="detail-menu" popover role="menu" aria-label="에이전트 작업">
+          <div class="hk-menu__label">권한 모드</div>
+          <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="true">항상 묻기<span class="hk-menu__desc">도구를 처음 쓸 때 물어봅니다</span></button>
+          <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="false">편집 자동 허용<span class="hk-menu__desc">파일 편집은 묻지 않습니다</span></button>
+          <div class="hk-menu__sep" role="separator"></div>
+          <button class="hk-menu__item" type="button" role="menuitem">작업 멈추기</button>
+          <button class="hk-menu__item hk-menu__item--danger" type="button" role="menuitem">보관하기</button>
+        </div>
+        <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" data-hk-action="detail-close" aria-label="닫기"><svg class="hk-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+    </header>
+
+    <div class="hk-detail__body" id="detail-log" role="log" aria-label="대화 내용" data-hk-chat-log tabindex="0">
+      <article class="hk-msg hk-msg--user" aria-label="내 메시지"><div class="hk-msg__body">PaymentService가 너무 커. 책임별로 나눠줘. 테스트는 꼭 통과시키고.</div></article>
+      <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변"><div class="hk-msg__body hk-prose"><p>좋습니다. 먼저 구조를 보겠습니다.</p></div></article>
+
+      <details class="hk-steps">
+        <summary><span class="hk-dot" data-status="success" aria-hidden="true"></span><span class="hk-steps__count">도구 3개</span><span class="hk-steps__names">Read, Grep, Bash</span></summary>
+        <div class="hk-steps__body">
+          <details class="hk-tool" data-status="success"><summary><svg class="hk-icon hk-tool__icon" aria-hidden="true"><use href="#i-check"/></svg><span class="hk-tool__name">Read</span><span class="hk-tool__detail">src/payment/PaymentService.ts</span></summary></details>
+          <details class="hk-tool" data-status="success"><summary><svg class="hk-icon hk-tool__icon" aria-hidden="true"><use href="#i-check"/></svg><span class="hk-tool__name">Grep</span><span class="hk-tool__detail">"PaymentService" 14곳</span></summary></details>
+          <details class="hk-tool" data-status="success"><summary><svg class="hk-icon hk-tool__icon" aria-hidden="true"><use href="#i-check"/></svg><span class="hk-tool__name">Bash</span><span class="hk-tool__detail">npm test -- payment</span></summary><div class="hk-tool__body"><pre>Tests: 12 passed</pre></div></details>
+        </div>
+      </details>
+
+      <article class="hk-msg hk-msg--assistant" aria-label="어시스턴트 답변">
+        <div class="hk-msg__body hk-prose">
+          <h3>진행 상황</h3>
+          <ul><li><code>PaymentValidator</code>와 <code>RefundService</code>로 나눴습니다.</li><li>남은 일: 영수증 생성</li></ul>
+          <div class="hk-code">
+            <div class="hk-code__header"><span>ts</span><button class="hk-btn hk-btn--icon hk-btn--sm" type="button" data-hk-copy aria-label="코드 복사" data-hk-tooltip><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <pre><code>export class RefundService {
+  constructor(private repo: PaymentRepo) {}
+}</code></pre>
+          </div>
+          <p>테스트 12개 중 9개가 통과합니다.</p>
+        </div>
+        <div class="hk-msg__actions hk-reveal"><button class="hk-btn hk-btn--icon hk-btn--sm" type="button" data-hk-copy aria-label="답변 복사" data-hk-tooltip><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+      </article>
+
+      <div class="hk-approval" role="group" aria-labelledby="ap-title">
+        <p class="hk-approval__title" id="ap-title">권한 요청 <span class="hk-approval__kind">명령 실행</span></p>
+        <p>테스트를 다시 돌려 남은 3개 실패를 확인합니다.</p>
+        <pre>npm test -- payment --runInBand</pre>
+        <div class="hk-approval__actions">
+          <button class="hk-btn hk-btn--primary hk-btn--sm" type="button">허용</button>
+          <button class="hk-btn hk-btn--sm" type="button">거절</button>
+          <button class="hk-btn hk-btn--ghost hk-btn--sm" type="button">이유와 함께 거절</button>
+        </div>
+      </div>
+
+      <div class="hk-queue" aria-label="보낼 메시지">
+        <p class="hk-queue__head">끝나면 보낼 메시지 1개</p>
+        <article class="hk-msg hk-msg--user hk-msg--queued" aria-label="대기 중인 메시지">
+          <div class="hk-msg__body">영수증 생성도 같은 방식으로 분리해줘</div>
+          <div class="hk-msg__actions hk-reveal"><span class="hk-msg__index" aria-label="1번째">1</span><button class="hk-btn hk-btn--ghost hk-btn--sm" type="button">수정</button><button class="hk-btn hk-btn--ghost hk-btn--sm" type="button">삭제</button><button class="hk-btn hk-btn--ghost hk-btn--sm" type="button">지금 보내기</button></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="hk-detail__footer">
+      <form class="hk-composer" aria-label="메시지 보내기">
+        <button class="hk-composer__status" type="button" popovertarget="send-mode" aria-haspopup="menu" aria-expanded="false"><span class="hk-dot" data-status="running" aria-hidden="true"></span>작업 중 · <b>끝나면 보내기</b><svg class="hk-icon hk-icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="hk-menu" id="send-mode" popover role="menu" aria-label="작업 중에 보낼 때">
+          <button class="hk-menu__item" type="button" role="menuitemradio" data-group="send" aria-checked="true">끝나면 보내기<span class="hk-menu__desc">지금 작업이 끝난 뒤 이어서 보냅니다</span></button>
+          <button class="hk-menu__item" type="button" role="menuitemradio" data-group="send" aria-checked="false">지금 끼어들기<span class="hk-menu__desc">작업 중인 흐름에 바로 더합니다</span></button>
+          <button class="hk-menu__item" type="button" role="menuitemradio" data-group="send" aria-checked="false">멈추고 보내기<span class="hk-menu__desc">지금 작업을 멈추고 새로 시작합니다</span></button>
+        </div>
+        <label class="hk-visually-hidden" for="wb-composer">메시지</label>
+        <textarea class="hk-composer__input" id="wb-composer" rows="1" placeholder="메시지" data-hk-composer-input></textarea>
+        <div class="hk-composer__actions">
+          <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" aria-label="이미지 첨부" data-hk-tooltip><svg class="hk-icon" aria-hidden="true"><use href="#i-image"/></svg></button>
+          <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기"><svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<dialog class="hk-palette" data-hk-palette aria-label="에이전트 찾기">
+  <div class="hk-palette__search">
+    <svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input class="hk-palette__input" type="text" placeholder="에이전트 찾기" aria-label="에이전트 찾기">
+  </div>
+  <ul class="hk-palette__list" role="listbox" aria-label="결과" data-hk-filter>
+    <li class="hk-palette__item" role="option" data-agent="a2"><span class="hk-palette__title">로그인 버그 수정</span><span class="hk-badge" data-status="attention">확인 필요</span><span class="hk-palette__meta">맥북</span></li>
+    <li class="hk-palette__item" role="option" data-agent="a1"><span class="hk-palette__title">결제 모듈 리팩터링</span><span class="hk-badge" data-status="running">실행 중</span><span class="hk-palette__meta">맥북</span><span class="hk-palette__snippet">메모: 금요일 배포 전 끝내기</span></li>
+    <li class="hk-palette__item" role="option" data-agent="a6"><span class="hk-palette__title">데이터 마이그레이션</span><span class="hk-badge" data-status="running">실행 중</span><span class="hk-palette__meta">사무실 서버</span></li>
+    <li class="hk-palette__item" role="option" data-agent="a4"><span class="hk-palette__title">배포 스크립트 정리</span><span class="hk-badge" data-status="error">오류</span><span class="hk-palette__meta">맥북</span></li>
+    <li class="hk-palette__item" role="option" data-agent="a3"><span class="hk-palette__title">README 한국어 번역</span><span class="hk-badge">대기</span><span class="hk-palette__meta">맥북</span></li>
+    <li class="hk-palette__item" role="option" data-agent="a5"><span class="hk-palette__title">주간 리포트 초안</span><span class="hk-badge">대기</span><span class="hk-palette__meta">맥북</span></li>
+  </ul>
+  <p class="hk-palette__empty" hidden>찾는 에이전트가 없습니다</p>
+  <div class="hk-palette__foot"><span><kbd class="hk-kbd">↑</kbd> <kbd class="hk-kbd">↓</kbd> 이동</span><span><kbd class="hk-kbd">Enter</kbd> 열기</span><span><kbd class="hk-kbd">Esc</kbd> 닫기</span></div>
+</dialog>
+</body>
+</html>
