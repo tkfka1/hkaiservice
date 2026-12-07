@@ -23,7 +23,7 @@ Paths below are relative to the hkaiservice package root (`node_modules/hkaiserv
 ## Add a component (hkaiservice repo only)
 
 1. Check `docs/components/` first; most needs are a variant of something that exists.
-2. Add CSS to `src/css/components.css` inside `@layer hk.components`, tokens only.
+2. Add CSS to the matching file in `src/css/components/` (button, form, data, navigation, feedback, overlays, chat) inside `@layer hk.components`, tokens only.
 3. Add an example to `examples/components.html`, a doc to `docs/components/<name>.md` using the template in AGENTS.md, and a line to the Components section of `DESIGN.md`.
 4. `npm run build && npm test`, then `npm run test:e2e` with `npm run serve` running.
 

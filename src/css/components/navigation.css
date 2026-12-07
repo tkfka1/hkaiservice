@@ -1,0 +1,81 @@
+/* hkaiservice components: Sidebar navigation and tabs. All values are tokens. */
+@layer hk.components {
+  /* ================= Navigation (sidebar) ================= */
+  .hk-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+  .hk-nav + .hk-nav { margin-block-start: var(--hk-space-5); }
+  .hk-nav__label {
+    padding: var(--hk-space-2) var(--hk-space-3);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+  }
+  .hk-nav__item {
+    display: flex;
+    align-items: center;
+    gap: var(--hk-space-3);
+    inline-size: 100%;
+    min-block-size: var(--hk-size-control-md);
+    padding-inline: var(--hk-space-3);
+    border: 0;
+    border-radius: var(--hk-radius-md);
+    background: transparent;
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-label);
+    font-weight: var(--hk-font-weight-medium);
+    text-align: start;
+    text-decoration: none;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-nav__item:hover { background: var(--hk-color-bg-muted); color: var(--hk-color-fg-default); }
+  .hk-nav__item[aria-current="page"] {
+    background: var(--hk-color-bg-raised);
+    color: var(--hk-color-fg-default);
+    font-weight: var(--hk-font-weight-bold);
+  }
+  .hk-nav__item[aria-current="page"] .hk-icon { color: var(--hk-color-accent-fg); }
+  .hk-nav__item[aria-current="page"] .hk-nav__count { background: var(--hk-color-bg-emphasis); }
+  .hk-nav__text { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hk-nav__count {
+    min-inline-size: 1.5rem;
+    padding: 0 var(--hk-space-2);
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-bg-control);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+    font-weight: var(--hk-font-weight-semibold);
+    text-align: center;
+  }
+  /* Inside the drawer (surface background) the selected item uses a fill instead of white. */
+  .hk-shell[data-drawer="open"] .hk-nav__item[aria-current="page"] { background: var(--hk-color-bg-muted); }
+
+  /* ================= Tabs (segmented) ================= */
+  .hk-tabs__list {
+    display: inline-flex;
+    max-inline-size: 100%;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: var(--hk-radius-md);
+    background: var(--hk-color-bg-control);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hk-tabs__tab {
+    flex: none;
+    min-block-size: var(--hk-size-control-sm);
+    padding-inline: var(--hk-space-4);
+    border: 0;
+    border-radius: var(--hk-radius-sm);
+    background: transparent;
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-label);
+  }
+  .hk-tabs__tab:hover { color: var(--hk-color-fg-default); }
+  .hk-tabs__tab[aria-selected="true"] {
+    background: var(--hk-color-bg-raised);
+    color: var(--hk-color-fg-default);
+    font-weight: var(--hk-font-weight-bold);
+    box-shadow: 0 1px 3px var(--hk-color-shadow);
+  }
+  .hk-tabs__panel { padding-block-start: var(--hk-space-4); }
+  .hk-tabs__panel:focus-visible { outline-offset: 4px; }
+  @media (pointer: coarse) { .hk-tabs__tab { min-block-size: var(--hk-size-control-md); } }
+}

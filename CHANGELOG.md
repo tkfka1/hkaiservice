@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.3 (2026-12-08)
+
+Internal cleanup; the CSS output renders identically (computed styles compared on 24 views) and the public API is unchanged.
+
+- `hk.js` source split into ES modules in `src/js/` (one per feature), bundled into the same single `dist/hk.js` by esbuild (dev dependency only).
+- Component CSS split into `src/css/components/` by group; cascade order listed in `scripts/lib/bundle.mjs`.
+- `scripts/build.mjs` split into `scripts/lib/` (context, token outputs, bundling, DESIGN.md, pages and templates); output is byte-identical.
+- e2e suites consolidated under `scripts/e2e/` with one runner (`node scripts/e2e/run.mjs [suite]`); 162 checks.
+- Fix: toolbar fields now show the focus border. Removed the unused `.hk-composer__hint`.
+
 ## 0.4.2 (2026-12-08)
 
 - `template-workbench/`: starter for dense tools (compact density, list | detail shell, status board, palette). `npx degit tkfka1/hkaiservice/template-workbench my-tool`.

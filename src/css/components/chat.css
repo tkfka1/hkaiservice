@@ -1,0 +1,282 @@
+/* hkaiservice components: Conversation: chips, messages, prose, code, tool calls, citations, composer, agent extras, copy. All values are tokens. */
+@layer hk.components {
+  /* ================= Chip (suggestions, filters) ================= */
+  .hk-chips { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); }
+  .hk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hk-space-1);
+    min-block-size: var(--hk-size-control-sm);
+    padding-inline: var(--hk-space-4);
+    border: 0;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-bg-control);
+    color: var(--hk-color-fg-default);
+    font: var(--hk-text-label);
+    font-weight: var(--hk-font-weight-medium);
+    text-align: start;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-chip:hover { background: var(--hk-color-bg-emphasis); }
+  .hk-chip[aria-pressed="true"] { background: var(--hk-color-accent-subtle); color: var(--hk-color-accent-subtle-fg); font-weight: var(--hk-font-weight-semibold); }
+  @media (pointer: coarse) { .hk-chip { min-block-size: var(--hk-size-control-md); } }
+  /* Filter chip with a count: <button class="hk-chip" aria-pressed="false" data-status="running"><span class="hk-dot"></span>실행 중 <b class="hk-chip__count">2</b></button> */
+  .hk-chip__count { font-weight: var(--hk-font-weight-bold); font-variant-numeric: tabular-nums; color: var(--_c, currentcolor); }
+  .hk-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hk-chips--scroll > * { flex: none; }
+
+  /* ================= Chat message ================= */
+  .hk-msg { display: flex; flex-direction: column; gap: var(--hk-space-2); max-inline-size: 100%; }
+  .hk-msg__meta { display: flex; align-items: center; gap: var(--hk-space-2); color: var(--hk-color-fg-muted); font: var(--hk-text-caption); }
+  .hk-msg__body { min-inline-size: 0; font: var(--hk-text-ui); font-size: var(--hk-font-size-md); line-height: var(--hk-font-line-height-body); overflow-wrap: anywhere; }
+  .hk-chat .hk-msg__body, .hk-chat .hk-msg__body.hk-prose { font-size: var(--hk-font-size-sm); line-height: 1.65; }
+  .hk-chat .hk-msg__body.hk-prose { gap: var(--hk-space-2); }
+  .hk-msg--user { align-items: flex-end; }
+  .hk-msg--user .hk-msg__body {
+    max-inline-size: 85%;
+    padding: var(--hk-space-3) var(--hk-space-4);
+    border-radius: var(--hk-radius-lg);
+    border-end-end-radius: var(--hk-radius-sm);
+    background: var(--hk-color-accent-bg);
+    color: var(--hk-color-fg-on-accent);
+    white-space: pre-wrap;
+  }
+  /* Assistant text sits on the pane, not in a bubble: long answers read like a document. */
+  .hk-msg--assistant .hk-msg__body { color: var(--hk-color-fg-default); }
+  .hk-msg__actions { display: flex; gap: var(--hk-space-1); margin-inline-start: calc(-1 * var(--hk-space-2)); }
+  .hk-msg--error .hk-msg__body {
+    padding: var(--hk-space-3) var(--hk-space-4);
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-danger-subtle);
+    color: var(--hk-color-danger-fg);
+  }
+  .hk-msg[aria-busy="true"] .hk-msg__body > :last-child::after,
+  .hk-msg[aria-busy="true"] .hk-msg__body:empty::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-start: 0.25em;
+    vertical-align: 0.1em;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-accent-bg);
+    animation: hk-pulse 1s var(--hk-ease-standard) infinite;
+  }
+  /* Waiting for the first token: three dots, no label. */
+  .hk-typing { display: inline-flex; align-items: center; gap: 0.3125rem; block-size: 1.5rem; }
+  .hk-typing > span { inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: var(--hk-radius-full); background: var(--hk-color-fg-subtle); animation: hk-bounce 1.2s var(--hk-ease-standard) infinite; }
+  .hk-typing > span:nth-child(2) { animation-delay: 0.15s; }
+  .hk-typing > span:nth-child(3) { animation-delay: 0.3s; }
+  .hk-msg[aria-busy="true"] .hk-msg__body > .hk-typing:last-child::after { content: none; }
+  .hk-msg__status { display: inline-flex; align-items: center; gap: var(--hk-space-2); color: var(--hk-color-fg-muted); font: var(--hk-text-ui); }
+
+  /* Readable markdown inside messages and docs. */
+  .hk-prose { display: flex; flex-direction: column; gap: var(--hk-space-3); font: var(--hk-text-body); }
+  .hk-prose :where(h1, h2, h3, h4) { margin-block-start: var(--hk-space-2); font: var(--hk-text-heading); font-size: var(--hk-font-size-md); }
+  .hk-prose :where(strong) { font-weight: var(--hk-font-weight-bold); }
+  .hk-prose :where(ul, ol) { padding-inline-start: 1.25em; display: flex; flex-direction: column; gap: var(--hk-space-1); }
+  .hk-prose :where(blockquote) { padding-inline-start: var(--hk-space-3); border-inline-start: 3px solid var(--hk-color-bg-emphasis); color: var(--hk-color-fg-muted); }
+  .hk-prose :where(:not(pre) > code) {
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--hk-radius-sm);
+    background: var(--hk-color-bg-sunken);
+    font-size: 0.875em;
+  }
+  .hk-prose :where(table) { border-collapse: collapse; font: var(--hk-text-ui); }
+  .hk-prose :where(th) { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-medium); }
+  .hk-prose :where(th, td) { padding: var(--hk-space-2) var(--hk-space-3) var(--hk-space-2) 0; border-block-end: 1px solid var(--hk-color-border-default); text-align: start; }
+
+  .hk-code {
+    position: relative;
+    border-radius: var(--hk-radius-md);
+    background: var(--hk-color-bg-sunken);
+    overflow: hidden;
+  }
+  .hk-code__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--hk-size-control-sm);
+    padding-inline: var(--hk-space-4) var(--hk-space-1);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+  }
+  .hk-code pre { margin: 0; padding: 0 var(--hk-space-4) var(--hk-space-4); overflow-x: auto; font: var(--hk-text-code); tab-size: 2; }
+  .hk-chat .hk-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* ================= Tool call / agent step ================= */
+  .hk-tool {
+    border-radius: var(--hk-radius-md);
+    background: var(--hk-color-bg-sunken);
+    font: var(--hk-text-ui);
+  }
+  .hk-tool > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--hk-space-2);
+    min-block-size: var(--hk-size-control-md);
+    padding-inline: var(--hk-space-4);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--hk-radius-md);
+  }
+  .hk-tool > summary::-webkit-details-marker { display: none; }
+  .hk-tool > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    margin-inline-start: auto;
+    border-inline-end: 2px solid var(--hk-color-fg-subtle);
+    border-block-end: 2px solid var(--hk-color-fg-subtle);
+    transform: rotate(45deg) translateY(-0.125rem);
+    transition: transform var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-tool[open] > summary::after { transform: rotate(225deg) translateY(-0.125rem); }
+  .hk-tool__name { font-weight: var(--hk-font-weight-semibold); white-space: nowrap; }
+  .hk-tool__detail { color: var(--hk-color-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+  .hk-tool__body { padding: 0 var(--hk-space-4) var(--hk-space-4); color: var(--hk-color-fg-muted); }
+  .hk-tool__body pre { margin: 0; padding: var(--hk-space-3); border-radius: var(--hk-radius-sm); background: var(--hk-color-bg-surface); overflow-x: auto; font: var(--hk-text-code); font-size: var(--hk-font-size-xs); }
+  .hk-tool__icon { flex: none; inline-size: 1.125rem; block-size: 1.125rem; }
+  .hk-tool[data-status="success"] .hk-tool__icon { color: var(--hk-color-success-fg); }
+  .hk-tool[data-status="error"] .hk-tool__detail { color: var(--hk-color-danger-fg); }
+  .hk-tool[data-status="error"] .hk-tool__icon, .hk-tool[data-status="error"] .hk-tool__name { color: var(--hk-color-danger-fg); }
+  .hk-tool[data-status="pending"] { background: var(--hk-color-warning-subtle); }
+  .hk-tool[data-status="pending"] .hk-tool__icon { color: var(--hk-color-warning-fg); }
+
+  /* ================= Citations and sources ================= */
+  .hk-cite {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.375rem;
+    block-size: 1.375rem;
+    padding-inline: 0.3125rem;
+    margin-inline: 0.125rem;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-accent-subtle);
+    color: var(--hk-color-accent-subtle-fg);
+    font: var(--hk-text-caption);
+    font-weight: var(--hk-font-weight-bold);
+    text-decoration: none;
+    vertical-align: 0.125em;
+    position: relative;
+  }
+  .hk-cite::after { content: ""; position: absolute; inset: -0.6875rem; }
+  .hk-cite:hover { background: var(--hk-color-accent-bg); color: var(--hk-color-fg-on-accent); }
+  .hk-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; font: var(--hk-text-ui); }
+  .hk-sources a { display: flex; align-items: center; gap: var(--hk-space-2); min-block-size: 2rem; padding-inline: var(--hk-space-2); margin-inline: calc(-1 * var(--hk-space-2)); border-radius: var(--hk-radius-sm); color: var(--hk-color-fg-muted); text-decoration: none; }
+  .hk-sources a:hover { background: var(--hk-color-bg-muted); color: var(--hk-color-fg-default); }
+  .hk-sources__num { flex: none; color: var(--hk-color-accent-fg); font-weight: var(--hk-font-weight-bold); font-variant-numeric: tabular-nums; }
+
+  /* ================= Composer ================= */
+  .hk-composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hk-space-1);
+    padding: calc(var(--hk-space-3) + 1px) calc(var(--hk-space-3) + 1px) calc(var(--hk-space-2) + 1px) calc(var(--hk-space-4) + 1px);
+    border: 1px solid var(--hk-color-border-field);
+    border-radius: var(--hk-radius-xl);
+    background: var(--hk-color-bg-field);
+    transition: border-color var(--hk-duration-fast) var(--hk-ease-standard), background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-composer:focus-within { border-color: var(--hk-color-border-focus); box-shadow: inset 0 0 0 1px var(--hk-color-border-focus); background: var(--hk-color-bg-surface); }
+  .hk-composer__input {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 1.75rem;
+    max-block-size: 9rem;
+    padding: var(--hk-space-1) 0;
+    border: 0;
+    background: transparent;
+    color: var(--hk-color-fg-default);
+    font: var(--hk-text-body);
+    resize: none;
+    field-sizing: content;
+  }
+  .hk-composer__input:focus-visible { outline: none; }
+  .hk-composer__input::placeholder { color: var(--hk-color-fg-subtle); opacity: 1; }
+  .hk-composer__actions { display: flex; align-items: center; gap: var(--hk-space-1); margin-inline-start: calc(-1 * var(--hk-space-2)); }
+  .hk-composer__actions > :last-child { margin-inline-start: auto; }
+
+  /* ================= Agent conversation extras ================= */
+  /* Grouped steps: <details class="hk-steps" open><summary>…</summary> .hk-tool… </details> */
+  .hk-steps { border-radius: var(--hk-radius-md); background: var(--hk-color-bg-sunken); font: var(--hk-text-ui); }
+  .hk-steps > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--hk-space-2);
+    min-block-size: var(--hk-size-control-md);
+    padding-inline: var(--hk-space-4);
+    border-radius: var(--hk-radius-md);
+    list-style: none;
+    cursor: pointer;
+  }
+  .hk-steps > summary::-webkit-details-marker { display: none; }
+  .hk-steps > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    margin-inline-start: auto;
+    border-inline-end: 2px solid var(--hk-color-fg-subtle);
+    border-block-end: 2px solid var(--hk-color-fg-subtle);
+    transform: rotate(45deg) translateY(-0.125rem);
+  }
+  .hk-steps[open] > summary::after { transform: rotate(225deg) translateY(-0.125rem); }
+  .hk-steps__count { font-weight: var(--hk-font-weight-semibold); }
+  .hk-steps__names { min-inline-size: 0; overflow: hidden; color: var(--hk-color-fg-muted); font: var(--hk-text-code); font-size: var(--hk-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+  .hk-steps__fail { color: var(--hk-color-danger-fg); }
+  .hk-steps__body { display: flex; flex-direction: column; gap: var(--hk-space-1); padding: 0 var(--hk-space-2) var(--hk-space-2); }
+  .hk-steps__body > .hk-tool { background: var(--hk-color-bg-surface); }
+
+  /* Approval request: tool permission or plan approval. */
+  .hk-approval {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hk-space-3);
+    padding: var(--hk-space-4);
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-warning-subtle);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated);
+    font: var(--hk-text-ui);
+  }
+  .hk-approval__title { display: flex; align-items: baseline; gap: var(--hk-space-2); font: var(--hk-text-label); font-size: var(--hk-font-size-md); }
+  .hk-approval__kind { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-regular); }
+  .hk-approval pre { max-block-size: 12.5rem; margin: 0; padding: var(--hk-space-3); overflow: auto; border-radius: var(--hk-radius-sm); background: var(--hk-color-bg-surface); font: var(--hk-text-code); font-size: var(--hk-font-size-xs); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .hk-approval__actions { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); }
+  /* One-line version on a card: summary + allow/deny. */
+  .hk-approval--inline { flex-direction: row; align-items: center; gap: var(--hk-space-2); padding: var(--hk-space-2) var(--hk-space-2) var(--hk-space-2) var(--hk-space-3); border-radius: var(--hk-radius-md); box-shadow: none; }
+  .hk-approval--inline > :first-child { flex: 1; min-inline-size: 0; overflow: hidden; font: var(--hk-text-code); font-size: var(--hk-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Message waiting to be sent while the agent works. */
+  .hk-queue { display: flex; flex-direction: column; gap: var(--hk-space-2); padding-block-start: var(--hk-space-3); border-block-start: 1px dashed var(--hk-color-border-strong); }
+  .hk-queue__head { color: var(--hk-color-fg-muted); font: var(--hk-text-caption); }
+  .hk-msg--queued .hk-msg__body { opacity: 0.6; outline: 1.5px dashed var(--hk-color-accent-bg); outline-offset: 2px; }
+  .hk-msg--queued[data-state="failed"] .hk-msg__body { outline-color: var(--hk-color-danger-fg); }
+  .hk-msg__index { display: inline-grid; place-items: center; min-inline-size: 1.25rem; block-size: 1.25rem; border-radius: var(--hk-radius-full); background: var(--hk-color-accent-subtle); color: var(--hk-color-accent-subtle-fg); font: var(--hk-text-caption); font-weight: var(--hk-font-weight-bold); }
+
+  /* Line above the composer while the agent works: send mode. */
+  .hk-composer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hk-space-2);
+    align-self: flex-start;
+    min-block-size: var(--hk-size-control-sm);
+    padding-inline: var(--hk-space-3);
+    border: 0;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-accent-subtle);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+  }
+  .hk-composer__status b { color: var(--hk-color-fg-default); font-weight: var(--hk-font-weight-bold); }
+
+  /* Message actions show on hover; always on touch. */
+  .hk-msg__actions.hk-reveal { min-block-size: var(--hk-size-control-sm); }
+
+  /* ================= Copy button state ================= */
+  [data-hk-copy][data-state="ok"] { color: var(--hk-color-success-fg); }
+  [data-hk-copy][data-state="fail"] { color: var(--hk-color-danger-fg); }
+  .hk-code__header [data-hk-copy] { opacity: 0.7; }
+  .hk-code:is(:hover, :focus-within) .hk-code__header [data-hk-copy] { opacity: 1; }
+}

@@ -1,0 +1,249 @@
+/* hkaiservice components: Form fields, choices, pickers, the canvas toolbar and setting rows. All values are tokens. */
+@layer hk.components {
+  /* ================= Form fields ================= */
+  /* Filled fields: gray fill, no resting border, 2px blue border on focus. Always paired with a visible label. */
+  .hk-field { display: flex; flex-direction: column; gap: var(--hk-space-2); min-inline-size: 0; }
+  .hk-label { font: var(--hk-text-label); color: var(--hk-color-fg-default); }
+  .hk-label__optional { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-regular); }
+  .hk-help { font: var(--hk-text-ui); color: var(--hk-color-fg-muted); }
+  .hk-error-text { font: var(--hk-text-ui); color: var(--hk-color-danger-fg); }
+
+  .hk-input,
+  .hk-textarea,
+  .hk-select select {
+    inline-size: 100%;
+    min-block-size: var(--hk-size-control-lg);
+    padding: calc(var(--hk-space-3) + 1px) calc(var(--hk-space-4) + 1px);
+    border: 1px solid var(--hk-color-border-field);
+    border-radius: var(--hk-radius-md);
+    background: var(--hk-color-bg-field);
+    color: var(--hk-color-fg-default);
+    font: var(--hk-text-ui);
+    font-size: var(--hk-font-size-md);
+    transition: border-color var(--hk-duration-fast) var(--hk-ease-standard), background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-textarea { min-block-size: 6.5rem; max-block-size: 20rem; resize: none; field-sizing: content; line-height: var(--hk-font-line-height-body); }
+  .hk-input::placeholder,
+  .hk-textarea::placeholder { color: var(--hk-color-fg-subtle); opacity: 1; }
+  .hk-input:hover:not(:disabled, :focus),
+  .hk-textarea:hover:not(:disabled, :focus),
+  .hk-select select:hover:not(:disabled, :focus) { background: var(--hk-color-bg-muted); }
+  .hk-input:focus-visible,
+  .hk-textarea:focus-visible,
+  .hk-select select:focus-visible {
+    outline: none;
+    border-color: var(--hk-color-border-focus);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-focus);
+    background: var(--hk-color-bg-surface);
+  }
+  .hk-input[aria-invalid="true"],
+  .hk-textarea[aria-invalid="true"],
+  .hk-select select[aria-invalid="true"] { border-color: var(--hk-color-danger-fg); box-shadow: inset 0 0 0 1px var(--hk-color-danger-fg); }
+  .hk-input:disabled,
+  .hk-textarea:disabled,
+  .hk-select select:disabled { color: var(--hk-color-fg-disabled); border-style: dashed; border-color: var(--hk-color-border-strong); cursor: not-allowed; }
+
+  /* Select: <div class="hk-select"><select>…</select></div>. The wrapper draws the chevron. */
+  .hk-select { position: relative; }
+  .hk-select select { appearance: none; padding-inline-end: var(--hk-space-10); }
+  .hk-select::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--hk-space-5);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: 2px solid var(--hk-color-fg-muted);
+    border-block-end: 2px solid var(--hk-color-fg-muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .hk-fieldset { display: flex; flex-direction: column; gap: var(--hk-space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .hk-fieldset > legend { padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
+
+  /* Checkbox and radio: native inputs, token colors. */
+  .hk-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hk-space-3);
+    min-block-size: var(--hk-size-control-sm);
+    font: var(--hk-text-ui);
+    font-size: var(--hk-font-size-md);
+    cursor: pointer;
+  }
+  .hk-check input {
+    appearance: none;
+    position: relative;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    margin: 0;
+    border: 2px solid var(--hk-color-border-strong);
+    border-radius: var(--hk-radius-sm);
+    background: var(--hk-color-bg-surface);
+    cursor: inherit;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard), border-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-check input[type="radio"] { border-radius: var(--hk-radius-full); }
+  .hk-check input:checked { border-color: var(--hk-color-accent-bg); background: var(--hk-color-accent-bg); }
+  .hk-check input[type="checkbox"]:checked::after {
+    content: "";
+    inline-size: 0.375rem;
+    block-size: 0.6875rem;
+    margin-block-start: -0.125rem;
+    border-inline-end: 2px solid var(--hk-color-fg-on-accent);
+    border-block-end: 2px solid var(--hk-color-fg-on-accent);
+    transform: rotate(45deg);
+  }
+  .hk-check input[type="radio"]:checked { box-shadow: inset 0 0 0 4px var(--hk-color-bg-surface); }
+  .hk-check input:focus-visible { outline: 2px solid var(--hk-color-border-focus); outline-offset: 2px; }
+  .hk-check input:disabled { opacity: 0.5; }
+  .hk-check:has(input:disabled) { color: var(--hk-color-fg-disabled); cursor: not-allowed; }
+
+  /* Switch: <label class="hk-switch"><input type="checkbox" role="switch"> Label</label> */
+  .hk-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hk-space-3);
+    min-block-size: var(--hk-size-control-sm);
+    font: var(--hk-text-ui);
+    font-size: var(--hk-font-size-md);
+    cursor: pointer;
+  }
+  .hk-switch input {
+    appearance: none;
+    position: relative;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 1.625rem;
+    margin: 0;
+    border: 0;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-bg-track);
+    cursor: inherit;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-switch input::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-fg-on-accent);
+    box-shadow: var(--hk-shadow-overlay);
+    transition: transform var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-switch input:checked { background: var(--hk-color-accent-bg); }
+  .hk-switch input:checked::before { transform: translateX(1.125rem); }
+  .hk-switch input:focus-visible { outline: 2px solid var(--hk-color-border-focus); outline-offset: 2px; }
+  .hk-switch:has(input:disabled) { color: var(--hk-color-fg-disabled); cursor: not-allowed; }
+  .hk-switch:has(input:disabled) input { opacity: 0.5; }
+  [dir="rtl"] .hk-switch input:checked::before { transform: translateX(-1.125rem); }
+  /* Settings row: label on the left, control on the right, full width (Toss list style). */
+  .hk-switch--row, .hk-check--row {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+  }
+  .hk-row-desc { display: block; color: var(--hk-color-fg-muted); font: var(--hk-text-ui); }
+  @media (pointer: coarse) {
+    .hk-check, .hk-switch { min-block-size: var(--hk-size-control-md); }
+  }
+
+  /* ================= Theme picker (accent swatches) ================= */
+  /* <fieldset class="hk-swatches"><label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)">
+       <input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>…</fieldset> */
+  .hk-swatches { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .hk-swatches > legend { padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
+  .hk-swatch {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hk-space-2);
+    min-inline-size: 4rem;
+    padding: var(--hk-space-3) var(--hk-space-2);
+    border-radius: var(--hk-radius-md);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-ui);
+    cursor: pointer;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-swatch:hover { background: var(--hk-color-bg-muted); }
+  .hk-swatch input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: 0;
+    border-radius: var(--hk-radius-full);
+    background: var(--_swatch);
+    cursor: inherit;
+  }
+  .hk-swatch input:checked { box-shadow: 0 0 0 3px var(--hk-color-bg-surface), 0 0 0 5px var(--_swatch); }
+  .hk-swatch input:checked::after {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.875rem;
+    margin-block-start: -0.1875rem;
+    border-inline-end: 2.5px solid var(--hk-color-bg-surface);
+    border-block-end: 2.5px solid var(--hk-color-bg-surface);
+    transform: rotate(45deg);
+  }
+  .hk-swatch input:focus-visible { outline: 2px solid var(--hk-color-border-focus); outline-offset: 6px; }
+  .hk-swatch:has(input:checked) { color: var(--hk-color-fg-default); font-weight: var(--hk-font-weight-semibold); }
+
+  /* Segmented radio group, e.g. 시스템 / 라이트 / 다크. Same look as tabs. */
+  .hk-segmented { display: inline-flex; gap: 0.125rem; margin: 0; padding: 0.25rem; border: 0; border-radius: var(--hk-radius-md); background: var(--hk-color-bg-control); }
+  .hk-segmented > legend { float: inline-start; inline-size: 100%; padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
+  .hk-segmented label {
+    display: inline-grid;
+    place-items: center;
+    min-block-size: var(--hk-size-control-sm);
+    padding-inline: var(--hk-space-4);
+    border-radius: var(--hk-radius-sm);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-label);
+    cursor: pointer;
+  }
+  .hk-segmented input { position: absolute; opacity: 0; pointer-events: none; }
+  .hk-segmented label:has(input:checked) { background: var(--hk-color-bg-raised); color: var(--hk-color-fg-default); font-weight: var(--hk-font-weight-bold); box-shadow: 0 1px 3px var(--hk-color-shadow); }
+  .hk-segmented label:has(input:focus-visible) { outline: 2px solid var(--hk-color-border-focus); outline-offset: 2px; }
+
+  /* ================= Toolbar on the canvas (search + filters) ================= */
+  .hk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hk-space-2); }
+  .hk-toolbar > .hk-input { flex: 1 1 14rem; inline-size: auto; }
+  .hk-toolbar :is(.hk-input, .hk-select select) {
+    min-block-size: var(--hk-size-control-md);
+    padding-block: var(--hk-space-2);
+    background: var(--hk-color-bg-surface);
+    border-color: var(--hk-color-border-field);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated), var(--hk-shadow-raised);
+    font-size: var(--hk-font-size-sm);
+  }
+  .hk-toolbar :is(.hk-input, .hk-select select):focus-visible { border-color: var(--hk-color-border-focus); box-shadow: inset 0 0 0 1px var(--hk-color-border-focus); }
+  .hk-toolbar .hk-btn:not(.hk-btn--primary, .hk-btn--ghost, .hk-btn--icon) { background: var(--hk-color-bg-surface); box-shadow: var(--hk-shadow-raised); }
+
+  /* ================= Setting row: label + description left, any control right ================= */
+  .hk-settings { display: flex; flex-direction: column; }
+  .hk-setting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hk-space-2) var(--hk-space-4);
+    min-block-size: 3.5rem;
+    padding-block: var(--hk-space-3);
+  }
+  .hk-setting + .hk-setting { border-block-start: 1px solid var(--hk-color-border-default); }
+  .hk-setting__label { display: flex; flex-direction: column; gap: 0.125rem; min-inline-size: 0; font: var(--hk-text-label); font-size: var(--hk-font-size-md); }
+  .hk-setting__desc { color: var(--hk-color-fg-muted); font: var(--hk-text-ui); }
+  .hk-setting__control { display: flex; align-items: center; gap: var(--hk-space-2); margin-inline-start: auto; }
+}

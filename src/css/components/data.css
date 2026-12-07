@@ -1,0 +1,282 @@
+/* hkaiservice components: Containers and data display: panels, cards, object cards, lists, tables, badges, status, meter. All values are tokens. */
+@layer hk.components {
+  /* ================= Panel, card, list ================= */
+  /* Panel: the white container that groups one section of a page. Sits on the canvas. Never nested. */
+  .hk-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hk-space-4);
+    padding: var(--hk-space-6);
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-bg-surface);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated);
+    min-inline-size: 0;
+  }
+  .hk-panel__header { display: flex; align-items: center; justify-content: space-between; gap: var(--hk-space-3); min-block-size: var(--hk-size-control-sm); }
+  .hk-panel__title { font: var(--hk-text-heading); }
+  .hk-panel__header > .hk-btn--ghost:last-child { margin-inline-end: calc(-1 * var(--hk-space-3)); }
+  .hk-panel__desc { margin-block-start: calc(-1 * var(--hk-space-2)); color: var(--hk-color-fg-muted); font: var(--hk-text-ui); }
+  .hk-panel--flush { padding-inline: 0; }
+  .hk-panel--flush > .hk-panel__header, .hk-panel--flush > .hk-panel__desc { padding-inline: var(--hk-space-6); }
+  @container hk-main (max-width: 40rem) {
+    .hk-panel { padding: var(--hk-space-5); }
+    .hk-panel--flush { padding-inline: 0; }
+    .hk-panel--flush > .hk-panel__header, .hk-panel--flush > .hk-panel__desc { padding-inline: var(--hk-space-5); }
+  }
+
+  /* Card: one item in a collection of similar items (projects, templates). Lives on the canvas in a .hk-grid. */
+  .hk-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hk-space-2);
+    padding: var(--hk-space-5);
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-bg-surface);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated);
+    min-inline-size: 0;
+  }
+  .hk-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hk-space-3); }
+  .hk-card__title { display: flex; align-items: center; gap: var(--hk-space-2); min-inline-size: 0; font: var(--hk-text-label); font-size: var(--hk-font-size-md); }
+  .hk-card__meta { font: var(--hk-text-ui); color: var(--hk-color-fg-muted); }
+  .hk-card__value { font: var(--hk-text-display); font-variant-numeric: tabular-nums; overflow-wrap: normal; white-space: nowrap; }
+  .hk-card__footer { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); margin-block-start: auto; }
+  @container hk-main (max-width: 40rem) {
+    .hk-card { padding: var(--hk-space-4); }
+    .hk-card__value { font: var(--hk-text-heading); }
+  }
+  a.hk-card { color: inherit; text-decoration: none; transition: transform var(--hk-duration-fast) var(--hk-ease-standard), box-shadow var(--hk-duration-fast) var(--hk-ease-standard); }
+  a.hk-card:hover { box-shadow: var(--hk-shadow-overlay); }
+  a.hk-card:active { transform: scale(0.99); }
+  .hk-card .hk-card, .hk-panel .hk-panel, .hk-panel .hk-card { padding: 0; box-shadow: none; } /* Nesting is a misuse; flatten it. */
+
+  /* List: rows without dividers; hover fill. Inside a panel it aligns with the panel padding. */
+  .hk-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--hk-space-2);
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-bg-surface);
+    display: flex;
+    flex-direction: column;
+  }
+  .hk-panel > .hk-list { padding: 0; margin-inline: calc(-1 * var(--hk-space-3)); background: transparent; }
+  .hk-list__item {
+    display: flex;
+    align-items: center;
+    gap: var(--hk-space-4);
+    min-block-size: var(--hk-size-control-lg);
+    padding: var(--hk-space-3);
+    border-radius: var(--hk-radius-md);
+  }
+  .hk-list__main { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+  .hk-list__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font: var(--hk-text-label);
+    font-size: var(--hk-font-size-md);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .hk-list__item > .hk-badge { flex: none; }
+  .hk-list__meta { font: var(--hk-text-ui); color: var(--hk-color-fg-muted); }
+  .hk-list__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--hk-radius-md);
+    background: var(--hk-color-bg-sunken);
+    color: var(--hk-color-fg-muted);
+  }
+  a.hk-list__item { color: inherit; text-decoration: none; }
+  a.hk-list__item:hover, .hk-list__item:has(> a:hover) { background: var(--hk-color-bg-muted); }
+
+  /* ================= Object card (live item in a list or board) ================= */
+  .hk-card--object {
+    position: relative;
+    gap: var(--hk-space-2);
+    padding: var(--hk-space-4);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated), var(--hk-shadow-raised);
+    text-align: start;
+    color: inherit;
+    transition: box-shadow var(--hk-duration-fast) var(--hk-ease-standard), transform var(--hk-duration-fast) var(--hk-ease-standard);
+  }
+  .hk-card--object:hover { box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated), var(--hk-shadow-overlay); transform: translateY(-1px); }
+  .hk-card--object[data-status] { box-shadow: inset 0 3px 0 var(--_c), inset 0 0 0 1px var(--hk-color-border-elevated), var(--hk-shadow-raised); }
+  .hk-card--object[data-status="idle"] { box-shadow: inset 0 0 0 1px var(--hk-color-border-elevated), var(--hk-shadow-raised); }
+  .hk-card--object[aria-selected="true"],
+  .hk-card--object[aria-current="true"] { box-shadow: 0 0 0 2px var(--hk-color-accent-bg), var(--hk-shadow-raised); }
+  /* Fixed height keeps a board steady while previews update: <div class="hk-card hk-card--object" style="--hk-card-h: 11rem"> */
+  .hk-card--object[style*="--hk-card-h"] { block-size: var(--hk-card-h); }
+
+  /* The title is the card's button; its hit area stretches over the whole card. Inner controls sit above it. */
+  .hk-card__open {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: var(--hk-text-label);
+    font-size: var(--hk-font-size-md);
+    text-align: start;
+    cursor: pointer;
+  }
+  .hk-card__open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .hk-card__open:focus-visible { outline: none; }
+  .hk-card--object:has(.hk-card__open:focus-visible) { outline: 2px solid var(--hk-color-border-focus); outline-offset: 2px; }
+  .hk-card--object :is(.hk-approval, .hk-reveal, .hk-btn, .hk-tag, a:not(.hk-card__open), select) { position: relative; z-index: var(--hk-z-raised); }
+  .hk-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--hk-space-2); color: var(--hk-color-fg-subtle); font: var(--hk-text-caption); }
+  .hk-card__title > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hk-card__quote {
+    display: -webkit-box;
+    overflow: hidden;
+    padding-inline-start: var(--hk-space-3);
+    border-inline-start: 2px solid var(--hk-color-border-default);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-ui);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .hk-card__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hk-space-1); margin-block-start: auto; }
+  .hk-tag {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.375rem;
+    padding: 0 var(--hk-space-2);
+    border-radius: var(--hk-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--hk-color-border-default);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+    white-space: nowrap;
+  }
+  /* Secondary actions appear on hover or focus; always on touch screens. */
+  .hk-reveal { opacity: 0; transition: opacity var(--hk-duration-fast) var(--hk-ease-standard); }
+  :is(:hover, :focus-within) > .hk-reveal,
+  :is(.hk-card, .hk-list__item, .hk-msg):is(:hover, :focus-within) .hk-reveal { opacity: 1; }
+  @media (hover: none), (pointer: coarse) { .hk-reveal { opacity: 1; } }
+
+  /* Board: columns of object cards (groups, stages). */
+  .hk-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--hk-board-col, 17rem)), 1fr)); gap: var(--hk-space-4); align-items: start; }
+  .hk-board__col { display: flex; flex-direction: column; gap: var(--hk-space-3); padding: var(--hk-space-3); border-radius: var(--hk-radius-lg); background: var(--hk-color-bg-control); }
+  .hk-board__head { display: flex; align-items: center; gap: var(--hk-space-2); min-block-size: var(--hk-size-control-sm); padding-inline: var(--hk-space-1); font: var(--hk-text-label); }
+  .hk-board__count { color: var(--hk-color-fg-subtle); font-weight: var(--hk-font-weight-regular); }
+
+  /* ================= Table ================= */
+  .hk-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--hk-radius-lg);
+    background: var(--hk-color-bg-surface);
+    padding: var(--hk-space-2) var(--hk-space-3);
+  }
+  .hk-panel > .hk-table-wrap { padding: 0; background: transparent; border-radius: 0; }
+  .hk-panel > .hk-table-wrap .hk-table :is(th, td):first-child { padding-inline-start: 0; }
+  .hk-panel > .hk-table-wrap .hk-table :is(th, td):last-child { padding-inline-end: 0; }
+  .hk-table { inline-size: 100%; border-collapse: collapse; font: var(--hk-text-ui); }
+  .hk-table caption { padding: var(--hk-space-2); text-align: start; font: var(--hk-text-heading); caption-side: top; }
+  .hk-table th,
+  .hk-table td {
+    padding: var(--hk-space-4) var(--hk-space-3);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .hk-table tbody tr + tr td,
+  .hk-table tbody tr + tr th { border-block-start: 1px solid var(--hk-color-border-default); }
+  .hk-table thead th {
+    padding-block: var(--hk-space-2);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+    font-size: var(--hk-font-size-sm);
+    font-weight: var(--hk-font-weight-medium);
+  }
+  .hk-table td { font-size: var(--hk-font-size-md); }
+  .hk-table .hk-num { text-align: end; font-variant-numeric: tabular-nums; }
+  .hk-table .hk-num + :not(.hk-num) { padding-inline-start: var(--hk-space-8); }
+  @container hk-main (max-width: 40rem) {
+    .hk-table th, .hk-table td { padding-inline: var(--hk-space-2); }
+    .hk-table .hk-num { padding-inline-start: var(--hk-space-1); }
+    .hk-table td { font-size: var(--hk-font-size-sm); }
+    .hk-table .hk-num + :not(.hk-num) { padding-inline-start: var(--hk-space-2); }
+  }
+  .hk-table td.hk-num { font-weight: var(--hk-font-weight-semibold); }
+
+  /* ================= Badge, avatar, kbd ================= */
+  .hk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hk-space-1);
+    min-block-size: 1.5rem;
+    padding: 0 var(--hk-space-2);
+    border-radius: var(--hk-radius-sm);
+    background: var(--hk-color-bg-control);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-caption);
+    font-weight: var(--hk-font-weight-semibold);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .hk-badge--accent { background: var(--hk-color-accent-subtle); color: var(--hk-color-accent-subtle-fg); }
+  .hk-badge--success { background: var(--hk-color-success-subtle); color: var(--hk-color-success-fg); }
+  .hk-badge--warning { background: var(--hk-color-warning-subtle); color: var(--hk-color-warning-fg); }
+  .hk-badge--danger { background: var(--hk-color-danger-subtle); color: var(--hk-color-danger-fg); }
+  .hk-badge__dot { inline-size: 0.375rem; block-size: 0.375rem; border-radius: var(--hk-radius-full); background: currentcolor; }
+
+  .hk-avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--hk-size-avatar);
+    block-size: var(--hk-size-avatar);
+    border-radius: var(--hk-radius-full);
+    background: var(--hk-color-accent-subtle);
+    color: var(--hk-color-accent-subtle-fg);
+    font: var(--hk-text-label);
+    overflow: hidden;
+  }
+  .hk-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .hk-avatar--sm { inline-size: 1.75rem; block-size: 1.75rem; font: var(--hk-text-caption); font-weight: var(--hk-font-weight-semibold); }
+
+  .hk-kbd {
+    display: inline-block;
+    min-inline-size: 1.5rem;
+    padding: 0 var(--hk-space-1);
+    border-radius: var(--hk-radius-sm);
+    background: var(--hk-color-bg-control);
+    color: var(--hk-color-fg-muted);
+    font: var(--hk-text-code);
+    font-size: var(--hk-font-size-xs);
+    text-align: center;
+  }
+
+  /* ================= Status dot and status badge ================= */
+  /* <span class="hk-dot" data-status="running"></span>  statuses: running | attention | error | idle | success */
+  .hk-dot {
+    display: inline-block;
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--hk-radius-full);
+    background: var(--_c, var(--hk-color-fg-subtle)); /* takes the status of its own or a parent's data-status */
+  }
+  [data-status="idle"] { --_c: var(--hk-color-fg-subtle); }
+  [data-status="running"] { --_c: var(--hk-color-accent-bg); }
+  [data-status="attention"] { --_c: var(--hk-color-warning-fg); }
+  [data-status="error"] { --_c: var(--hk-color-danger-fg); }
+  [data-status="success"] { --_c: var(--hk-color-success-fg); }
+  .hk-dot[data-status="running"] { animation: hk-pulse 1.4s var(--hk-ease-standard) infinite; }
+
+  .hk-badge[data-status] { gap: var(--hk-space-1); }
+  .hk-badge[data-status]::before { content: ""; inline-size: 0.375rem; block-size: 0.375rem; border-radius: var(--hk-radius-full); background: currentcolor; }
+  .hk-badge[data-status="running"] { background: var(--hk-color-accent-subtle); color: var(--hk-color-accent-subtle-fg); }
+  .hk-badge[data-status="attention"] { background: var(--hk-color-warning-subtle); color: var(--hk-color-warning-fg); }
+  .hk-badge[data-status="error"] { background: var(--hk-color-danger-subtle); color: var(--hk-color-danger-fg); }
+  .hk-badge[data-status="success"] { background: var(--hk-color-success-subtle); color: var(--hk-color-success-fg); }
+
+
+  /* ================= Meter ================= */
+  .hk-meter { --_v: 0; display: block; block-size: 0.375rem; border-radius: var(--hk-radius-full); background: var(--hk-color-bg-control); overflow: hidden; }
+  .hk-meter::before { content: ""; display: block; inline-size: calc(var(--_v) * 1%); block-size: 100%; border-radius: inherit; background: var(--hk-color-accent-bg); }
+  .hk-meter[data-level="warn"]::before { background: var(--hk-color-warning-fg); }
+  .hk-meter[data-level="bad"]::before { background: var(--hk-color-danger-fg); }
+}

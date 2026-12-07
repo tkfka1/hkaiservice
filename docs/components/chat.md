@@ -54,7 +54,6 @@ Source: `index.html` and `examples/components.html`. Wrap the log in `.hk-chat` 
     <label class="hk-visually-hidden" for="composer-input">메시지</label>
     <textarea class="hk-composer__input" id="composer-input" name="message" rows="1" placeholder="메시지를 입력하세요" data-hk-composer-input></textarea>
     <div class="hk-composer__actions">
-      <span class="hk-composer__hint">Enter 전송 · Shift+Enter 줄바꿈</span>
       <button class="hk-btn hk-btn--icon hk-btn--sm hk-btn--primary" type="submit" aria-label="보내기"><svg class="hk-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
     </div>
   </form>

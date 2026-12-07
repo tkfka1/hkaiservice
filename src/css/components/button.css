@@ -1,0 +1,88 @@
+/* hkaiservice components: Buttons. All values are tokens. */
+@layer hk.components {
+  /* ================= Button ================= */
+  /* Default = gray filled ("weak"), primary = blue, ghost = text only. No outlined buttons. */
+  .hk-btn {
+    --_bg: var(--hk-color-bg-control);
+    --_fg: var(--hk-color-fg-default);
+    --_bg-hover: var(--hk-color-bg-emphasis);
+    --_bg-active: var(--hk-color-bg-emphasis);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hk-space-2);
+    min-block-size: var(--hk-size-control-md);
+    padding-inline: var(--hk-space-5);
+    border: 0;
+    border-radius: var(--hk-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: var(--hk-text-label);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color var(--hk-duration-fast) var(--hk-ease-standard), transform var(--hk-duration-fast) var(--hk-ease-standard);
+    user-select: none;
+  }
+  .hk-btn:hover:not(:disabled, [aria-disabled="true"]) { background: var(--_bg-hover); }
+  .hk-btn:active:not(:disabled, [aria-disabled="true"]) { background: var(--_bg-active); transform: scale(0.98); }
+  .hk-btn--primary {
+    --_bg: var(--hk-color-accent-bg);
+    --_bg-hover: var(--hk-color-accent-bg-hover);
+    --_bg-active: var(--hk-color-accent-bg-active);
+    --_fg: var(--hk-color-fg-on-accent);
+  }
+  .hk-btn--danger {
+    --_bg: var(--hk-color-danger-bg);
+    --_bg-hover: var(--hk-color-danger-bg-hover);
+    --_bg-active: var(--hk-color-danger-bg-hover);
+    --_fg: var(--hk-color-fg-on-danger);
+  }
+  .hk-btn--danger-subtle {
+    --_bg: var(--hk-color-danger-subtle);
+    --_bg-hover: var(--hk-color-danger-subtle);
+    --_bg-active: var(--hk-color-danger-subtle);
+    --_fg: var(--hk-color-danger-fg);
+  }
+  .hk-btn--ghost { --_bg: transparent; --_fg: var(--hk-color-fg-muted); --_bg-hover: var(--hk-color-bg-muted); }
+  .hk-btn--sm { min-block-size: var(--hk-size-control-sm); padding-inline: var(--hk-space-3); border-radius: var(--hk-radius-sm); }
+  .hk-btn--lg { min-block-size: var(--hk-size-control-lg); padding-inline: var(--hk-space-6); font-size: var(--hk-font-size-md); }
+  .hk-btn--block { inline-size: 100%; }
+  .hk-btn--icon {
+    --_bg: transparent;
+    --_fg: var(--hk-color-fg-muted);
+    --_bg-hover: var(--hk-color-bg-muted);
+    inline-size: var(--hk-size-control-md);
+    padding: 0;
+    border-radius: var(--hk-radius-full);
+  }
+  .hk-btn--icon:hover:not(:disabled) { color: var(--hk-color-fg-default); }
+  .hk-btn--icon.hk-btn--sm { inline-size: var(--hk-size-control-sm); border-radius: var(--hk-radius-full); }
+  .hk-btn--icon.hk-btn--primary {
+    --_bg: var(--hk-color-accent-bg);
+    --_bg-hover: var(--hk-color-accent-bg-hover);
+    --_fg: var(--hk-color-fg-on-accent);
+  }
+  .hk-btn--icon.hk-btn--primary:hover:not(:disabled) { color: var(--hk-color-fg-on-accent); }
+  .hk-btn[aria-pressed="true"] { --_bg: var(--hk-color-accent-subtle); --_fg: var(--hk-color-accent-subtle-fg); --_bg-hover: var(--hk-color-accent-subtle); }
+  .hk-btn:disabled,
+  .hk-btn[aria-disabled="true"] {
+    --_bg: var(--hk-color-bg-control);
+    --_fg: var(--hk-color-fg-disabled);
+  }
+  .hk-btn--icon:disabled, .hk-btn--ghost:disabled { --_bg: transparent; }
+  .hk-btn[aria-busy="true"] { position: relative; color: transparent; pointer-events: none; }
+  .hk-btn[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    border: 2px solid var(--_fg);
+    border-inline-end-color: transparent;
+    border-radius: var(--hk-radius-full);
+    animation: hk-spin 0.7s linear infinite;
+  }
+  @media (pointer: coarse) {
+    .hk-btn--sm { min-block-size: var(--hk-size-control-md); }
+    .hk-btn--icon.hk-btn--sm { inline-size: var(--hk-size-control-md); }
+  }
+}

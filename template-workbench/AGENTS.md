@@ -1,14 +1,14 @@
 <!-- hkaiservice (CDN install): paste into your app's AGENTS.md or CLAUDE.md. Docs are read by URL; fetch them before writing UI. -->
 ## UI: hkaiservice design system (workbench: compact density, list | detail shell)
 
-This app uses the hkaiservice design system. Explore the project first, then fetch these files before writing or changing UI. Index of all docs: https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/llms.txt Prefer them over memory.
+This app uses the hkaiservice design system. Explore the project first, then fetch these files before writing or changing UI. Index of all docs: https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/llms.txt Prefer them over memory.
 
-- Spec and rules: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/DESIGN.md` (the brief; do not invent a new look)
-- CSS/JS: `https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.2/dist/hkaiservice.css` and `.../dist/hk.js` (plus the Pretendard CDN stylesheet)
-- Shell contract: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/docs/shell.md` · themes: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/docs/theming.md` · start new screens from `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/examples/starter.html`
-- Components: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/docs/components/<name>.md (button, form, nav, card-list, table, feedback, overlays, tabs, chat)`
-- Page recipes: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/docs/patterns/<name>.md (page, settings, list-detail, ai-chat)`
-- Tokens: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.2/docs/tokens.md` (`--hk-*` CSS variables)
+- Spec and rules: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/DESIGN.md` (the brief; do not invent a new look)
+- CSS/JS: `https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.3/dist/hkaiservice.css` and `.../dist/hk.js` (plus the Pretendard CDN stylesheet)
+- Shell contract: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/docs/shell.md` · themes: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/docs/theming.md` · start new screens from `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/examples/starter.html`
+- Components: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/docs/components/<name>.md (button, form, nav, card-list, table, feedback, overlays, tabs, chat)`
+- Page recipes: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/docs/patterns/<name>.md (page, settings, list-detail, ai-chat)`
+- Tokens: `https://raw.githubusercontent.com/tkfka1/hkaiservice/v0.4.3/docs/tokens.md` (`--hk-*` CSS variables)
 
 Hard rules:
 - Every page uses the shell: `.hk-sidebar` (nav only) | `.hk-main` (content in `.hk-content`) | `.hk-chat` (assistant). Mobile: hamburger drawer, chat docked at the bottom. No top navbar, no second chat surface.

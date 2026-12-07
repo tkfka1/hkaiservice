@@ -6,7 +6,8 @@ Rules for agents editing this repo. Apps that *use* hkaiservice should paste `ag
 
 - `npm run build`: tokens → `dist/`, sync `DESIGN.md` front matter, `docs/tokens.md`, and the icon sprite in example pages.
 - `npm test`: generated files are fresh, WCAG contrast, Stylelint, `design.md lint`.
-- `npm run serve` then `npm run test:e2e`: Playwright checks of the shell at 1440 / 1024 / 390px. Screenshots go to `screenshots/`.
+- `npm run serve` then `npm run test:e2e`: Playwright checks (suites in `scripts/e2e/`: shell, edge, sheet, themes, workbench; run one with `node scripts/e2e/run.mjs workbench`). Screenshots go to `screenshots/`.
+- Build code: `scripts/build.mjs` orchestrates; `scripts/lib/` holds tokens, token outputs, CSS/JS bundling, DESIGN.md generation and the page/template generators.
 
 Run `npm run build && npm test` before every commit. CI fails if `dist/` or generated docs are stale.
 
@@ -15,8 +16,8 @@ Run `npm run build && npm test` before every commit. CI fails if `dist/` or gene
 | Change | Edit | Never edit |
 | --- | --- | --- |
 | A color, size, font, motion value | `tokens/*.tokens.json` (DTCG 2025.10) | `dist/tokens.css`, the YAML front matter in `DESIGN.md`, `docs/tokens.md` |
-| Component or shell CSS | `src/css/*.css` | `dist/hkaiservice.css` |
-| Behavior | `src/js/hk.js` | `dist/hk.js` |
+| Component or shell CSS | `src/css/base.css`, `src/css/components/*.css`, `src/css/shell.css`, `src/css/utilities.css` | `dist/hkaiservice.css` |
+| Behavior | `src/js/*.js` (ES modules, one per feature; `index.js` wires them) | `dist/hk.js` (bundled by esbuild) |
 | Icons | `examples/icons.svg` | the sprite between `<!-- hk:icons:start/end -->` |
 | Design rules and prose | `DESIGN.md` body (below the front matter) | — |
 
@@ -26,7 +27,7 @@ Run `npm run build && npm test` before every commit. CI fails if `dist/` or gene
 - `src/css` must not contain raw colors, gradients, font families, numeric z-index or numeric font weights. Stylelint enforces it. Add a token instead.
 - New semantic colors need light and dark values and an entry in `scripts/check-contrast.mjs`.
 - Layer order: `hk.tokens, hk.base, hk.components, hk.shell, hk.utilities`. Shell rules intentionally override components.
-- A new component needs: CSS in `src/css/components.css`, an example in `examples/components.html`, a doc in `docs/components/<name>.md` (template: Use when / Markup / Variants and states / Accessibility / Incorrect / Correct), and a line in the Components section of `DESIGN.md`.
+- A new component needs: CSS in the matching `src/css/components/*.css` file (cascade order is listed in `scripts/lib/bundle.mjs`), an example in `examples/components.html`, a doc in `docs/components/<name>.md` (template: Use when / Markup / Variants and states / Accessibility / Incorrect / Correct), and a line in the Components section of `DESIGN.md`.
 - UI copy in examples is Korean, 합니다체, labels that name the action (「변경 사항 저장」). No emoji.
 - Keep the shell contract in `docs/shell.md` stable; changes to it are breaking and need a CHANGELOG entry.
 

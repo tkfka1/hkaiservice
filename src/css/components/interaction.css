@@ -1,0 +1,36 @@
+/* hkaiservice: cross-cutting interaction rules (touch hover, keyframes, reduced motion). Loaded last in hk.components. */
+@layer hk.components {
+  /* ================= Touch screens: no sticky hover ================= */
+  /* On touch, :hover stays applied after a tap. Undo hover-only fills there; :active still gives feedback. */
+  @media (hover: none) {
+    .hk-btn:hover:not(:active, :disabled, [aria-disabled="true"]) { background: var(--_bg); }
+    .hk-btn--icon:hover:not(:active) { color: var(--_fg); }
+    .hk-chip:hover:not(:active) { background: var(--hk-color-bg-control); }
+    .hk-swatch:hover:not(:active) { background: transparent; }
+    .hk-chip[aria-pressed="true"]:hover { background: var(--hk-color-accent-subtle); }
+    .hk-nav__item:hover:not(:active, [aria-current="page"]) { background: transparent; color: var(--hk-color-fg-muted); }
+    a.hk-list__item:hover:not(:active), .hk-sources a:hover:not(:active) { background: transparent; }
+    .hk-input:hover:not(:focus), .hk-textarea:hover:not(:focus), .hk-select select:hover:not(:focus) { background: var(--hk-color-bg-field); }
+    a.hk-card:hover { box-shadow: none; }
+  }
+
+  /* ================= Keyframes ================= */
+  @keyframes hk-spin { to { transform: rotate(360deg); } }
+  @keyframes hk-pulse { 50% { opacity: 0.5; } }
+  @keyframes hk-blink { to { visibility: hidden; } }
+  @keyframes hk-fade-in { from { opacity: 0; transform: translateY(0.5rem); } }
+  @keyframes hk-sheet-up { from { transform: translateY(100%); } }
+  @keyframes hk-pop-in { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes hk-bounce { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-0.25rem); opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hk-skeleton,
+    .hk-msg[aria-busy="true"] .hk-msg__body > :last-child::after,
+    .hk-msg[aria-busy="true"] .hk-msg__body:empty::after,
+    .hk-typing > span { animation: none; }
+    .hk-spinner, .hk-btn[aria-busy="true"]::after { animation: none; }
+    .hk-dialog[open], .hk-toast { animation: none; }
+    .hk-dot[data-status="running"] { animation: none; }
+    .hk-card--object, .hk-card--object:hover { transform: none; }
+  }
+}
