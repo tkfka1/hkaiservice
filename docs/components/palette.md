@@ -76,7 +76,7 @@ Keys in the palette:
 - Focus stays in the input. ArrowDown and ArrowUp move the active option, with wrap. The first option is active when the palette opens and after each change of the text.
 - Enter clicks the active option. Shift+Enter does the same with `shiftKey` set, so you can open in a new place. Enter while a Korean IME is composing is ignored.
 - Moving the pointer over an option makes it active. A click on an option closes the palette.
-Clicking the backdrop closes the palette, as Esc does.
+- Clicking the backdrop closes the palette, as Esc does.
 - Closing clears the text and resets the filter.
 
 ### Shortcuts
