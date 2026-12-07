@@ -12,7 +12,7 @@ Don't use when:
 - The user picks a suggestion or filter in the chat pane. Use `.hk-chip` ([chat.md](chat.md)).
 - The user types a chat message. Use `.hk-composer` ([chat.md](chat.md)).
 - You show read-only values. Use `.hk-list` or `.hk-table` ([card-list.md](card-list.md), [table.md](table.md)).
-- You would place a field directly on the gray canvas. Fields always sit in a `.hk-panel`, a dialog or the chat pane. Fields are gray and need the white surface behind them.
+- You would place a field directly on the gray canvas. Fields always sit in a `.hk-panel`, a dialog or the chat pane. Fields are gray and need the white surface behind them. The one exception is the search and filter row of a list or board, which uses `.hk-toolbar` (see below).
 
 ## Markup
 
@@ -144,3 +144,70 @@ The switch is 44×26px; the whole 56px row is the click target. Checkboxes and r
 
 Form actions go in `.hk-actions` after the last field panel and before any danger zone. On narrow screens the buttons share the full width. Destructive settings use `.hk-btn--danger-subtle` on the page and `.hk-btn--danger` only inside the confirm dialog.
 
+## Setting rows for any control
+
+`.hk-switch--row` fits a lone switch. For every other control (segmented control, select, swatches, button), use `.hk-settings` and `.hk-setting`: the label and description on the left, the control on the right. Rows sit in a `.hk-panel`. Source: `examples/settings.html` (화면 panel).
+
+```html
+<section class="hk-panel" aria-labelledby="s-look">
+  <h2 class="hk-panel__title" id="s-look">화면</h2>
+  <div class="hk-settings">
+    <div class="hk-setting">
+      <span class="hk-setting__label" id="lbl-size">글자 크기<span class="hk-setting__desc">이 기기에만 적용</span></span>
+      <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-size">
+        <label><input type="radio" name="text-size" value="sm" data-hk-text-size>작게</label>
+        <label><input type="radio" name="text-size" value="md" data-hk-text-size checked>보통</label>
+        <label><input type="radio" name="text-size" value="lg" data-hk-text-size>크게</label>
+      </fieldset>
+    </div>
+    <div class="hk-setting">
+      <span class="hk-setting__label" id="lbl-lang">기본 언어</span>
+      <div class="hk-setting__control"><div class="hk-select"><select aria-labelledby="lbl-lang"><option>한국어</option><option>English</option></select></div></div>
+    </div>
+  </div>
+</section>
+```
+
+- `.hk-settings` stacks rows. `.hk-setting` is a row at least 56px tall with 12px vertical padding and a hairline between rows. It wraps: on a narrow panel the control moves below the label.
+- `__label` is the setting name (label type). `__desc` inside it is one muted line that says what the setting does or where it applies. `__control` wraps the control and pushes it to the inline end. A single control can also sit directly in the row (the `.hk-swatches` fieldset does in `examples/settings.html`), and the row's space-between layout puts it at the end.
+- Name the control with `aria-labelledby` pointing to the `__label` id. A `<fieldset>` needs a legend. When the row label already shows the name, hide the legend with `.hk-visually-hidden`.
+- Put a `.hk-help` line under the rows when the settings apply at once, for example 「바꾸면 바로 적용되고 이 브라우저에 저장됩니다.」
+
+## Toolbar on the canvas
+
+A list or board has a search field and filters above it. They sit on the canvas, not in a panel. Wrap them in `.hk-toolbar`. This is the only place where fields sit on the canvas. Source: `examples/workbench.html`.
+
+```html
+<div class="hk-toolbar" role="search">
+  <label class="hk-visually-hidden" for="wb-search">목록 검색</label>
+  <input class="hk-input" id="wb-search" type="search" placeholder="제목, 경로, 메모로 찾기 ( / )">
+  <div class="hk-select"><select aria-label="호스트"><option>모든 호스트</option><option>맥북</option></select></div>
+  <button class="hk-btn" type="button">선택</button>
+</div>
+```
+
+- `.hk-toolbar` is a wrapping row with an 8px gap. An `.hk-input` directly in it grows to fill the row (basis 14rem).
+- Inside it, `.hk-input` and the `<select>` get a white surface, the field border color, a 1px inset edge and the raised shadow, because the gray field fill would vanish on the gray canvas. Their height is the medium control size and their text is UI size.
+- A default `.hk-btn` in it gets the white surface and the raised shadow too. `--primary`, `--ghost` and `--icon` buttons keep their own look.
+- The toolbar does not change field behavior. Fields still need a visible label or a `.hk-visually-hidden` label, and `aria-label` on a select with no visible label. Keep `/` free as the search shortcut ([palette.md](palette.md)).
+- Use it for filtering. Fields that collect data still go in a panel.
+
+Field on the canvas without the toolbar:
+
+```html
+<div class="hk-content"><input class="hk-input" type="search" aria-label="검색"></div>
+```
+
+```html
+<div class="hk-content"><div class="hk-toolbar" role="search"><input class="hk-input" type="search" aria-label="검색"></div></div>
+```
+
+Settings row built by hand:
+
+```html
+<div style="display: flex; justify-content: space-between"><span>글자 크기</span><fieldset class="hk-segmented">…</fieldset></div>
+```
+
+```html
+<div class="hk-setting"><span class="hk-setting__label" id="lbl-size">글자 크기</span><fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-size">…</fieldset></div>
+```

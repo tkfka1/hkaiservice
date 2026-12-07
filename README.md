@@ -28,8 +28,8 @@ npx degit tkfka1/hkaiservice/template my-service
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.3.2/dist/hkaiservice.css">
-<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.3.2/dist/hk.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.0/dist/hkaiservice.css">
+<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.0/dist/hk.js" defer></script>
 ```
 
 그다음 [`template/index.html`](template/index.html)의 셸 구조를 그대로 쓰고 `.hk-content` 안만 바꿉니다.
@@ -37,7 +37,7 @@ npx degit tkfka1/hkaiservice/template my-service
 npm 프로젝트에서는 GitHub에서 바로 설치합니다.
 
 ```sh
-npm install github:tkfka1/hkaiservice#v0.3.2
+npm install github:tkfka1/hkaiservice#v0.4.0
 ```
 
 ```js
@@ -68,8 +68,12 @@ import "hkaiservice/hk.js";    // 셸 동작 (드로어, 채팅 시트, 탭, 토
 | `tokens/` | 원본 토큰 (W3C DTCG 2025.10 JSON) |
 | `dist/` | 빌드 결과: `hkaiservice.css`, `tokens.css`, `tokens.json`, `hk.js` |
 | `template/` | 복사해서 바로 쓰는 시작 폴더 (CDN 사용, AGENTS.md 포함) |
-| `examples/` | 컴포넌트 모음, 설정 화면, 저장소 안에서 쓰는 시작 화면 |
+| `examples/` | 컴포넌트 모음, 설정 화면, 워크벤치(목록·상세 도구), 저장소 안에서 쓰는 시작 화면 |
 | `docs/research/` | 설계 근거로 삼은 조사 노트와 출처 |
+
+### 촘촘한 도구 화면 (워크벤치)
+
+에이전트, 작업, 티켓처럼 살아 있는 항목을 많이 다루는 도구라면 `<html data-density="compact">`와 목록|상세 셸(`data-hk-right="detail"`)을 씁니다. 상태 카드, 명령 팔레트(⌘K), 단축키(?), 권한 요청 카드, 도구 묶음, 대기 메시지가 들어 있습니다. 예시: [`examples/workbench.html`](examples/workbench.html) · 데모: https://tkfka1.github.io/hkaiservice/examples/workbench.html
 
 ### 테마
 

@@ -14,13 +14,44 @@ const emit = (rel, content) => outputs.set(rel, content.endsWith("\n") ? content
 const src = (rel) => readFileSync(path.join(ROOT, rel), "utf8");
 
 const { light, dark } = loadThemes();
-const val = (tokens, p) => { const t = tokens.get(p); return cssValue(t.type, resolve(tokens, t.value)); };
+// Font sizes scale with the user's text size (--hk-text-scale, set by HK.textSize).
+// Composite text styles reference the size, weight, line-height and family variables,
+// so density and text size overrides flow into every font shorthand.
+const val = (tokens, p) => {
+  const t = tokens.get(p);
+  if (p.startsWith("font.size.")) return `calc(${cssValue(t.type, resolve(tokens, t.value))} * var(--hk-text-scale, 1))`;
+  if (t.type === "typography" && typeof t.value === "object") {
+    const ref = (x) => (typeof x === "string" && /^\{.+\}$/.test(x) ? `var(${cssVar(x.slice(1, -1))})` : cssValue("dimension", resolve(tokens, x)));
+    const v = t.value;
+    return `${ref(v.fontWeight)} ${ref(v.fontSize)}/${ref(v.lineHeight)} ${ref(v.fontFamily)}`;
+  }
+  return cssValue(t.type, resolve(tokens, t.value));
+};
 const publicPaths = [...light.keys()].filter(isPublic);
 
 // ---------- tokens.css ----------
 const block = (sel, tokens, paths, scheme) =>
   `${sel} {\n${scheme ? `  color-scheme: ${scheme};\n` : ""}${paths.map((p) => `  ${cssVar(p)}: ${val(tokens, p)};`).join("\n")}\n}`;
 const darkPaths = publicPaths.filter((p) => val(light, p) !== val(dark, p));
+
+// ---------- density ----------
+const compactTree = JSON.parse(readFileSync(path.join(ROOT, "tokens/density.compact.tokens.json"), "utf8"));
+const { flatten } = await import("./lib/tokens.mjs");
+const compact = new Map(light);
+for (const [k, v] of flatten(compactTree)) compact.set(k, { ...light.get(k), ...v, description: light.get(k)?.description ?? "" });
+const compactPaths = [...flatten(compactTree).keys()];
+for (const k of compactPaths) if (!light.has(k)) throw new Error(`density.compact overrides unknown token ${k}`);
+const densityCss = `/* Density: <html data-density="compact"> for dense tools. Touch screens keep 40px+ controls. */
+[data-density="compact"] {
+${compactPaths.map((p) => `  ${cssVar(p)}: ${val(compact, p)};`).join("\n")}
+}
+@media (pointer: coarse) {
+  [data-density="compact"] {
+    --hk-size-control-sm: 2.5rem;
+    --hk-size-control-md: 2.75rem;
+    --hk-font-size-md: calc(0.9375rem * var(--hk-text-scale, 1));
+  }
+}`;
 
 // ---------- accent themes ----------
 const ACCENTS = accentNames();
@@ -58,6 +89,8 @@ ${block("[data-theme=\"dark\"]", dark, darkPaths, "dark")}
 @media (prefers-color-scheme: dark) {
 ${block(":root:not([data-theme=\"light\"])", dark, darkPaths, "dark").replace(/^/gm, "  ")}
 }
+
+${densityCss}
 
 /* Accent themes: <html data-accent="NAME">. Default is ${DEFAULT_ACCENT}. Works with any light/dark mode. */
 :root {
@@ -113,6 +146,7 @@ const bundle = [
   strip(tokensCss),
   src("src/css/base.css"),
   src("src/css/components.css"),
+  src("src/css/patterns.css"),
   src("src/css/shell.css"),
   src("src/css/utilities.css"),
 ].join("\n");

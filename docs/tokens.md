@@ -9,12 +9,12 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | --- | --- | --- | --- |
 | `--hk-font-family-sans` | fontFamily | `"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | UI and reading text. Pretendard covers Hangul and Latin. |
 | `--hk-font-family-mono` | fontFamily | `ui-monospace, SFMono-Regular, Menlo, Consolas, D2Coding, monospace` | Code, keys, IDs. |
-| `--hk-font-size-xs` | dimension | `0.8125rem` | 13px. Badges, timestamps, captions. |
-| `--hk-font-size-sm` | dimension | `0.9375rem` | 15px. Controls, nav, tables, help text. |
-| `--hk-font-size-md` | dimension | `1.0625rem` | 17px. Body and chat text. |
-| `--hk-font-size-lg` | dimension | `1.25rem` | 20px. Section and panel headings, dialog titles. |
-| `--hk-font-size-xl` | dimension | `1.625rem` | 26px. Page title. |
-| `--hk-font-size-2xl` | dimension | `2rem` | 32px. Onboarding screens only. |
+| `--hk-font-size-xs` | dimension | `calc(0.8125rem * var(--hk-text-scale, 1))` | 13px. Badges, timestamps, captions. |
+| `--hk-font-size-sm` | dimension | `calc(0.9375rem * var(--hk-text-scale, 1))` | 15px. Controls, nav, tables, help text. |
+| `--hk-font-size-md` | dimension | `calc(1.0625rem * var(--hk-text-scale, 1))` | 17px. Body and chat text. |
+| `--hk-font-size-lg` | dimension | `calc(1.25rem * var(--hk-text-scale, 1))` | 20px. Section and panel headings, dialog titles. |
+| `--hk-font-size-xl` | dimension | `calc(1.625rem * var(--hk-text-scale, 1))` | 26px. Page title. |
+| `--hk-font-size-2xl` | dimension | `calc(2rem * var(--hk-text-scale, 1))` | 32px. Onboarding screens only. |
 | `--hk-font-weight-regular` | fontWeight | `400` |  |
 | `--hk-font-weight-medium` | fontWeight | `500` | Nav items, table headers. |
 | `--hk-font-weight-semibold` | fontWeight | `600` | Buttons, labels, card titles. |
@@ -22,14 +22,14 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-font-line-height-tight` | number | `1.35` | Headings and single-line controls. |
 | `--hk-font-line-height-ui` | number | `1.5` | UI text (15px). |
 | `--hk-font-line-height-body` | number | `1.65` | Reading text and chat. |
-| `--hk-text-display` | typography | `700 2rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Onboarding screens only. |
-| `--hk-text-title` | typography | `700 1.625rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Page title. One per view. |
-| `--hk-text-heading` | typography | `700 1.25rem/1.35 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Panel and section headings, dialog titles, empty-state titles. |
-| `--hk-text-body` | typography | `400 1.0625rem/1.65 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Reading text and chat messages. |
-| `--hk-text-ui` | typography | `400 0.9375rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Controls, nav, tables, help text. |
-| `--hk-text-label` | typography | `600 0.9375rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Form labels, buttons, card titles. |
-| `--hk-text-caption` | typography | `500 0.8125rem/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", sans-serif` | Badges, timestamps. Never paragraphs. |
-| `--hk-text-code` | typography | `400 0.9375rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, D2Coding, monospace` | Code blocks and inline code. |
+| `--hk-text-display` | typography | `var(--hk-font-weight-bold) var(--hk-font-size-2xl)/var(--hk-font-line-height-tight) var(--hk-font-family-sans)` | Onboarding screens only. |
+| `--hk-text-title` | typography | `var(--hk-font-weight-bold) var(--hk-font-size-xl)/var(--hk-font-line-height-tight) var(--hk-font-family-sans)` | Page title. One per view. |
+| `--hk-text-heading` | typography | `var(--hk-font-weight-bold) var(--hk-font-size-lg)/var(--hk-font-line-height-tight) var(--hk-font-family-sans)` | Panel and section headings, dialog titles, empty-state titles. |
+| `--hk-text-body` | typography | `var(--hk-font-weight-regular) var(--hk-font-size-md)/var(--hk-font-line-height-body) var(--hk-font-family-sans)` | Reading text and chat messages. |
+| `--hk-text-ui` | typography | `var(--hk-font-weight-regular) var(--hk-font-size-sm)/var(--hk-font-line-height-ui) var(--hk-font-family-sans)` | Controls, nav, tables, help text. |
+| `--hk-text-label` | typography | `var(--hk-font-weight-semibold) var(--hk-font-size-sm)/var(--hk-font-line-height-ui) var(--hk-font-family-sans)` | Form labels, buttons, card titles. |
+| `--hk-text-caption` | typography | `var(--hk-font-weight-medium) var(--hk-font-size-xs)/var(--hk-font-line-height-ui) var(--hk-font-family-sans)` | Badges, timestamps. Never paragraphs. |
+| `--hk-text-code` | typography | `var(--hk-font-weight-regular) var(--hk-font-size-sm)/var(--hk-font-line-height-ui) var(--hk-font-family-mono)` | Code blocks and inline code. |
 | `--hk-space-0` | dimension | `0` |  |
 | `--hk-space-1` | dimension | `0.25rem` |  |
 | `--hk-space-2` | dimension | `0.5rem` |  |
@@ -53,12 +53,14 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-size-icon-md` | dimension | `1.375rem` |  |
 | `--hk-size-avatar` | dimension | `2.5rem` |  |
 | `--hk-shadow-overlay` | shadow | `0 8px 32px -4px oklch(23.74% 0.0195 258.35 / 0.1), 0 2px 8px 0 oklch(23.74% 0.0195 258.35 / 0.1)` (dark differs) | The only shadow. Bottom sheet, drawer, dialogs, menus, toasts. Not for panels or cards. |
+| `--hk-shadow-raised` | shadow | `0 1px 2px 0 oklch(23.74% 0.0195 258.35 / 0.1), 0 4px 12px -4px oklch(23.74% 0.0195 258.35 / 0.1)` (dark differs) | Subtle lift for clickable objects on the canvas: object cards, the detail pane, the current nav item. Not for static panels. |
 | `--hk-duration-fast` | duration | `120ms` | Hover, press, color changes. |
 | `--hk-duration-base` | duration | `180ms` | Small surfaces: menus, toasts. |
 | `--hk-duration-slow` | duration | `260ms` | Drawer and bottom sheet travel. |
 | `--hk-ease-standard` | cubicBezier | `cubic-bezier(0.2, 0, 0, 1)` | Elements that stay on screen. |
 | `--hk-ease-enter` | cubicBezier | `cubic-bezier(0, 0, 0.2, 1)` | Elements entering (decelerate). |
 | `--hk-ease-exit` | cubicBezier | `cubic-bezier(0.4, 0, 1, 1)` | Elements leaving (accelerate). |
+| `--hk-z-raised` | number | `1` | Controls inside a card stacked above the card's stretched link. |
 | `--hk-z-sticky` | number | `10` |  |
 | `--hk-z-sheet` | number | `20` |  |
 | `--hk-z-drawer` | number | `30` |  |
@@ -72,6 +74,8 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-shell-content-max` | dimension | `60rem` | 960px max width of page content inside main. |
 | `--hk-shell-prose-max` | dimension | `42rem` | Readable measure for long text. |
 | `--hk-shell-gap` | dimension | `0.75rem` | 12px gap around the floating chat pane. |
+| `--hk-shell-list-width` | dimension | `30rem` | 480px list column when the right column is a detail pane (data-hk-right="detail"). Users can resize it. |
+| `--hk-shell-detail-min` | dimension | `22.5rem` | 360px minimum width of the detail pane. |
 | `--hk-color-bg-canvas` | color | #F2F4F6 / #0B0C0F | App background: sidebar, main pane, page area. Panels sit on it. |
 | `--hk-color-bg-surface` | color | #FFFFFF / #1F2025 | Panels, cards, chat pane, dialogs, menus. |
 | `--hk-color-bg-sunken` | color | #F2F4F6 / #2B2C32 | Recessed areas inside a surface: code blocks, tool calls. |

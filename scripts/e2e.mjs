@@ -170,7 +170,7 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
 }
 
 // ---------- Other pages render without errors and without horizontal scroll ----------
-for (const path of ["examples/components.html", "examples/settings.html", "examples/starter.html"]) {
+for (const path of ["examples/components.html", "examples/settings.html", "examples/starter.html", "examples/workbench.html"]) {
   for (const [name, vp, touch] of [["wide", { width: 1440, height: 900 }, false], ["compact", { width: 390, height: 844 }, true]]) {
     const { p, ctx, errors } = await page(path, vp, { touch });
     check(await noHScroll(p), `${path} ${name}: no horizontal scroll`);

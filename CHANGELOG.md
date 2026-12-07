@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 (2026-12-08)
+
+Patterns for dense tools, learned from a production agent dashboard built on hkaiservice.
+
+- **Compact density**: `<html data-density="compact">` (body 14px, 36px controls, 196px sidebar; touch keeps 40px+). `HK.density`.
+- **Text size**: `HK.textSize.set("sm"|"md"|"lg")`; font tokens scale with `--hk-text-scale`.
+- **Detail shell variant**: `data-hk-right="detail"` turns the right column into a resizable detail pane (`.hk-detail`), full screen with a back button on phones. `HK.openDetail/closeDetail`, `hk:detail-close` event.
+- **Object cards and boards**: `.hk-card--object` with a status bar and stretched title button, `.hk-board`, `.hk-dot`, `.hk-badge[data-status]`, `.hk-chip__count`, `.hk-tag`, `.hk-reveal`.
+- **Command palette** `.hk-palette[data-hk-palette]` (⌘K/Ctrl K, filtering listbox) and **shortcuts** `HK.shortcuts.add()` with an automatic `?` dialog.
+- **Agent chat**: `.hk-steps` (grouped tool calls), `.hk-approval` (+ inline), `.hk-queue` / `.hk-msg--queued`, `.hk-composer__status` (send mode).
+- **Menus**: labels, separators, `menuitemradio`/`menuitemcheckbox`, descriptions, flip and follow scroll, bottom sheet on phones.
+- `data-hk-copy` copy buttons, `.hk-toolbar` (filters on the canvas), `.hk-setting` rows, `.hk-meter`.
+- `hk.js` works in React/Vue SPAs: re-entrant `init()`, new markup initialised automatically, settings synced across tabs.
+- Touch keyboards: Enter adds a line in the composer (`data-hk-enter` to change). Chat log stays pinned when the log resizes.
+- New tokens: `--hk-shadow-raised`, `--hk-shell-list-width`, `--hk-shell-detail-min`, `--hk-z-raised`. Example: `examples/workbench.html`.
+
 ## 0.3.2 (2026-12-05)
 
 - Dark: visible fill for citations, accent badges and selected chips (accent subtle 1.20 → 1.32:1), skeletons on a lighter fill.

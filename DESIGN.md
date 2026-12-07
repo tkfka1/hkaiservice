@@ -265,7 +265,7 @@ Files an agent needs (`@path` is DESIGN.md reference syntax, relative to this fi
 - Tokens: `@dist/tokens.css` (CSS variables) and `@dist/tokens.json` (resolved values with descriptions). Source: `tokens/*.tokens.json`.
 - Styles and behavior: `@dist/hkaiservice.css`, `@dist/hk.js`.
 - Shell contract: `@docs/shell.md`. Component rules: `docs/components/*.md`. Page recipes: `docs/patterns/*.md`.
-- Working examples: `@examples/starter.html` (copy this to start), `@index.html` (full demo), `@examples/components.html`, `@examples/settings.html`.
+- Working examples: `@examples/starter.html` (copy this to start), `@examples/workbench.html` (dense list | detail tool), `@index.html` (full demo), `@examples/components.html`, `@examples/settings.html`.
 
 ## Colors
 
@@ -364,6 +364,10 @@ Spacing uses a 4px grid (`--hk-space-1` = 4px … `--hk-space-16` = 64px). Commo
 
 Page structure: page header (title, description, actions) directly on the canvas, then one `.hk-panel` per section. Tables, lists and forms go inside panels and lose their own background. Key numbers can sit above the panels as a row of `.hk-card`s in a `.hk-grid` (at most four).
 
+### Density
+
+Two densities share every token name. **Comfortable** (default) suits consumer services and forms: the sizes below. **Compact** (`<html data-density="compact">`) suits tools that keep many live objects on screen, such as agent dashboards, job queues and admin lists: body 14px, UI 13px, title 18px, 36px buttons, 196px sidebar, tighter spacing. Touch screens keep 40px+ controls in compact. Pick one density per product; users may switch it in settings with `HK.density`. Independently, users can scale text with `HK.textSize` (작게/보통/크게). See `@docs/theming.md`.
+
 Controls are large: 44px buttons (`--hk-size-control-md`), 52px inputs and dialog buttons (`--hk-size-control-lg`), 36px small buttons (`.hk-btn--sm`) for secondary actions in panel headers and toolbars (44px on touch screens). Prefer lists and tables over grids of cards for data. Use `.hk-stack`, `.hk-cluster` and `.hk-grid` utilities for simple arrangement.
 
 ## App Shell
@@ -386,11 +390,15 @@ Wide ≥1200px                      Medium 900–1199px          Compact <900px
 - Main always starts with `.hk-main__header`: the nav toggle (hamburger) on the left, a short title, actions on the right.
 - Below 1200px the sidebar is a modal drawer: hamburger opens it, Esc / scrim / a nav link closes it, focus moves in and returns. Below 900px chat docks at the bottom: composer always visible, the conversation expands upward on demand.
 - Do not add a top navbar, footer, second sidebar, floating chat bubble or a second chat surface. Do not put page content in the sidebar or the chat pane.
-- State is set by `hk.js` through attributes on `.hk-shell` (`data-sidebar`, `data-chat`, `data-drawer`, `data-sheet`). Do not toggle classes yourself.
+- State is set by `hk.js` through attributes on `.hk-shell` (`data-sidebar`, `data-chat`, `data-drawer`, `data-sheet`, `data-detail`). Do not toggle classes yourself.
+
+**Detail variant.** When the right column shows the selected object rather than an assistant (an agent's conversation, a ticket, a document), use `data-hk-right="detail"`: sidebar | list (resizable, 480px; 420px compact) | `<section class="hk-detail">`. The app opens it with `HK.openDetail()`. On phones the detail is a full-screen view with a back button. A product chooses **chat or detail** for the right column, never both. Example: `@examples/workbench.html`; patterns: `@docs/patterns/workbench.md`.
+
+**Frameworks.** `hk.js` works with React, Vue and other SPAs: `HK.init()` is safe to call repeatedly and markup rendered later is initialised automatically.
 
 ## Elevation & Depth
 
-Depth is tonal: white surfaces on a gray canvas, gray fields on white surfaces. There is a single shadow token, `--hk-shadow-overlay`, used only for things that float above the page: the drawer, the mobile chat sheet, dialogs, menus, tooltips, toasts, and a linked card on hover. Panels, buttons and inputs have no shadow and no border.
+Depth is tonal: white surfaces on a gray canvas, gray fields on white surfaces. There are two shadow tokens. `--hk-shadow-overlay` is for things that float above the page: the drawer, the mobile chat sheet, dialogs, menus, the command palette, tooltips, toasts, and a hovered object card. `--hk-shadow-raised` is a subtle lift for clickable objects that sit on the canvas: object cards (`.hk-card--object`), the detail pane and toolbar fields. Static panels, buttons and inputs inside panels have no shadow and no border.
 
 ## Shapes
 
@@ -425,13 +433,16 @@ Each component has a doc with when to use, markup, states, accessibility and inc
 - **Feedback** → `@docs/components/feedback.md`: `.hk-banner`, `.hk-badge`, `HK.toast()`, `.hk-empty`, `.hk-skeleton`, `.hk-spinner`.
 - **Overlays** → `@docs/components/overlays.md`: `.hk-dialog`, `.hk-menu`, `data-hk-tooltip`.
 - **Theme pickers** → `@docs/theming.md`: `.hk-swatches`, `.hk-swatch`, `.hk-segmented`, `data-hk-accent`, `data-hk-mode`.
+- **Object cards and boards** → `@docs/components/object-card.md`: `.hk-card--object` (`data-status` bar, `.hk-card__open`, `__top`, `__quote`, `__tags`), `.hk-tag`, `.hk-board`, `.hk-dot`, `.hk-badge[data-status]`, `.hk-chip__count`, `.hk-reveal`.
+- **Command palette and shortcuts** → `@docs/components/palette.md`: `.hk-palette[data-hk-palette]`, `HK.shortcuts`, `.hk-kbd-hint`.
+- **Toolbar and setting rows** → `@docs/components/form.md`: `.hk-toolbar`, `.hk-settings`, `.hk-setting`.
 - **Tabs** → `@docs/components/tabs.md`: `[data-hk-tabs]`, `.hk-tabs__*`.
-- **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-typing`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
+- **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-typing`, `.hk-steps`, `.hk-approval`, `.hk-queue`, `.hk-msg--queued`, `.hk-composer__status`, `data-hk-copy`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
 
 Icons are inline SVG line icons on a 24px grid, `stroke: currentcolor`, 1.75 stroke, sized with `.hk-icon` (20px) or `.hk-icon--sm` (16px). The examples include a sprite (`@examples/icons.svg`) that the build inlines into each page; copy the `<svg style="display:none">` block from `examples/starter.html` into your page. Lucide matches the style if you need more.
 
 <!-- hk:icon-list:start -->
-Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, `x`, `arrow-up`, `stop`, `plus`, `home`, `folder`, `file`, `chart`, `settings`, `search`, `chevron-up`, `chevron-down`, `moon`, `check`, `alert`, `info`, `copy`, `refresh`, `paperclip`, `message`, `users`, `more`, `upload`.
+Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, `x`, `arrow-up`, `stop`, `plus`, `home`, `folder`, `file`, `chart`, `settings`, `search`, `chevron-up`, `chevron-down`, `moon`, `check`, `alert`, `info`, `copy`, `refresh`, `paperclip`, `message`, `users`, `more`, `upload`, `arrow-left`, `terminal`, `note`, `server`, `bot`, `gauge`, `image`, `maximize`.
 <!-- hk:icon-list:end -->
 
 ## Do's and Don'ts
@@ -439,16 +450,20 @@ Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, 
 - Do use only `var(--hk-*)` tokens for color, spacing, type, radius, shadow and motion. If a value is missing: in an app, ask the user; in the hkaiservice repo, add a token in `tokens/` and rebuild. Never inline hex, rgb or px colors.
 - Do use `.hk-btn--primary` for the one main action in a view. A dialog is its own view and may have its own primary. Everything else is a default, ghost or icon button.
 - Do confirm destructive actions with a `<dialog>` whose action button is `.hk-btn--danger`, even when the action starts from a menu. On the page itself, the button that opens it is `.hk-btn--danger-subtle`. Confirm dialogs have no close icon.
-- Do lay out settings as full-width rows (`.hk-switch--row`): label and description left, switch right.
+- Do lay out settings as full-width rows (`.hk-setting`, or `.hk-switch--row` for a lone switch): label and description left, the control right.
 - Don't use gradients (backgrounds, text, borders), glow, glassmorphism, blur or decorative shadows.
 - Do group each page section in one `.hk-panel` on the canvas. Never nest panels or cards. Use `.hk-card` only for a row of key numbers or a collection of similar objects. Prefer `.hk-list` and `.hk-table` for data.
-- Don't put form fields, lists or tables directly on the canvas; they belong in a panel, dialog or the chat pane.
+- Don't put form fields, lists or tables directly on the canvas; they belong in a panel, dialog or the chat pane. The one exception is a list's search and filter row: wrap it in `.hk-toolbar`, which gives its fields a surface and an edge.
+- Do show live status the same way everywhere: `data-status="running|attention|error|idle|success"` on `.hk-dot`, `.hk-badge`, `.hk-chip` or `.hk-card--object`, always with a text label (실행 중, 확인 필요, 오류, 대기, 완료).
+- Do make hover-only actions (`.hk-reveal`) also appear on keyboard focus and always on touch screens.
+- Do show errors inline next to the control that failed. Use a toast only to confirm something that succeeded out of view.
 - Don't draw lines to separate things. Use a panel, spacing, or the canvas/surface contrast.
 - Don't use emoji as icons or in UI copy. Icon-only buttons need `aria-label`.
 - Don't add hero sections, feature grids, testimonials, pricing blocks or marketing CTAs inside the app shell.
 - Don't use ALL-CAPS labels, eyebrow text above headings, "→" in button labels, or numbered markers for things that are not a sequence.
 - Don't put sparkle icons or "AI" badges on every AI feature. The assistant lives in the chat pane; that is enough.
-- Do keep body text at 17px and UI text at 15px. Don't shrink to 13px to fit more.
+- Do keep body text at 17px and UI text at 15px in comfortable density. For dense tools switch the whole product to compact density; don't shrink individual components.
 - Do show status with text plus color, never color alone.
-- Do keep the shell structure from `@examples/starter.html`. Don't reorder the panes, don't move chat to the left, don't add a top navbar.
+- Do keep the shell structure from `@examples/starter.html` (chat) or `@examples/workbench.html` (detail). Don't reorder the panes, don't move chat to the left, don't add a top navbar.
+- Don't animate status with moving gradients or blur; a static colored bar and a pulsing dot are enough.
 - Do test at 1440px, 1024px and 390px wide, in light and dark.

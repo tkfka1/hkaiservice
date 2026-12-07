@@ -9,6 +9,7 @@ Example: `examples/settings.html`.
 - Each field is `.hk-field` → `.hk-label` → control → `.hk-help` or `.hk-error-text`. The fields are gray fills, so they need the white panel behind them. The panel keeps 16px between fields.
 - Radio groups use `<fieldset class="hk-fieldset"><legend>…</legend>`.
 - Binary settings that apply immediately use `.hk-switch`; choices saved with the form use `.hk-check`.
+- A setting whose control is not a switch (a segmented control, a select, swatches) is a row in `.hk-settings`: `.hk-setting` with the label and description on the left and the control on the right ([form.md](../components/form.md)).
 - Destructive settings go last in their own panel, with a muted explanation and a `.hk-btn--danger` that opens a confirm `<dialog>`.
 - Form actions at the end, on the canvas below the last panel: `.hk-btn--primary` 「변경 사항 저장」 + `.hk-btn--ghost` 「되돌리기」.
 
@@ -36,6 +37,56 @@ Example: `examples/settings.html`.
   </div>
 </form>
 ```
+
+## 화면 panel
+
+Display settings (mode, text size, density, accent) are one panel of setting rows. They apply the moment the user picks one and are saved on this device, so they have no save button. `hk.js` wires the pickers from their `data-hk-*` attributes. Source: `examples/settings.html`.
+
+```html
+<section class="hk-panel" aria-labelledby="s-look">
+  <h2 class="hk-panel__title" id="s-look">화면</h2>
+  <div class="hk-settings">
+    <div class="hk-setting">
+      <span class="hk-setting__label" id="lbl-mode">모드</span>
+      <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-mode">
+        <label><input type="radio" name="mode" value="system" data-hk-mode checked>시스템</label>
+        <label><input type="radio" name="mode" value="light" data-hk-mode>라이트</label>
+        <label><input type="radio" name="mode" value="dark" data-hk-mode>다크</label>
+      </fieldset>
+    </div>
+    <div class="hk-setting">
+      <span class="hk-setting__label" id="lbl-size">글자 크기<span class="hk-setting__desc">이 기기에만 적용</span></span>
+      <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-size">
+        <label><input type="radio" name="text-size" value="sm" data-hk-text-size>작게</label>
+        <label><input type="radio" name="text-size" value="md" data-hk-text-size checked>보통</label>
+        <label><input type="radio" name="text-size" value="lg" data-hk-text-size>크게</label>
+      </fieldset>
+    </div>
+    <div class="hk-setting">
+      <span class="hk-setting__label" id="lbl-density">화면 밀도<span class="hk-setting__desc">촘촘하게 하면 한 화면에 더 많이 보입니다</span></span>
+      <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-density">
+        <label><input type="radio" name="density" value="comfortable" data-hk-density checked>넉넉하게</label>
+        <label><input type="radio" name="density" value="compact" data-hk-density>촘촘하게</label>
+      </fieldset>
+    </div>
+    <div class="hk-setting">
+      <span class="hk-setting__label">테마 색</span>
+      <fieldset class="hk-swatches">
+        <legend class="hk-visually-hidden">테마 색</legend>
+        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
+        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
+        <!-- teal, orange, pink, graphite -->
+      </fieldset>
+    </div>
+  </div>
+  <p class="hk-help">바꾸면 바로 적용되고 이 브라우저에 저장됩니다.</p>
+</section>
+```
+
+- Order: mode, text size, density, accent. One row each.
+- Show where a setting applies in `__desc` (「이 기기에만 적용」), so users know it does not follow their account.
+- The first radio of each group has `checked`; `hk.js` moves the check to the saved value on load.
+- Text size, density and accent are explained in [theming.md](../theming.md).
 
 ## Rules
 

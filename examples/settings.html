@@ -37,6 +37,14 @@
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9 17h6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
 </svg>
 <!-- hk:icons:end -->
 
@@ -115,14 +123,34 @@
 
           <section class="hk-panel" aria-labelledby="s-look">
             <h2 class="hk-panel__title" id="s-look">화면</h2>
-            <fieldset class="hk-segmented">
-              <legend>모드</legend>
-              <label><input type="radio" name="mode" value="system" data-hk-mode checked>시스템</label>
-              <label><input type="radio" name="mode" value="light" data-hk-mode>라이트</label>
-              <label><input type="radio" name="mode" value="dark" data-hk-mode>다크</label>
-            </fieldset>
-            <fieldset class="hk-swatches">
-              <legend>테마 색</legend>
+            <div class="hk-settings">
+              <div class="hk-setting">
+                <span class="hk-setting__label" id="lbl-mode">모드</span>
+                <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-mode">
+                  <label><input type="radio" name="mode" value="system" data-hk-mode checked>시스템</label>
+                  <label><input type="radio" name="mode" value="light" data-hk-mode>라이트</label>
+                  <label><input type="radio" name="mode" value="dark" data-hk-mode>다크</label>
+                </fieldset>
+              </div>
+              <div class="hk-setting">
+                <span class="hk-setting__label" id="lbl-size">글자 크기<span class="hk-setting__desc">이 기기에만 적용</span></span>
+                <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-size">
+                  <label><input type="radio" name="text-size" value="sm" data-hk-text-size>작게</label>
+                  <label><input type="radio" name="text-size" value="md" data-hk-text-size checked>보통</label>
+                  <label><input type="radio" name="text-size" value="lg" data-hk-text-size>크게</label>
+                </fieldset>
+              </div>
+              <div class="hk-setting">
+                <span class="hk-setting__label" id="lbl-density">화면 밀도<span class="hk-setting__desc">촘촘하게 하면 한 화면에 더 많이 보입니다</span></span>
+                <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-density">
+                  <label><input type="radio" name="density" value="comfortable" data-hk-density checked>넉넉하게</label>
+                  <label><input type="radio" name="density" value="compact" data-hk-density>촘촘하게</label>
+                </fieldset>
+              </div>
+              <div class="hk-setting">
+                <span class="hk-setting__label">테마 색</span>
+                <fieldset class="hk-swatches">
+              <legend class="hk-visually-hidden">테마 색</legend>
                 <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
                 <label class="hk-swatch" style="--_swatch: var(--hk-swatch-teal)"><input type="radio" name="accent" value="teal" data-hk-accent><span>틸</span></label>
                 <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
@@ -130,6 +158,8 @@
                 <label class="hk-swatch" style="--_swatch: var(--hk-swatch-pink)"><input type="radio" name="accent" value="pink" data-hk-accent><span>핑크</span></label>
                 <label class="hk-swatch" style="--_swatch: var(--hk-swatch-graphite)"><input type="radio" name="accent" value="graphite" data-hk-accent><span>그래파이트</span></label>
             </fieldset>
+              </div>
+            </div>
             <p class="hk-help">바꾸면 바로 적용되고 이 브라우저에 저장됩니다.</p>
           </section>
 

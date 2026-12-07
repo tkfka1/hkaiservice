@@ -1,4 +1,4 @@
-/*! hkaiservice v0.3.2 | MIT */
+/*! hkaiservice v0.4.0 | MIT */
 /* hkaiservice behavior. Vanilla JS, no dependencies. Load with <script src="hk.js" defer>.
    Everything is opt-in through data attributes; see docs/shell.md and docs/components/*.md. */
 (() => {
@@ -6,7 +6,8 @@
 
   const WIDE = "(min-width: 1200px)";
   const COMPACT = "(max-width: 899.98px)";
-  const KEY = { sidebar: "hk:sidebar", chat: "hk:chat", theme: "hk:theme", accent: "hk:accent" };
+  const KEY = { sidebar: "hk:sidebar", chat: "hk:chat", theme: "hk:theme", accent: "hk:accent", textSize: "hk:text-size", density: "hk:density", listWidth: "hk:list-width" };
+  const TEXT_SIZES = { sm: 0.9, md: 1, lg: 1.1 };
   const ACCENT_NAME = /^[a-z][a-z0-9-]*$/;
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), summary';
 
@@ -25,6 +26,15 @@
   const htmlAccent = document.documentElement.dataset.accent || "blue";
   const savedAccent = store.get(KEY.accent);
   if (savedAccent && ACCENT_NAME.test(savedAccent)) document.documentElement.dataset.accent = savedAccent;
+  const htmlDensity = document.documentElement.dataset.density || "comfortable";
+  const savedDensity = store.get(KEY.density);
+  if (savedDensity === "compact" || savedDensity === "comfortable") setDensityAttr(savedDensity);
+  const savedText = store.get(KEY.textSize);
+  if (savedText in TEXT_SIZES) document.documentElement.style.setProperty("--hk-text-scale", String(TEXT_SIZES[savedText]));
+  function setDensityAttr(v) {
+    if (v === "compact") document.documentElement.dataset.density = "compact";
+    else delete document.documentElement.dataset.density;
+  }
 
   /* ---------------- Live announcements ---------------- */
   let liveRegion;
@@ -222,9 +232,13 @@
     });
   }
 
+  let globalShellListeners = false;
   function initShell() {
-    shell = document.querySelector("[data-hk-shell]");
-    if (!shell) return;
+    const found = document.querySelector("[data-hk-shell]");
+    if (!found) { shell = null; return; }
+    if (found.dataset.hkReady) return;
+    found.dataset.hkReady = "1";
+    shell = found;
     sidebar = shell.querySelector(".hk-sidebar");
     scrim = shell.querySelector(".hk-scrim");
     if (store.get(KEY.sidebar) === "collapsed") shell.dataset.sidebar = "collapsed";
@@ -244,15 +258,79 @@
     });
     lastMode = mode();
     initSheet();
-    mq(WIDE).addEventListener("change", onModeChange);
-    mq(COMPACT).addEventListener("change", onModeChange);
-    window.visualViewport?.addEventListener("resize", updateViewport);
+    initDetail();
+    if (!globalShellListeners) {
+      globalShellListeners = true;
+      mq(WIDE).addEventListener("change", onModeChange);
+      mq(COMPACT).addEventListener("change", onModeChange);
+      window.visualViewport?.addEventListener("resize", updateViewport);
+    }
     syncButtons();
   }
 
+  /* ---------------- Detail pane (data-hk-right="detail") ---------------- */
+  // The app decides what the detail shows; hk.js only sets the layout state and wires the resize handle.
+  function openDetail({ full = false } = {}) {
+    if (!shell) return;
+    shell.dataset.detail = full ? "full" : "open";
+  }
+  function closeDetail() {
+    if (!shell) return;
+    delete shell.dataset.detail;
+  }
+  function initDetail() {
+    const handle = shell.querySelector(".hk-detail__resize");
+    const saved = Number(store.get(KEY.listWidth));
+    if (saved > 0) shell.style.setProperty("--hk-list-width", `${saved}px`);
+    if (!handle) return;
+    const main = shell.querySelector(".hk-main");
+    const sidebarW = () => (mode() === "wide" && sidebar && getComputedStyle(sidebar).display !== "none" ? sidebar.offsetWidth : 0);
+    const minList = 280, minDetail = () => parseFloat(getComputedStyle(shell).getPropertyValue("--hk-shell-detail-min")) * 16 || 360;
+    const clamp = (w) => Math.round(Math.min(Math.max(w, minList), shell.clientWidth - sidebarW() - minDetail()));
+    const setW = (w, save = true) => {
+      const v = clamp(w);
+      shell.style.setProperty("--hk-list-width", `${v}px`);
+      handle.setAttribute("aria-valuenow", String(v));
+      if (save) store.set(KEY.listWidth, String(v));
+    };
+    handle.setAttribute("role", "separator");
+    handle.setAttribute("aria-orientation", "vertical");
+    handle.tabIndex = 0;
+    if (!handle.hasAttribute("aria-label")) handle.setAttribute("aria-label", "목록 너비 조절");
+    handle.setAttribute("aria-valuemin", String(minList));
+    let startX = 0, startW = 0;
+    handle.addEventListener("pointerdown", (e) => {
+      startX = e.clientX; startW = main.offsetWidth;
+      handle.setPointerCapture(e.pointerId);
+      handle.dataset.dragging = "";
+      document.documentElement.dataset.hkResizing = "";
+    });
+    handle.addEventListener("pointermove", (e) => {
+      if (!("dragging" in handle.dataset)) return;
+      const dir = getComputedStyle(shell).direction === "rtl" ? -1 : 1;
+      setW(startW + (e.clientX - startX) * dir, false);
+    });
+    const stop = () => {
+      if (!("dragging" in handle.dataset)) return;
+      delete handle.dataset.dragging;
+      delete document.documentElement.dataset.hkResizing;
+      setW(main.offsetWidth);
+    };
+    handle.addEventListener("pointerup", stop);
+    handle.addEventListener("pointercancel", stop);
+    handle.addEventListener("dblclick", () => { shell.style.removeProperty("--hk-list-width"); store.set(KEY.listWidth, null); });
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 64 : 16;
+      const d = { ArrowLeft: -step, ArrowRight: step }[e.key];
+      if (d) { e.preventDefault(); setW(main.offsetWidth + d); }
+      else if (e.key === "Home") { e.preventDefault(); setW(minList); }
+      else if (e.key === "End") { e.preventDefault(); setW(Infinity); }
+    });
+  }
+
   /* ---------------- Chat log: follow output unless the reader scrolled up ---------------- */
-  const NEAR_BOTTOM = 48;
   let log, jumpBtn, following = true;
+  const nearBottom = () => Number(log?.dataset.hkFollow) || 80;
 
   function scrollChatToEnd(smooth = false) {
     if (!log) return;
@@ -262,17 +340,21 @@
   }
 
   function initChatLog() {
-    log = document.querySelector("[data-hk-chat-log]");
-    if (!log) return;
+    const found = document.querySelector("[data-hk-chat-log]");
+    if (!found || found.dataset.hkReady) return;
+    found.dataset.hkReady = "1";
+    log = found;
     jumpBtn = document.querySelector('[data-hk-action="chat-jump"]');
     log.addEventListener("scroll", () => {
-      following = log.scrollHeight - log.scrollTop - log.clientHeight < NEAR_BOTTOM;
+      following = log.scrollHeight - log.scrollTop - log.clientHeight < nearBottom();
       if (following && jumpBtn) jumpBtn.hidden = true;
     }, { passive: true });
     new MutationObserver(() => {
       if (following) log.scrollTop = log.scrollHeight;
       else if (jumpBtn) jumpBtn.hidden = false;
     }).observe(log, { childList: true, subtree: true, characterData: true });
+    // Stay pinned when the log itself shrinks or grows (taller composer, prompts below it).
+    if ("ResizeObserver" in window) new ResizeObserver(() => { if (following) log.scrollTop = log.scrollHeight; }).observe(log);
     const footer = document.querySelector(".hk-chat__footer");
     if (footer && "ResizeObserver" in window) {
       new ResizeObserver(([entry]) => {
@@ -291,11 +373,17 @@
   }
   function initComposers() {
     $$("[data-hk-composer-input]").forEach((ta) => {
+      if (ta.dataset.hkReady) return;
+      ta.dataset.hkReady = "1";
+      // On touch keyboards Enter adds a line and the send button sends (data-hk-enter="send" opts out).
+      const touchNewline = () => ta.dataset.hkEnter === "newline" || (ta.dataset.hkEnter !== "send" && mq("(pointer: coarse)").matches);
+      if (!ta.hasAttribute("enterkeyhint")) ta.setAttribute("enterkeyhint", touchNewline() ? "enter" : "send");
       autosize(ta);
       ta.addEventListener("input", () => autosize(ta));
       ta.addEventListener("keydown", (e) => {
         // Korean IME: Enter that confirms a syllable must not send (isComposing / keyCode 229).
         if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+        if (touchNewline() && !(e.ctrlKey || e.metaKey)) return;
         e.preventDefault();
         ta.form?.requestSubmit();
       });
@@ -357,16 +445,34 @@
     $$(".hk-menu[popover]", root).forEach((menu) => {
       if (menu.dataset.hkReady) return;
       menu.dataset.hkReady = "1";
-      menu.addEventListener("toggle", (e) => {
-        const invoker = $$("[popovertarget]").find((b) => b.getAttribute("popovertarget") === menu.id);
-        invoker?.setAttribute("aria-expanded", String(e.newState === "open"));
-        if (e.newState !== "open" || !invoker) return;
+      const invokerOf = () => $$("[popovertarget]").find((b) => b.getAttribute("popovertarget") === menu.id);
+      const place = () => {
+        const invoker = invokerOf();
+        if (!invoker || !menu.matches(":popover-open")) return;
+        if (mq("(max-width: 639.98px)").matches) { menu.removeAttribute("style"); return; } // CSS bottom sheet
         const r = invoker.getBoundingClientRect();
-        const w = menu.offsetWidth, h = menu.offsetHeight, gap = 8;
-        const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
-        const below = r.bottom + gap + h <= window.innerHeight - 8;
-        Object.assign(menu.style, { position: "fixed", inset: "auto", margin: "0", left: `${left}px`, top: `${below ? r.bottom + gap : Math.max(8, r.top - gap - h)}px` });
-        menu.querySelector(".hk-menu__item")?.focus();
+        const w = menu.offsetWidth, gap = 8, room = 8;
+        const spaceBelow = window.innerHeight - r.bottom - gap - room, spaceAbove = r.top - gap - room;
+        const below = spaceBelow >= menu.scrollHeight || spaceBelow >= spaceAbove;
+        const maxH = Math.max(120, below ? spaceBelow : spaceAbove);
+        const h = Math.min(menu.scrollHeight, maxH);
+        const left = Math.max(room, Math.min(r.right - w, window.innerWidth - w - room));
+        Object.assign(menu.style, { position: "fixed", inset: "auto", margin: "0", left: `${left}px`, maxHeight: `${maxH}px`, overflowY: "auto",
+          top: `${below ? r.bottom + gap : Math.max(room, r.top - gap - h)}px` });
+      };
+      const follow = () => requestAnimationFrame(place);
+      menu.addEventListener("toggle", (e) => {
+        const open = e.newState === "open";
+        invokerOf()?.setAttribute("aria-expanded", String(open));
+        if (open) {
+          place();
+          (menu.querySelector('.hk-menu__item[aria-checked="true"]') || menu.querySelector(".hk-menu__item"))?.focus();
+          window.addEventListener("scroll", follow, true);
+          window.addEventListener("resize", follow);
+        } else {
+          window.removeEventListener("scroll", follow, true);
+          window.removeEventListener("resize", follow);
+        }
       });
       menu.addEventListener("keydown", (e) => {
         const items = $$(".hk-menu__item:not(:disabled)", menu);
@@ -376,7 +482,18 @@
         else if (e.key === "Home") { e.preventDefault(); items[0]?.focus(); }
         else if (e.key === "End") { e.preventDefault(); items[items.length - 1]?.focus(); }
       });
-      menu.addEventListener("click", (e) => { if (e.target.closest(".hk-menu__item")) menu.hidePopover(); });
+      menu.addEventListener("click", (e) => {
+        const item = e.target.closest(".hk-menu__item");
+        if (!item) return;
+        if (item.getAttribute("role") === "menuitemradio") {
+          const group = item.dataset.group;
+          $$('[role="menuitemradio"]', menu).filter((i) => i.dataset.group === group).forEach((i) => i.setAttribute("aria-checked", String(i === item)));
+        } else if (item.getAttribute("role") === "menuitemcheckbox") {
+          item.setAttribute("aria-checked", String(item.getAttribute("aria-checked") !== "true"));
+          return; // checkboxes keep the menu open
+        }
+        menu.hidePopover();
+      });
     });
   }
 
@@ -477,15 +594,163 @@
     $$("input[data-hk-accent]").forEach((i) => { i.checked = i.value === accent.get(); });
     const m = document.documentElement.dataset.theme || "system";
     $$("input[data-hk-mode]").forEach((i) => { i.checked = i.value === m; });
+    $$("input[data-hk-text-size]").forEach((i) => { i.checked = i.value === textSize.get(); });
+    $$("input[data-hk-density]").forEach((i) => { i.checked = i.value === density.get(); });
   }
   function onChange(e) {
     const i = e.target;
     if (i.matches?.("input[data-hk-accent]") && i.checked) accent.set(i.value);
     else if (i.matches?.("input[data-hk-mode]") && i.checked) theme.set(i.value === "system" ? null : i.value);
+    else if (i.matches?.("input[data-hk-text-size]") && i.checked) textSize.set(i.value);
+    else if (i.matches?.("input[data-hk-density]") && i.checked) density.set(i.value);
   }
+
+  /* ---------------- Copy: <button data-hk-copy> copies the nearest code block, data-hk-copy="text" or data-hk-copy-target="#id" ---------------- */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* plain HTTP or denied: fall back */ }
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;inset:0";
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  async function onCopy(btn) {
+    const sel = btn.dataset.hkCopyTarget;
+    const source = sel ? document.querySelector(sel) : btn.closest(".hk-code")?.querySelector("pre") ?? btn.closest(".hk-msg")?.querySelector(".hk-msg__body");
+    const text = btn.dataset.hkCopy || source?.innerText || "";
+    const ok = text ? await copyText(text) : false;
+    btn.dataset.state = ok ? "ok" : "fail";
+    announce(ok ? "복사했습니다" : "복사하지 못했습니다");
+    clearTimeout(btn._hkCopyTimer);
+    btn._hkCopyTimer = setTimeout(() => delete btn.dataset.state, 1400);
+  }
+
+  /* ---------------- Keyboard shortcuts: HK.shortcuts.add({ key, mod, label, run }) ---------------- */
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const typing = (t) => t instanceof Element && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
+  const shortcutList = [];
+  const shortcuts = {
+    // key: "k", "/", "?", "Escape"…; mod: true = Ctrl (⌘ on Mac); global: true = also while typing.
+    add(def) { shortcutList.push(def); return () => shortcutList.splice(shortcutList.indexOf(def), 1); },
+    list: () => shortcutList.slice(),
+    label(def) { return [def.mod ? (isMac ? "⌘" : "Ctrl") : "", def.alt ? (isMac ? "⌥" : "Alt") : "", def.shift ? "Shift" : "", def.key.length === 1 ? def.key.toUpperCase() : def.key].filter(Boolean); },
+    show() {
+      let d = document.getElementById("hk-shortcuts");
+      if (!d) {
+        d = document.createElement("dialog");
+        d.id = "hk-shortcuts";
+        d.className = "hk-dialog";
+        d.setAttribute("aria-labelledby", "hk-shortcuts-title");
+        d.innerHTML = '<form method="dialog"><div class="hk-dialog__header"><h2 class="hk-dialog__title" id="hk-shortcuts-title"></h2></div><div class="hk-dialog__body"><dl class="hk-shortcuts"></dl></div><div class="hk-dialog__footer"><button class="hk-btn">닫기</button></div></form>';
+        document.body.append(d);
+      }
+      d.querySelector("h2").textContent = "단축키";
+      const dl = d.querySelector("dl");
+      dl.replaceChildren(...shortcutList.filter((s) => s.label).flatMap((s) => {
+        const dt = document.createElement("dt");
+        dt.append(...shortcuts.label(s).map((k) => Object.assign(document.createElement("kbd"), { className: "hk-kbd", textContent: k })));
+        return [dt, Object.assign(document.createElement("dd"), { textContent: s.label })];
+      }));
+      openDialog(d);
+    },
+  };
+  shortcuts.add({ key: "?", label: "단축키 보기", run: () => shortcuts.show() });
+  function overlayOpen() {
+    try { return !!document.querySelector("dialog:modal, :popover-open"); } catch { return !!document.querySelector("dialog[open]"); }
+  }
+  function onShortcut(e) {
+    if (e.defaultPrevented || e.isComposing) return;
+    // Dialogs, menus and the drawer own their keys; only modifier shortcuts (⌘K) pass through.
+    const busy = overlayOpen() || shell?.dataset.drawer === "open";
+    for (const s of shortcutList) {
+      const keyMatch = e.key.toLowerCase() === s.key.toLowerCase();
+      if (!keyMatch || !!s.mod !== (isMac ? e.metaKey : e.ctrlKey) || !!s.alt !== e.altKey) continue;
+      if (s.shift !== undefined && !!s.shift !== e.shiftKey) continue;
+      if (!s.global && !s.mod && typing(e.target)) continue;
+      if (busy && !s.mod) continue;
+      if (s.key === "?" && shortcutList.filter((x) => x.label).length < 2) continue; // nothing to show yet
+      e.preventDefault();
+      s.run(e);
+      return;
+    }
+  }
+  // Show the platform's modifier in hints: <kbd data-hk-mod></kbd> renders ⌘ or Ctrl.
+  function syncModKeys(root = document) { $$("[data-hk-mod]", root).forEach((k) => { if (!k.textContent.trim()) k.textContent = isMac ? "⌘" : "Ctrl"; }); }
+
+  /* ---------------- Listbox / command palette ----------------
+     <dialog class="hk-palette" data-hk-palette> <input class="hk-palette__input"> <ul class="hk-palette__list" role="listbox"> <li role="option"> …
+     ↑↓ move, Enter activates (click), Shift+Enter passes shiftKey. data-hk-filter on the list filters options by text. */
+  function initPalettes(root = document) {
+    $$("[data-hk-palette]", root).forEach((dlg) => {
+      if (dlg.dataset.hkReady) return;
+      dlg.dataset.hkReady = "1";
+      const input = dlg.querySelector("input");
+      const list = dlg.querySelector('[role="listbox"]');
+      if (!input || !list) return;
+      const empty = dlg.querySelector(".hk-palette__empty");
+      if (!list.id) list.id = `hk-lb-${Math.random().toString(36).slice(2, 8)}`;
+      input.setAttribute("role", "combobox");
+      input.setAttribute("aria-controls", list.id);
+      input.setAttribute("aria-expanded", "true");
+      input.setAttribute("aria-autocomplete", "list");
+      const opts = () => $$('[role="option"]', list).filter((o) => !o.hidden);
+      const setActive = (o) => {
+        $$('[role="option"]', list).forEach((x) => x.setAttribute("aria-selected", String(x === o)));
+        if (o) { if (!o.id) o.id = `${list.id}-${Math.random().toString(36).slice(2, 7)}`; input.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); }
+        else input.removeAttribute("aria-activedescendant");
+      };
+      const filter = () => {
+        if (!("hkFilter" in list.dataset)) return;
+        const q = input.value.trim().toLowerCase();
+        $$('[role="option"]', list).forEach((o) => { o.hidden = !!q && !o.textContent.toLowerCase().includes(q); });
+        if (empty) empty.hidden = opts().length > 0;
+      };
+      input.addEventListener("input", () => { filter(); setActive(opts()[0]); });
+      input.addEventListener("keydown", (e) => {
+        const all = opts(), i = all.findIndex((o) => o.getAttribute("aria-selected") === "true");
+        const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); setActive(all[(i + d + all.length) % all.length]); }
+        else if (e.key === "Enter" && !e.isComposing && i >= 0) { e.preventDefault(); all[i].dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: e.shiftKey })); }
+      });
+      list.addEventListener("pointermove", (e) => { const o = e.target.closest('[role="option"]'); if (o && o.getAttribute("aria-selected") !== "true") setActive(o); });
+      list.addEventListener("click", (e) => { if (e.target.closest('[role="option"]') && !dlg.hasAttribute("data-hk-keep-open")) dlg.close(); });
+      dlg.addEventListener("close", () => { input.value = ""; filter(); });
+      dlg._hkOpen = () => { openDialog(dlg); input.focus(); filter(); setActive(opts()[0]); };
+      if (dlg.dataset.hkPalette === "mod+k" || dlg.dataset.hkPalette === "") {
+        shortcuts.add({ key: "k", mod: true, global: true, label: dlg.getAttribute("aria-label") || "찾기", run: () => (dlg.open ? dlg.close() : dlg._hkOpen()) });
+      }
+    });
+  }
+  function openPalette(dlg = document.querySelector("[data-hk-palette]")) { dlg?._hkOpen?.(); }
+
+  /* ---------------- Text size and density (per device, saved) ---------------- */
+  const textSize = {
+    get() { const v = store.get(KEY.textSize); return v in TEXT_SIZES ? v : "md"; },
+    set(v) {
+      if (!(v in TEXT_SIZES)) v = "md";
+      if (v === "md") document.documentElement.style.removeProperty("--hk-text-scale");
+      else document.documentElement.style.setProperty("--hk-text-scale", String(TEXT_SIZES[v]));
+      store.set(KEY.textSize, v === "md" ? null : v);
+      syncPickers();
+    },
+  };
+  const density = {
+    get() { return document.documentElement.dataset.density === "compact" ? "compact" : "comfortable"; },
+    // set(null) returns to the product default from the HTML.
+    set(v) {
+      const value = v === "compact" || v === "comfortable" ? v : htmlDensity;
+      setDensityAttr(value);
+      store.set(KEY.density, v && value !== htmlDensity ? value : null);
+      syncPickers();
+    },
+  };
 
   /* ---------------- Global delegation ---------------- */
   function onClick(e) {
+    const copyBtn = e.target.closest("[data-hk-copy]");
+    if (copyBtn) { e.preventDefault(); onCopy(copyBtn); return; }
     const el = e.target.closest("[data-hk-action], [data-hk-dialog-open]");
     if (!el) return;
     if (el.dataset.hkDialogOpen) { openDialog(document.getElementById(el.dataset.hkDialogOpen)); return; }
@@ -496,6 +761,14 @@
       case "sheet-toggle": shell?.dataset.sheet === "expanded" ? collapseSheet() : expandSheet(); break;
       case "chat-jump": scrollChatToEnd(true); break;
       case "theme-toggle": theme.set(theme.get() === "dark" ? "light" : "dark"); break;
+      case "palette-open": openPalette(el.dataset.hkTarget ? document.getElementById(el.dataset.hkTarget) : undefined); break;
+      case "shortcuts-open": shortcuts.show(); break;
+      case "detail-back": case "detail-close": {
+        // Let the app route first; it can call preventDefault() and handle navigation itself.
+        const ev = new CustomEvent("hk:detail-close", { cancelable: true, bubbles: true });
+        if ((shell || document).dispatchEvent(ev)) closeDetail();
+        break;
+      }
       default: break;
     }
   }
@@ -513,25 +786,51 @@
     }
   }
 
-  let started = false;
-  function init() {
-    if (started) return;
-    started = true;
+  // init() is safe to call any number of times: global listeners attach once, and each element
+  // initialises once (data-hk-ready). New markup added later (SPA routes, React renders) is picked
+  // up automatically by a MutationObserver, so frameworks need no extra calls.
+  let started = false, scanQueued = false;
+  function scan() {
+    scanQueued = false;
+    if (shell && !document.contains(shell)) shell = null;
+    if (log && !document.contains(log)) log = null;
     initShell();
     initChatLog();
     initComposers();
     initTabs();
-    initDialogs();
     initMenus();
+    initPalettes();
+    syncModKeys();
+    syncPickers();
+  }
+  function init() {
+    scan();
+    if (started) return;
+    started = true;
+    initDialogs();
     initTooltips();
     theme.set(store.get(KEY.theme));
     mq("(prefers-color-scheme: dark)").addEventListener("change", () => theme.set(store.get(KEY.theme)));
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKeydown);
+    document.addEventListener("keydown", onShortcut);
+    new MutationObserver((records) => {
+      if (scanQueued) return;
+      if (!records.some((r) => r.addedNodes.length)) return;
+      scanQueued = true;
+      requestAnimationFrame(scan);
+    }).observe(document.body, { childList: true, subtree: true });
+    // Keep tabs in sync: a theme or size picked in one tab applies to the others.
+    window.addEventListener("storage", (e) => {
+      if (e.key === KEY.theme) theme.set(e.newValue);
+      else if (e.key === KEY.accent) { if (e.newValue && ACCENT_NAME.test(e.newValue)) document.documentElement.dataset.accent = e.newValue; else accent.set(null); syncPickers(); }
+      else if (e.key === KEY.textSize) textSize.set(e.newValue || "md");
+      else if (e.key === KEY.density) { setDensityAttr(e.newValue || htmlDensity); syncPickers(); }
+    });
   }
 
-  window.HK = { version: "0.3.2", accent, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.4.0", accent, textSize, density, shortcuts, copy: copyText, openPalette, openDetail, closeDetail, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

@@ -6,7 +6,7 @@ For collections (documents, conversations, tickets) where the user picks one ite
 
 - The list page is a standard page (`docs/patterns/page.md`): the page header on the canvas, then a `.hk-panel` holding a `.hk-list` or `.hk-table-wrap`. Each row is a link (`a.hk-list__item`) to the detail page.
 - The detail page uses `.hk-main__title` for the path (「문서 / 계약서_A사.pdf」), a page header with the item's actions, and tabs for its views. Each tab holds its own panels.
-- Do not add a fourth pane. The shell already has three. On wide screens, if a split view is essential, put the list in `.hk-content--full` as a two-column `.hk-grid` with `--hk-grid-min: 20rem`; below 900px it stacks.
+- The shell has three panes. When the right column shows the selected item (a document, a ticket, an agent's conversation), use `data-hk-right="detail"` on `.hk-shell`: sidebar | list | detail. The list is `.hk-main`, the user can resize it, and selecting an item calls `HK.openDetail()`. A product chooses chat or detail for the right column, never both ([shell.md](../shell.md#detail-variant)). If the product keeps the chat pane, a split view stays inside the page: put the list in `.hk-content--full` as a two-column `.hk-grid` with `--hk-grid-min: 20rem`. Below 900px it stacks.
 
 ```html
 <section class="hk-panel" aria-labelledby="docs-title">
@@ -25,6 +25,14 @@ For collections (documents, conversations, tickets) where the user picks one ite
   </ul>
 </section>
 ```
+
+## Detail variant
+
+- The list can be rows (`a.hk-list__item`) or object cards on a board ([object-card.md](../components/object-card.md)). Selecting one marks it `aria-current="true"`, fills `.hk-detail` and opens it.
+- On wide screens open the first item at load. Below 900px the detail is a full-screen view with a back button, so open it only on a tap.
+- Put the item's name and status in `.hk-detail__title` and `.hk-detail__meta`, its actions in `.hk-detail__actions`, and a close button (`data-hk-action="detail-close"`) last. Esc closes the detail through a shortcut you register ([palette.md](../components/palette.md)).
+- If the selected item is in the URL, listen for `hk:detail-close`, call `preventDefault()` and navigate back to the list.
+- The full page, with a dense board and a conversation in the detail: [workbench.md](workbench.md).
 
 ## Rules
 

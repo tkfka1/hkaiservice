@@ -414,6 +414,49 @@
         }
       ],
       "$description": "The only shadow. Bottom sheet, drawer, dialogs, menus, toasts. Not for panels or cards."
+    },
+    "raised": {
+      "$value": [
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Subtle lift for clickable objects on the canvas: object cards, the detail pane, the current nav item. Not for static panels."
     }
   },
   "duration": {
@@ -471,6 +514,10 @@
     }
   },
   "z": {
+    "raised": {
+      "$value": 1,
+      "$description": "Controls inside a card stacked above the card's stretched link."
+    },
     "$type": "number",
     "sticky": {
       "$value": 10
@@ -545,6 +592,20 @@
         "unit": "rem"
       },
       "$description": "12px gap around the floating chat pane."
+    },
+    "list-width": {
+      "$value": {
+        "value": 30,
+        "unit": "rem"
+      },
+      "$description": "480px list column when the right column is a detail pane (data-hk-right=\"detail\"). Users can resize it."
+    },
+    "detail-min": {
+      "$value": {
+        "value": 22.5,
+        "unit": "rem"
+      },
+      "$description": "360px minimum width of the detail pane."
     }
   }
 }
