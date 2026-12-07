@@ -1,4 +1,4 @@
-/*! hkaiservice v0.4.0 | MIT */
+/*! hkaiservice v0.4.1 | MIT */
 /* hkaiservice behavior. Vanilla JS, no dependencies. Load with <script src="hk.js" defer>.
    Everything is opt-in through data attributes; see docs/shell.md and docs/components/*.md. */
 (() => {
@@ -436,7 +436,7 @@
   function initDialogs() {
     // Delegated so dialogs added after load also close on backdrop click.
     document.addEventListener("click", (e) => {
-      if (e.target instanceof HTMLDialogElement && e.target.matches(".hk-dialog") && e.target.open) e.target.close("cancel");
+      if (e.target instanceof HTMLDialogElement && e.target.matches(".hk-dialog, .hk-palette") && e.target.open) e.target.close("cancel");
     });
   }
 
@@ -830,7 +830,7 @@
     });
   }
 
-  window.HK = { version: "0.4.0", accent, textSize, density, shortcuts, copy: copyText, openPalette, openDetail, closeDetail, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
+  window.HK = { version: "0.4.1", accent, textSize, density, shortcuts, copy: copyText, openPalette, openDetail, closeDetail, init, initTabs, initMenus, openDialog, announce, toast, theme, openDrawer, closeDrawer, setChatOpen, expandSheet, collapseSheet, scrollChatToEnd };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

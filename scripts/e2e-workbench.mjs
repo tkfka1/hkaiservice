@@ -61,6 +61,8 @@ const vis = (p, s) => p.locator(s).first().isVisible();
   await p.keyboard.type("데이터"); await p.waitForTimeout(100);
   ok((await p.locator('.hk-palette [role="option"]:not([hidden])').count()) === 1, "palette filters as you type");
   await p.keyboard.press("Enter"); await p.waitForTimeout(200);
+  await p.keyboard.press("Control+k"); await p.waitForTimeout(200); await p.mouse.click(20, 880); await p.waitForTimeout(150);
+  ok(!(await p.locator(".hk-palette").evaluate((d) => d.open)), "clicking the backdrop closes the palette");
   ok(!(await p.locator(".hk-palette").evaluate((d) => d.open)) && (await p.textContent("#detail-title")) === "데이터 마이그레이션", "Enter opens the picked item and closes the palette");
   await p.click("h1"); await p.keyboard.press("/"); ok(await p.evaluate(() => document.activeElement.id === "wb-search"), "/ focuses the search");
   await p.keyboard.press("Escape"); await p.click("h1"); await p.keyboard.press("?"); await p.waitForTimeout(200);

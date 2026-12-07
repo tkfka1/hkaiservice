@@ -28,8 +28,8 @@ npx degit tkfka1/hkaiservice/template my-service
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.0/dist/hkaiservice.css">
-<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.0/dist/hk.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.1/dist/hkaiservice.css">
+<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.1/dist/hk.js" defer></script>
 ```
 
 그다음 [`template/index.html`](template/index.html)의 셸 구조를 그대로 쓰고 `.hk-content` 안만 바꿉니다.
@@ -37,7 +37,7 @@ npx degit tkfka1/hkaiservice/template my-service
 npm 프로젝트에서는 GitHub에서 바로 설치합니다.
 
 ```sh
-npm install github:tkfka1/hkaiservice#v0.4.0
+npm install github:tkfka1/hkaiservice#v0.4.1
 ```
 
 ```js

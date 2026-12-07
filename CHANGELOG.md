@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-08)
+
+- Clicking the backdrop closes the command palette, like other dialogs.
+
 ## 0.4.0 (2026-12-08)
 
 Patterns for dense tools, learned from a production agent dashboard built on hkaiservice.
