@@ -436,6 +436,7 @@ Each component has a doc with when to use, markup, states, accessibility and inc
 - **Object cards and boards** → `@docs/components/object-card.md`: `.hk-card--object` (`data-status` bar, `.hk-card__open`, `__top`, `__quote`, `__tags`), `.hk-tag`, `.hk-board`, `.hk-dot`, `.hk-badge[data-status]`, `.hk-chip__count`, `.hk-reveal`.
 - **Command palette and shortcuts** → `@docs/components/palette.md`: `.hk-palette[data-hk-palette]`, `HK.shortcuts`, `.hk-kbd-hint`.
 - **Toolbar and setting rows** → `@docs/components/form.md`: `.hk-toolbar`, `.hk-settings`, `.hk-setting`.
+- **Layout utilities** → `@docs/components/layout.md`: `.hk-stack`, `.hk-cluster`, `.hk-grid`, `.hk-gap-*`, `.hk-spacer`, `.hk-actions`, `.hk-section`, text helpers, `.hk-visually-hidden`.
 - **Tabs** → `@docs/components/tabs.md`: `[data-hk-tabs]`, `.hk-tabs__*`.
 - **Chat** → `@docs/components/chat.md`: `.hk-msg`, `.hk-typing`, `.hk-steps`, `.hk-approval`, `.hk-queue`, `.hk-msg--queued`, `.hk-composer__status`, `data-hk-copy`, `.hk-prose`, `.hk-code`, `.hk-tool`, `.hk-cite`, `.hk-sources`, `.hk-chip`, `.hk-composer`.
 

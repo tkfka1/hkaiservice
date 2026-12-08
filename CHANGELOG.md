@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4 (2026-12-09)
+
+- `docs/components/layout.md` documents the layout and text utilities and the last undocumented classes (`.hk-btn--block`, `.hk-card__footer`, `.hk-section__header`).
+- `npm test` now fails if a CSS class has no documentation (`scripts/check-docs.mjs`).
+
 ## 0.4.3 (2026-12-08)
 
 Internal cleanup; the CSS output renders identically (computed styles compared on 24 views) and the public API is unchanged.

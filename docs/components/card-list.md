@@ -212,3 +212,7 @@ Each row with actions gets one icon button and its own menu. Give both a row-spe
 After adding rows with JavaScript, call `HK.initMenus(listElement)`.
 
 List or table: use a list when each row is one object read as a sentence (people, documents, conversations) with up to two lines of metadata. Use a table when users compare three or more values across rows.
+
+## Panel parts
+
+`.hk-panel__header` (title left, one action right), `.hk-panel__title`, `.hk-panel__desc` (one muted line under the title), `.hk-panel--flush` (no side padding, for lists that run edge to edge).

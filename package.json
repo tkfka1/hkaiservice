@@ -1,6 +1,6 @@
 {
   "name": "hkaiservice",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Korean-first base design system for AI services, written for AI coding agents. App shell: sidebar | main | chat.",
   "license": "MIT",
   "author": "tkfka1",
@@ -58,9 +58,10 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "lint:css": "stylelint \"src/css/**/*.css\"",
     "lint:design": "design.md lint DESIGN.md",
-    "test": "npm run check:generated && npm run check:contrast && npm run lint:css && npm run lint:design",
+    "test": "npm run check:generated && npm run check:contrast && npm run check:docs && npm run lint:css && npm run lint:design",
     "serve": "npx --yes http-server -p 4173 -c-1 .",
-    "test:e2e": "node scripts/e2e/run.mjs"
+    "test:e2e": "node scripts/e2e/run.mjs",
+    "check:docs": "node scripts/check-docs.mjs"
   },
   "devDependencies": {
     "@google/design.md": "^0.4.0",

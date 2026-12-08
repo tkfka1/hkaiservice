@@ -135,3 +135,9 @@ Spinner with no text:
 - The empty state replaces the content of its section. Inside a panel, keep the panel title above it. On a page with no panel around it, use `.hk-empty.hk-panel`.
 - Its title is one heading level below the enclosing heading (`<h2>` under the page `<h1>`, `<h3>` inside a panel with an `<h2>` title). When the empty state is the whole section (`.hk-empty.hk-panel`), the title is the section's `<h2>`.
 - Its action is a default `.hk-btn`, not primary, even when it repeats the page header's primary action.
+
+## Class reference
+
+- Banner variants: `.hk-banner--info`, `.hk-banner--success`, `.hk-banner--warning`, `.hk-banner--danger`.
+- Toasts are created by `HK.toast()`: each is a `.hk-toast` inside one `.hk-toast-region` (a polite live region). Don't write this markup yourself.
+
