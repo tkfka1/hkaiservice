@@ -59,6 +59,8 @@
     pointer-events: none;
   }
 
+  /* Fieldsets anchor visually hidden legends and inputs so they never stretch the page. */
+  :is(.hk-fieldset, .hk-swatches, .hk-segmented) { position: relative; }
   .hk-fieldset { display: flex; flex-direction: column; gap: var(--hk-space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
   .hk-fieldset > legend { padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
 
@@ -204,6 +206,7 @@
   .hk-segmented { display: inline-flex; gap: 0.125rem; margin: 0; padding: 0.25rem; border: 0; border-radius: var(--hk-radius-md); background: var(--hk-color-bg-control); }
   .hk-segmented > legend { float: inline-start; inline-size: 100%; padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
   .hk-segmented label {
+    position: relative;
     display: inline-grid;
     place-items: center;
     min-block-size: var(--hk-size-control-sm);
@@ -213,7 +216,8 @@
     font: var(--hk-text-label);
     cursor: pointer;
   }
-  .hk-segmented input { position: absolute; opacity: 0; pointer-events: none; }
+  /* Keep the hidden radio inside its label; positioned against the page it stretched the document. */
+  .hk-segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; }
   .hk-segmented label:has(input:checked) { background: var(--hk-color-bg-raised); color: var(--hk-color-fg-default); font-weight: var(--hk-font-weight-bold); box-shadow: 0 1px 3px var(--hk-color-shadow); }
   .hk-segmented label:has(input:focus-visible) { outline: 2px solid var(--hk-color-border-focus); outline-offset: 2px; }
 

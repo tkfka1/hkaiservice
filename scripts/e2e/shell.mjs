@@ -166,6 +166,7 @@ export default async function shell(t) {
     for (const [name, vp, touch] of [["wide", { width: 1440, height: 900 }, false], ["compact", { width: 390, height: 844 }, true]]) {
       const { p, ctx, errors } = await page(path, vp, { touch });
       check(await noHScroll(p), `${path} ${name}: no horizontal scroll`);
+    check(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `${path} ${name}: page is one screen tall`);
       check(errors.length === 0, `${path} ${name}: no console errors ${errors.join(" | ")}`);
       await p.screenshot({ path: `${SHOTS}/${path.split("/").pop().replace(".html", "")}-${name}.png`, fullPage: false });
       await ctx.close();

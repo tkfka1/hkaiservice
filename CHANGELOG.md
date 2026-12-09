@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 (2026-12-09)
+
+- Fix: on phones the page could be taller than the screen (settings: 1128px on a 568px iPhone SE), so iOS Safari scrolled the whole page and the shell no longer matched the screen height. Hidden radios in `.hk-segmented` and visually hidden legends were positioned against the page; fieldsets now anchor them. With the shell, `html`/`body` no longer scroll at all.
+- When the iOS keyboard opens, the shell follows Safari's pan of the visible area (`visualViewport` scroll), so the header and composer both stay on screen.
+- Tests: every page must be exactly one screen tall on iPhone SE, 15, 15 Pro Max and landscape (WebKit) and in Chromium.
+
 ## 0.5.0 (2026-12-09)
 
 Calmer colors and iPhone fixes.

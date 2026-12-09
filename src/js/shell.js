@@ -276,8 +276,16 @@ function updateViewport() {
   viewportFrame = requestAnimationFrame(() => {
     const vv = window.visualViewport;
     const keyboard = mode() === "compact" && window.innerHeight - vv.height > 80;
-    if (keyboard) state.shell.style.setProperty("--hk-viewport-height", `${Math.round(vv.height)}px`);
-    else state.shell.style.removeProperty("--hk-viewport-height");
+    const style = state.shell.style;
+    if (keyboard) {
+      // iOS Safari keeps the layout viewport and pans the visible area up; size the shell to the
+      // visible area and move it with the pan so the header and the composer both stay on screen.
+      style.setProperty("--hk-viewport-height", `${Math.round(vv.height)}px`);
+      style.transform = vv.offsetTop ? `translateY(${Math.round(vv.offsetTop)}px)` : "";
+    } else {
+      style.removeProperty("--hk-viewport-height");
+      style.transform = "";
+    }
   });
 }
 
@@ -317,6 +325,7 @@ export function initShell() {
     mq(WIDE).addEventListener("change", onModeChange);
     mq(COMPACT).addEventListener("change", onModeChange);
     window.visualViewport?.addEventListener("resize", updateViewport);
+    window.visualViewport?.addEventListener("scroll", updateViewport);
   }
   syncButtons();
 }

@@ -44,5 +44,15 @@ export default async function ios(t) {
     ok(!errs.length, `${page}: no errors ${errs.join("|")}`);
     await c.close();
   }
+  // The page is exactly one screen tall on every iPhone size and orientation (panes scroll, the page never does).
+  for (const d of ["iPhone SE", "iPhone 15", "iPhone 15 Pro Max", "iPhone 15 landscape"]) {
+    for (const page of ["index.html", "examples/settings.html", "examples/components.html", "examples/workbench.html", "examples/starter.html"]) {
+      const c = await b.newContext({ ...devices[d] }); const p = await c.newPage();
+      await p.goto(`${BASE}/${page}`); await p.waitForFunction(() => window.HK); await p.waitForTimeout(200);
+      const m = await p.evaluate(() => ({ vh: innerHeight, doc: document.documentElement.scrollHeight, bottom: Math.round(document.querySelector(".hk-shell").getBoundingClientRect().bottom) }));
+      ok(m.doc <= m.vh && m.bottom === m.vh, `${d} ${page}: fits the screen height (${m.doc}/${m.vh})`);
+      await c.close();
+    }
+  }
   await b.close();
 }

@@ -1,4 +1,4 @@
-/*! hkaiservice v0.5.0 | MIT | generated from src/js by scripts/build.mjs, do not edit */
+/*! hkaiservice v0.5.1 | MIT | generated from src/js by scripts/build.mjs, do not edit */
 (() => {
   // src/js/state.js
   var state = {
@@ -500,8 +500,14 @@
     viewportFrame = requestAnimationFrame(() => {
       const vv = window.visualViewport;
       const keyboard = mode() === "compact" && window.innerHeight - vv.height > 80;
-      if (keyboard) state.shell.style.setProperty("--hk-viewport-height", `${Math.round(vv.height)}px`);
-      else state.shell.style.removeProperty("--hk-viewport-height");
+      const style = state.shell.style;
+      if (keyboard) {
+        style.setProperty("--hk-viewport-height", `${Math.round(vv.height)}px`);
+        style.transform = vv.offsetTop ? `translateY(${Math.round(vv.offsetTop)}px)` : "";
+      } else {
+        style.removeProperty("--hk-viewport-height");
+        style.transform = "";
+      }
     });
   }
   function initShell() {
@@ -541,6 +547,7 @@
       mq(WIDE).addEventListener("change", onModeChange);
       mq(COMPACT).addEventListener("change", onModeChange);
       window.visualViewport?.addEventListener("resize", updateViewport);
+      window.visualViewport?.addEventListener("scroll", updateViewport);
     }
     syncButtons();
   }
@@ -1020,7 +1027,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   window.HK = {
-    version: "0.5.0",
+    version: "0.5.1",
     // replaced by the build
     init,
     // preferences

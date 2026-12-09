@@ -1,6 +1,12 @@
 /* hkaiservice: phone and iOS Safari behaviour. Verified in WebKit with the iPhone 15 Pro profile.
    Loaded after the components so these rules win at equal specificity. */
 @layer hk.components {
+  /* With the app shell the page itself never scrolls: it is exactly one screen tall and the panes scroll.
+     Without this, anything that pokes out (an absolutely positioned control, a focus ring) makes iOS
+     Safari scroll the whole page and the shell no longer matches the screen height. */
+  html:has(> body > [data-hk-shell]),
+  html:has(> body > [data-hk-shell]) > body { block-size: 100%; overflow: hidden; }
+
   html {
     /* No grey flash on every tap; :active styles give the feedback instead. */
     -webkit-tap-highlight-color: transparent;
