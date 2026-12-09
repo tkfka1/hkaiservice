@@ -2,7 +2,7 @@
 
 > Korean-first base design system for AI services, written for AI coding agents. One app shell: sidebar | main | chat (mobile: hamburger drawer, main, chat docked at the bottom). Plain CSS with `--hk-*` tokens and a dependency-free `hk.js`. Not a React component library, not for marketing landing pages.
 
-Install: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`, `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.1/dist/hkaiservice.css">` and `<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.1/dist/hk.js" defer></script>`, then copy `template/index.html`, or run `npx degit tkfka1/hkaiservice/template my-service` (dense tools: `template-workbench`).
+Install: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`, `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.2/dist/hkaiservice.css">` and `<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.2/dist/hk.js" defer></script>`, then copy `template/index.html`, or run `npx degit tkfka1/hkaiservice/template my-service` (dense tools: `template-workbench`).
 
 ## Core
 

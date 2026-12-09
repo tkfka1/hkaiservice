@@ -18,7 +18,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body { margin: 0; min-block-size: 100dvh; font: var(--hk-text-body); }
+  body { margin: 0; min-block-size: var(--hk-viewport-full, 100dvh); font: var(--hk-text-body); }
 
   h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: var(--hk-font-weight-bold); text-wrap: balance; }
   h1 { font: var(--hk-text-title); }

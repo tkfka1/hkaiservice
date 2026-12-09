@@ -7,6 +7,19 @@
   html:has(> body > [data-hk-shell]),
   html:has(> body > [data-hk-shell]) > body { block-size: 100%; overflow: hidden; }
 
+  /* The full screen height, which the shell fills. iOS 26 reports 100dvh, 100svh and 100% short by the
+     status bar's height in a home-screen app (display-mode: standalone), so the shell ended above the
+     home indicator with an empty band under the composer. There 100lvh is the whole screen: a
+     home-screen app has no toolbar to collapse, and hk.js sizes the shell for the keyboard. */
+  :root { --hk-viewport-full: 100dvh; }
+  @media (display-mode: standalone) {
+    @supports (-webkit-touch-callout: none) {
+      :root { --hk-viewport-full: 100lvh; }
+      html:has(> body > [data-hk-shell]),
+      html:has(> body > [data-hk-shell]) > body { block-size: var(--hk-viewport-full); }
+    }
+  }
+
   html {
     /* No grey flash on every tap; :active styles give the feedback instead. */
     -webkit-tap-highlight-color: transparent;

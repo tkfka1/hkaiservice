@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2 (2026-12-09)
+
+iPhone home-screen apps fill the screen, and the keyboard is noticed there.
+
+- Fix: iOS 26 reports `100dvh`, `100svh` and `100%` short by the status bar's height in a home-screen app (`display-mode: standalone`), so the shell ended above the home indicator with an empty band under the composer. The shell now fills `--hk-viewport-full`: `100dvh`, or `100lvh` in an iOS home-screen app, where it is the whole screen (there is no toolbar to collapse). Apps that size their own full-height containers can use `var(--hk-viewport-height, var(--hk-viewport-full))`.
+- Fix: `hk.js` measures the keyboard against that full height instead of `innerHeight`, which shrinks with the keyboard in a home-screen app; the composer stayed under the keyboard there.
+- Tests: the shell is `--hk-viewport-full` tall, and the keyboard is noticed when `innerHeight` shrinks with it (Chromium).
+
 ## 0.5.1 (2026-12-09)
 
 - Fix: on phones the page could be taller than the screen (settings: 1128px on a 568px iPhone SE), so iOS Safari scrolled the whole page and the shell no longer matched the screen height. Hidden radios in `.hk-segmented` and visually hidden legends were positioned against the page; fieldsets now anchor them. With the shell, `html`/`body` no longer scroll at all.

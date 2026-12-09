@@ -1,4 +1,4 @@
-/*! hkaiservice v0.5.1 | MIT | generated from src/js by scripts/build.mjs, do not edit */
+/*! hkaiservice v0.5.2 | MIT | generated from src/js by scripts/build.mjs, do not edit */
 (() => {
   // src/js/state.js
   var state = {
@@ -494,12 +494,22 @@
     updateViewport();
   }
   var viewportFrame = 0;
+  var fullProbe = null;
+  function fullHeight() {
+    if (!fullProbe || !fullProbe.isConnected) {
+      fullProbe = document.createElement("div");
+      fullProbe.setAttribute("aria-hidden", "true");
+      fullProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:var(--hk-viewport-full,100dvh);visibility:hidden;pointer-events:none";
+      document.body.append(fullProbe);
+    }
+    return Math.max(window.innerHeight, fullProbe.offsetHeight);
+  }
   function updateViewport() {
     if (!state.shell || !window.visualViewport) return;
     cancelAnimationFrame(viewportFrame);
     viewportFrame = requestAnimationFrame(() => {
       const vv = window.visualViewport;
-      const keyboard = mode() === "compact" && window.innerHeight - vv.height > 80;
+      const keyboard = mode() === "compact" && fullHeight() - vv.height > 80;
       const style = state.shell.style;
       if (keyboard) {
         style.setProperty("--hk-viewport-height", `${Math.round(vv.height)}px`);
@@ -1027,7 +1037,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   window.HK = {
-    version: "0.5.1",
+    version: "0.5.2",
     // replaced by the build
     init,
     // preferences

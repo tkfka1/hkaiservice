@@ -161,6 +161,34 @@ export default async function shell(t) {
     await ctx.close();
   }
 
+  // ---------- Compact: full screen height and the keyboard in an iOS home-screen app ----------
+  {
+    const { p, ctx, errors } = await page("index.html", { width: 393, height: 852 }, { touch: true });
+    // The shell fills --hk-viewport-full (100lvh in an iOS home-screen app; here a stand-in value).
+    await p.evaluate(() => document.documentElement.style.setProperty("--hk-viewport-full", "800px"));
+    check(Math.round((await box(p, ".hk-shell")).height) === 800, "compact: the shell is --hk-viewport-full tall");
+    // iOS home-screen app with the keyboard open: innerHeight shrinks with the visible area, the full
+    // height does not. hk.js must still notice the keyboard and size the shell to the visible area.
+    await p.evaluate(() => {
+      document.documentElement.style.setProperty("--hk-viewport-full", "852px");
+      Object.defineProperty(window, "innerHeight", { configurable: true, get: () => 512 });
+      Object.defineProperty(window.visualViewport, "height", { configurable: true, get: () => 512 });
+      window.visualViewport.dispatchEvent(new Event("resize"));
+    });
+    await p.waitForTimeout(100);
+    const kb = await p.evaluate(() => ({ h: Math.round(document.querySelector(".hk-shell").getBoundingClientRect().height), v: document.querySelector(".hk-shell").style.getPropertyValue("--hk-viewport-height") }));
+    check(kb.h === 512 && kb.v === "512px", `compact: keyboard noticed against the full height in a home-screen app (shell ${kb.h}px, ${kb.v || "no --hk-viewport-height"})`);
+    await p.evaluate(() => {
+      Object.defineProperty(window, "innerHeight", { configurable: true, get: () => 852 });
+      Object.defineProperty(window.visualViewport, "height", { configurable: true, get: () => 852 });
+      window.visualViewport.dispatchEvent(new Event("resize"));
+    });
+    await p.waitForTimeout(100);
+    check(Math.round((await box(p, ".hk-shell")).height) === 852, "compact: the shell is full height again when the keyboard closes");
+    check(errors.length === 0, `compact keyboard: no console errors ${errors.join(" | ")}`);
+    await ctx.close();
+  }
+
   // ---------- Other pages render without errors and without horizontal scroll ----------
   for (const path of ["examples/components.html", "examples/settings.html", "examples/starter.html", "examples/workbench.html"]) {
     for (const [name, vp, touch] of [["wide", { width: 1440, height: 900 }, false], ["compact", { width: 390, height: 844 }, true]]) {
