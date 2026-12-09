@@ -271,7 +271,7 @@ function onModeChange() {
 // Keyboard-aware height on phones when interactive-widget=resizes-content is unsupported (iOS Safari).
 let viewportFrame = 0;
 let fullProbe = null;
-/** The height the shell fills without a keyboard (--hk-viewport-full: 100lvh in an iOS home-screen app). */
+/** The height the shell fills without a keyboard (--hk-viewport-full). */
 function fullHeight() {
   if (!fullProbe || !fullProbe.isConnected) {
     fullProbe = document.createElement("div");
@@ -286,8 +286,8 @@ function updateViewport() {
   cancelAnimationFrame(viewportFrame);
   viewportFrame = requestAnimationFrame(() => {
     const vv = window.visualViewport;
-    // Measured against the full height, not innerHeight: in an iOS home-screen app the shell is sized
-    // with 100lvh, which does not shrink for the keyboard, while innerHeight may.
+    // Measured against the full height as well as innerHeight: in an iOS home-screen app the shell is
+    // sized with --hk-viewport-full, which does not shrink for the keyboard, while innerHeight may.
     const keyboard = mode() === "compact" && fullHeight() - vv.height > 80;
     const style = state.shell.style;
     if (keyboard) {

@@ -98,7 +98,7 @@ Compact chat:
 - Expanding: tap the chat header or the chevron, drag the header up, focus the composer, send a message, or call `HK.expandSheet()`. The expanded sheet covers everything below the main header.
 - The expanded sheet is modal: `.hk-chat` gets `role="dialog"` and `aria-modal="true"`, `.hk-main` becomes `inert`, and a scrim covers the page header.
 - Collapsing: tap the header or the chevron again, drag the header down, tap the scrim above the sheet, or press Esc inside the chat.
-- The shell is `--hk-viewport-full` tall: `100dvh`, or `100lvh` in an iOS home-screen app, where iOS 26 reports `100dvh`, `100svh` and `100%` short by the status bar. An app that sizes its own full-height containers should use `var(--hk-viewport-height, var(--hk-viewport-full))` too.
+- The shell is `--hk-viewport-full` tall: `100dvh`, or in an iOS home-screen app `100dvh` plus the top safe-area inset (the status bar's height when the page runs under it with `black-translucent`, 0 with `default`). An app that sizes its own full-height containers should use `var(--hk-viewport-height, var(--hk-viewport-full))` too.
 - When the on-screen keyboard opens and the browser does not resize the layout (iOS Safari), `hk.js` sets `--hk-viewport-height` from `visualViewport` so the composer stays above the keyboard. The keyboard is measured against `--hk-viewport-full`, so it is also noticed in a home-screen app.
 - Bottom padding respects `env(safe-area-inset-bottom)`.
 

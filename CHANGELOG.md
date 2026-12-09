@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 (2026-12-09)
+
+- Fix (regression in 0.5.2): in an iOS home-screen app with `apple-mobile-web-app-status-bar-style` `default` (every template here) the shell was `100lvh` tall, 68px taller than the screen it gets, so the composer sat below the bottom edge. Measured on an iPhone: `100dvh` = `innerHeight` = 844px, `100lvh` = 912px (the whole screen, status bar included). `--hk-viewport-full` is now `100dvh` plus the top safe-area inset there: unchanged with `default` (inset 0), and the whole screen with `black-translucent`, where `100dvh` leaves out the status bar and the inset is its height.
+
 ## 0.5.2 (2026-12-09)
 
 iPhone home-screen apps fill the screen, and the keyboard is noticed there.

@@ -1,4 +1,4 @@
-/*! hkaiservice v0.5.2 | MIT | generated from src/js by scripts/build.mjs, do not edit */
+/*! hkaiservice v0.5.3 | MIT | generated from src/js by scripts/build.mjs, do not edit */
 (() => {
   // src/js/state.js
   var state = {
@@ -1037,7 +1037,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   window.HK = {
-    version: "0.5.2",
+    version: "0.5.3",
     // replaced by the build
     init,
     // preferences
