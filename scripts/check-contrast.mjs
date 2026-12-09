@@ -1,5 +1,5 @@
 // WCAG 2.2 contrast gate for semantic color pairs, both themes. Exit 1 on failure.
-import { loadThemes, accentNames, resolve, contrast, inGamut } from "./lib/tokens.mjs";
+import { loadThemes, accentNames, resolve, contrast, inGamut, DEFAULT_ACCENT } from "./lib/tokens.mjs";
 
 // [foreground, background, minimum ratio, note]
 const PAIRS = [
@@ -46,7 +46,7 @@ for (const accent of accentNames()) {
 for (const [mode, tokens] of Object.entries(loadThemes(accent))) {
   const name = `${accent}/${mode}`;
   for (const [path, t] of tokens) {
-    if (accent !== "blue" && !path.startsWith(`accent.${accent}`)) continue;
+    if (accent !== DEFAULT_ACCENT && !path.startsWith(`accent.${accent}`)) continue;
     if (t.type === "color" && !inGamut(resolve(tokens, t.value))) {
       console.error(`✗ ${name}: ${path} is outside sRGB gamut`);
       failed++;
@@ -54,7 +54,7 @@ for (const [mode, tokens] of Object.entries(loadThemes(accent))) {
   }
   for (const [fg, bg, min, only] of PAIRS) {
     if (only && only !== mode) continue;
-    if (accent !== "blue" && !ACCENT_ONLY(fg, bg)) continue; // non-accent pairs are identical across themes
+    if (accent !== DEFAULT_ACCENT && !ACCENT_ONLY(fg, bg)) continue; // non-accent pairs are identical across themes
     const r = contrast(resolve(tokens, tokens.get(fg).value), resolve(tokens, tokens.get(bg).value));
     // Truncate, never round up: 4.49 must fail a 4.5 gate.
     const shown = Math.floor(r * 100) / 100;

@@ -1,662 +1,586 @@
 {
-  "$description": "Accent color themes. Select with <html data-accent=\"NAME\">. blue is the default. Each theme maps the same roles for light and dark mode.",
+  "$description": "Accent themes. Select with <html data-accent=\"NAME\">; classic is the default. Old names still work: blue→classic, teal and green→sage, orange→mocha, pink→magenta.",
   "accent": {
-    "blue": {
+    "classic": {
       "light": {
-        "bg": {
-          "$value": "{palette.blue.500}"
-        },
-        "bg-hover": {
-          "$value": "{palette.blue.600}"
-        },
-        "bg-active": {
-          "$value": "{palette.blue.700}"
-        },
-        "fg": {
-          "$value": "{palette.blue.700}"
-        },
-        "subtle": {
-          "$value": "{palette.blue.50}"
-        },
-        "subtle-fg": {
-          "$value": "{palette.blue.700}"
-        },
-        "focus": {
-          "$value": "{palette.blue.500}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      },
-      "dark": {
-        "bg": {
-          "$value": "{palette.blue.500}"
-        },
-        "bg-hover": {
-          "$value": "{palette.blue.600}"
-        },
-        "bg-active": {
-          "$value": "{palette.blue.700}"
-        },
-        "fg": {
-          "$value": "{palette.blue.400}"
-        },
-        "subtle": {
-          "$value": "{palette.blue.900}"
-        },
-        "subtle-fg": {
-          "$value": "{palette.blue.300}"
-        },
-        "focus": {
-          "$value": "{palette.blue.400}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      },
-      "$description": "Default. Bright Toss-like blue. General services."
-    },
-    "teal": {
-      "$description": "Calm blue-green. Productivity, B2B.",
-      "ramp": {
         "$type": "color",
-        "50": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.965,
-              0.022,
-              195
-            ],
-            "hex": "#E3F8F8"
-          }
+        "bg": {
+          "$value": "{palette.classic.base}"
         },
-        "300": {
+        "bg-hover": {
           "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.82,
-              0.072,
-              195
-            ],
-            "hex": "#8BD3D2"
-          }
-        },
-        "400": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.74,
-              0.102,
-              195
-            ],
-            "hex": "#4DBFBF"
-          }
-        },
-        "500": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.545,
-              0.092,
-              195
-            ],
-            "hex": "#058081"
-          }
-        },
-        "600": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.51,
-              0.086,
-              195
-            ],
-            "hex": "#057575"
-          }
-        },
-        "700": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.455,
-              0.078,
-              195
-            ],
-            "hex": "#006464"
-          }
-        },
-        "900": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.33,
-              0.05,
-              195
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.neutral.1000}",
+              0.14
             ]
           }
-        }
-      },
-      "light": {
-        "bg": {
-          "$value": "{accent.teal.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.teal.ramp.600}"
         },
         "bg-active": {
-          "$value": "{accent.teal.ramp.700}"
-        },
-        "fg": {
-          "$value": "{accent.teal.ramp.700}"
-        },
-        "subtle": {
-          "$value": "{accent.teal.ramp.50}"
-        },
-        "subtle-fg": {
-          "$value": "{accent.teal.ramp.700}"
-        },
-        "focus": {
-          "$value": "{accent.teal.ramp.500}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      },
-      "dark": {
-        "bg": {
-          "$value": "{accent.teal.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.teal.ramp.600}"
-        },
-        "bg-active": {
-          "$value": "{accent.teal.ramp.700}"
-        },
-        "fg": {
-          "$value": "{accent.teal.ramp.400}"
-        },
-        "subtle": {
-          "$value": "{accent.teal.ramp.900}"
-        },
-        "subtle-fg": {
-          "$value": "{accent.teal.ramp.300}"
-        },
-        "focus": {
-          "$value": "{accent.teal.ramp.400}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      }
-    },
-    "green": {
-      "$description": "Trust and growth. Finance, health.",
-      "ramp": {
-        "$type": "color",
-        "50": {
           "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.965,
-              0.022,
-              150
-            ],
-            "hex": "#EAF8EC"
-          }
-        },
-        "300": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.82,
-              0.096,
-              150
-            ],
-            "hex": "#97D6A3"
-          }
-        },
-        "400": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.74,
-              0.136,
-              150
-            ],
-            "hex": "#65C37C"
-          }
-        },
-        "500": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.54,
-              0.148,
-              150
-            ],
-            "hex": "#02853C"
-          }
-        },
-        "600": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.505,
-              0.138,
-              150
-            ],
-            "hex": "#037936"
-          }
-        },
-        "700": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.45,
-              0.124,
-              150
-            ],
-            "hex": "#00672D"
-          }
-        },
-        "900": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.33,
-              0.065,
-              150
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.neutral.1000}",
+              0.26
             ]
           }
-        }
-      },
-      "light": {
-        "bg": {
-          "$value": "{accent.green.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.green.ramp.600}"
-        },
-        "bg-active": {
-          "$value": "{accent.green.ramp.700}"
         },
         "fg": {
-          "$value": "{accent.green.ramp.700}"
+          "$value": "{palette.classic.base}"
         },
         "subtle": {
-          "$value": "{accent.green.ramp.50}"
-        },
-        "subtle-fg": {
-          "$value": "{accent.green.ramp.700}"
-        },
-        "focus": {
-          "$value": "{accent.green.ramp.500}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      },
-      "dark": {
-        "bg": {
-          "$value": "{accent.green.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.green.ramp.600}"
-        },
-        "bg-active": {
-          "$value": "{accent.green.ramp.700}"
-        },
-        "fg": {
-          "$value": "{accent.green.ramp.400}"
-        },
-        "subtle": {
-          "$value": "{accent.green.ramp.900}"
-        },
-        "subtle-fg": {
-          "$value": "{accent.green.ramp.300}"
-        },
-        "focus": {
-          "$value": "{accent.green.ramp.400}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      }
-    },
-    "orange": {
-      "$description": "Energetic. Commerce, food, events.",
-      "ramp": {
-        "$type": "color",
-        "50": {
           "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.965,
-              0.018,
-              48
-            ],
-            "hex": "#FEF0E9"
-          }
-        },
-        "300": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.82,
-              0.11,
-              48
-            ],
-            "hex": "#FFAE85"
-          }
-        },
-        "400": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.74,
-              0.1615,
-              48
-            ],
-            "hex": "#FB8745"
-          }
-        },
-        "500": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.57,
-              0.154,
-              48
-            ],
-            "hex": "#BD5403"
-          }
-        },
-        "600": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.535,
-              0.146,
-              48
-            ],
-            "hex": "#AE4C00"
-          }
-        },
-        "700": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.48,
-              0.1305,
-              48
-            ],
-            "hex": "#964100"
-          }
-        },
-        "900": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.33,
-              0.065,
-              48
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.neutral.0}",
+              0.9
             ]
           }
-        }
-      },
-      "light": {
-        "bg": {
-          "$value": "{accent.orange.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.orange.ramp.600}"
-        },
-        "bg-active": {
-          "$value": "{accent.orange.ramp.700}"
-        },
-        "fg": {
-          "$value": "{accent.orange.ramp.700}"
-        },
-        "subtle": {
-          "$value": "{accent.orange.ramp.50}"
         },
         "subtle-fg": {
-          "$value": "{accent.orange.ramp.700}"
-        },
-        "focus": {
-          "$value": "{accent.orange.ramp.500}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      },
-      "dark": {
-        "bg": {
-          "$value": "{accent.orange.ramp.500}"
-        },
-        "bg-hover": {
-          "$value": "{accent.orange.ramp.600}"
-        },
-        "bg-active": {
-          "$value": "{accent.orange.ramp.700}"
-        },
-        "fg": {
-          "$value": "{accent.orange.ramp.400}"
-        },
-        "subtle": {
-          "$value": "{accent.orange.ramp.900}"
-        },
-        "subtle-fg": {
-          "$value": "{accent.orange.ramp.300}"
-        },
-        "focus": {
-          "$value": "{accent.orange.ramp.400}"
-        },
-        "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
-      }
-    },
-    "pink": {
-      "$description": "Soft and friendly. Consumer, lifestyle.",
-      "ramp": {
-        "$type": "color",
-        "50": {
           "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.965,
-              0.018,
-              355
-            ],
-            "hex": "#FEEFF4"
-          }
-        },
-        "300": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.82,
-              0.114,
-              355
-            ],
-            "hex": "#FFA5C8"
-          }
-        },
-        "400": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.74,
-              0.1615,
-              355
-            ],
-            "hex": "#F77BB0"
-          }
-        },
-        "500": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.58,
-              0.19,
-              355
-            ],
-            "hex": "#CA3A80"
-          }
-        },
-        "600": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.545,
-              0.19,
-              355
-            ],
-            "hex": "#BD2D76"
-          }
-        },
-        "700": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.49,
-              0.1805,
-              355
-            ],
-            "hex": "#A71E65"
-          }
-        },
-        "900": {
-          "$value": {
-            "colorSpace": "oklch",
-            "components": [
-              0.33,
-              0.065,
-              355
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.neutral.1000}",
+              0.18
             ]
           }
+        },
+        "focus": {
+          "$value": "{palette.classic.base}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
         }
       },
-      "light": {
+      "dark": {
+        "$type": "color",
         "bg": {
-          "$value": "{accent.pink.ramp.500}"
+          "$value": {
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.classic.light}",
+              0.42
+            ]
+          }
         },
         "bg-hover": {
-          "$value": "{accent.pink.ramp.600}"
+          "$value": {
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.classic.light}",
+              0.3
+            ]
+          }
         },
         "bg-active": {
-          "$value": "{accent.pink.ramp.700}"
+          "$value": {
+            "mix": [
+              "{palette.classic.base}",
+              "{palette.classic.light}",
+              0.2
+            ]
+          }
         },
         "fg": {
-          "$value": "{accent.pink.ramp.700}"
+          "$value": "{palette.classic.light}"
         },
         "subtle": {
-          "$value": "{accent.pink.ramp.50}"
+          "$value": {
+            "mix": [
+              "{palette.classic.light}",
+              "{palette.neutral.900}",
+              0.8
+            ]
+          }
         },
         "subtle-fg": {
-          "$value": "{accent.pink.ramp.700}"
+          "$value": "{palette.classic.light}"
         },
         "focus": {
-          "$value": "{accent.pink.ramp.500}"
+          "$value": "{palette.classic.light}"
         },
         "on": {
-          "$value": "{palette.grey.0}"
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "$description": "Default. Classic Blue, calm and trustworthy. General services."
+    },
+    "sage": {
+      "light": {
+        "$type": "color",
+        "bg": {
+          "$value": "{palette.sage.base}"
         },
-        "$type": "color"
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.neutral.1000}",
+              0.14
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.neutral.1000}",
+              0.26
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.sage.base}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.neutral.0}",
+              0.9
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.neutral.1000}",
+              0.18
+            ]
+          }
+        },
+        "focus": {
+          "$value": "{palette.sage.base}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
       },
       "dark": {
+        "$type": "color",
         "bg": {
-          "$value": "{accent.pink.ramp.500}"
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.sage.light}",
+              0.25
+            ]
+          }
         },
         "bg-hover": {
-          "$value": "{accent.pink.ramp.600}"
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.sage.light}",
+              0.13
+            ]
+          }
         },
         "bg-active": {
-          "$value": "{accent.pink.ramp.700}"
+          "$value": {
+            "mix": [
+              "{palette.sage.base}",
+              "{palette.sage.light}",
+              0.03
+            ]
+          }
         },
         "fg": {
-          "$value": "{accent.pink.ramp.400}"
+          "$value": "{palette.sage.light}"
         },
         "subtle": {
-          "$value": "{accent.pink.ramp.900}"
+          "$value": {
+            "mix": [
+              "{palette.sage.light}",
+              "{palette.neutral.900}",
+              0.8
+            ]
+          }
         },
         "subtle-fg": {
-          "$value": "{accent.pink.ramp.300}"
+          "$value": "{palette.sage.light}"
         },
         "focus": {
-          "$value": "{accent.pink.ramp.400}"
+          "$value": "{palette.sage.light}"
         },
         "on": {
-          "$value": "{palette.grey.0}"
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "$description": "Sage green. Calm, health, sustainability, finance."
+    },
+    "magenta": {
+      "light": {
+        "$type": "color",
+        "bg": {
+          "$value": "{palette.magenta.base}"
         },
-        "$type": "color"
-      }
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.neutral.1000}",
+              0.14
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.neutral.1000}",
+              0.26
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.magenta.base}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.neutral.0}",
+              0.9
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.neutral.1000}",
+              0.18
+            ]
+          }
+        },
+        "focus": {
+          "$value": "{palette.magenta.base}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "bg": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.magenta.light}",
+              0.32
+            ]
+          }
+        },
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.magenta.light}",
+              0.2
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.base}",
+              "{palette.magenta.light}",
+              0.1
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.magenta.light}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.magenta.light}",
+              "{palette.neutral.900}",
+              0.8
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": "{palette.magenta.light}"
+        },
+        "focus": {
+          "$value": "{palette.magenta.light}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "$description": "Viva Magenta. Warm and expressive. Consumer, media."
+    },
+    "peri": {
+      "light": {
+        "$type": "color",
+        "bg": {
+          "$value": "{palette.peri.base}"
+        },
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.neutral.1000}",
+              0.14
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.neutral.1000}",
+              0.26
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.peri.base}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.neutral.0}",
+              0.9
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.neutral.1000}",
+              0.18
+            ]
+          }
+        },
+        "focus": {
+          "$value": "{palette.peri.base}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "bg": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.peri.light}",
+              0.25
+            ]
+          }
+        },
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.peri.light}",
+              0.13
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.peri.base}",
+              "{palette.peri.light}",
+              0.03
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.peri.light}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.peri.light}",
+              "{palette.neutral.900}",
+              0.8
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": "{palette.peri.light}"
+        },
+        "focus": {
+          "$value": "{palette.peri.light}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "$description": "Very Peri. Friendly violet-blue. Creative and AI tools."
+    },
+    "mocha": {
+      "light": {
+        "$type": "color",
+        "bg": {
+          "$value": "{palette.mocha.base}"
+        },
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.neutral.1000}",
+              0.14
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.neutral.1000}",
+              0.26
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.mocha.base}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.neutral.0}",
+              0.9
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.neutral.1000}",
+              0.18
+            ]
+          }
+        },
+        "focus": {
+          "$value": "{palette.mocha.base}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "bg": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.mocha.light}",
+              0.28
+            ]
+          }
+        },
+        "bg-hover": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.mocha.light}",
+              0.16
+            ]
+          }
+        },
+        "bg-active": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.base}",
+              "{palette.mocha.light}",
+              0.06
+            ]
+          }
+        },
+        "fg": {
+          "$value": "{palette.mocha.light}"
+        },
+        "subtle": {
+          "$value": {
+            "mix": [
+              "{palette.mocha.light}",
+              "{palette.neutral.900}",
+              0.8
+            ]
+          }
+        },
+        "subtle-fg": {
+          "$value": "{palette.mocha.light}"
+        },
+        "focus": {
+          "$value": "{palette.mocha.light}"
+        },
+        "on": {
+          "$value": "{palette.neutral.0}"
+        }
+      },
+      "$description": "Mocha Mousse. Soft brown. Lifestyle, food, commerce."
     },
     "graphite": {
       "$description": "No hue, near-black accent. Developer and pro tools.",
       "light": {
+        "$type": "color",
         "bg": {
-          "$value": "{palette.grey.800}"
+          "$value": "{palette.neutral.900}"
         },
         "bg-hover": {
-          "$value": "{palette.grey.700}"
+          "$value": "{palette.neutral.800}"
         },
         "bg-active": {
-          "$value": "{palette.grey.600}"
+          "$value": "{palette.neutral.700}"
         },
         "fg": {
-          "$value": "{palette.grey.800}"
+          "$value": "{palette.neutral.900}"
         },
         "subtle": {
-          "$value": "{palette.grey.100}"
+          "$value": "{palette.neutral.100}"
         },
         "subtle-fg": {
-          "$value": "{palette.grey.800}"
+          "$value": "{palette.neutral.900}"
         },
         "focus": {
-          "$value": "{palette.grey.800}"
+          "$value": "{palette.neutral.900}"
         },
         "on": {
-          "$value": "{palette.grey.0}"
-        },
-        "$type": "color"
+          "$value": "{palette.neutral.0}"
+        }
       },
       "dark": {
+        "$type": "color",
         "bg": {
-          "$value": "{palette.dark.text}"
+          "$value": "{palette.neutral.100}"
         },
         "bg-hover": {
-          "$value": "{palette.grey.200}"
+          "$value": "{palette.neutral.200}"
         },
         "bg-active": {
-          "$value": "{palette.grey.300}"
+          "$value": "{palette.neutral.300}"
         },
         "fg": {
-          "$value": "{palette.dark.text}"
+          "$value": "{palette.neutral.100}"
         },
         "subtle": {
-          "$value": "{palette.dark.emphasis}"
+          "$value": "{palette.neutral.800}"
         },
         "subtle-fg": {
-          "$value": "{palette.dark.text}"
+          "$value": "{palette.neutral.100}"
         },
         "focus": {
-          "$value": "{palette.dark.text}"
+          "$value": "{palette.neutral.100}"
         },
         "on": {
-          "$value": "{palette.grey.800}"
-        },
-        "$type": "color"
+          "$value": "{palette.neutral.900}"
+        }
       }
     }
   }

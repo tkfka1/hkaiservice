@@ -34,8 +34,8 @@ npx degit tkfka1/hkaiservice/template-workbench my-tool
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.4/dist/hkaiservice.css">
-<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.4.4/dist/hk.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.0/dist/hkaiservice.css">
+<script src="https://cdn.jsdelivr.net/gh/tkfka1/hkaiservice@v0.5.0/dist/hk.js" defer></script>
 ```
 
 그다음 [`template/index.html`](template/index.html)의 셸 구조를 그대로 쓰고 `.hk-content` 안만 바꿉니다.
@@ -43,7 +43,7 @@ npx degit tkfka1/hkaiservice/template-workbench my-tool
 npm 프로젝트에서는 GitHub에서 바로 설치합니다.
 
 ```sh
-npm install github:tkfka1/hkaiservice#v0.4.4
+npm install github:tkfka1/hkaiservice#v0.5.0
 ```
 
 ```js
@@ -84,13 +84,13 @@ import "hkaiservice/hk.js";    // 셸 동작 (드로어, 채팅 시트, 탭, 토
 
 ### 테마
 
-색 테마 6가지(블루 기본, 틸, 그린, 오렌지, 핑크, 그래파이트)를 고를 수 있습니다. 라이트·다크 모드와 따로 동작하고, 모든 조합이 글자 대비 기준(WCAG AA)을 통과합니다.
+색 테마 6가지(클래식 블루 기본, 세이지, 비바 마젠타, 베리 페리, 모카, 그래파이트. 팬톤 올해의 색 계열을 참고한 차분한 색)를 고를 수 있습니다. 라이트·다크 모드와 따로 동작하고, 모든 조합이 글자 대비 기준(WCAG AA)을 통과합니다.
 
 ```html
-<html lang="ko" data-accent="green">
+<html lang="ko" data-accent="sage">
 ```
 
-사용자가 직접 바꾸게 하려면 `HK.accent.set("orange")`을 쓰거나 테마 선택기(`.hk-swatches`)를 넣습니다. 자세한 내용은 [`docs/theming.md`](docs/theming.md)에 있습니다.
+전체 기본 색은 30개뿐이고 연한 색은 이 색들을 섞어 만듭니다. 사용자가 직접 바꾸게 하려면 `HK.accent.set("mocha")`을 쓰거나 테마 선택기(`.hk-swatches`)를 넣습니다. 자세한 내용은 [`docs/theming.md`](docs/theming.md)에 있습니다.
 
 ### 반응형 모드
 

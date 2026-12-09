@@ -9,12 +9,12 @@ export default async function themes(t) {
   const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
   await p.goto(`${BASE}/examples/settings.html`); await p.waitForFunction(() => window.HK);
   const blue = await primary(p);
-  ok(await p.isChecked('input[data-hk-accent][value="blue"]'), "default accent radio is blue");
-  await p.click('label:has(input[data-hk-accent][value="green"])');
+  ok(await p.isChecked('input[data-hk-accent][value="classic"]'), "default accent radio is classic");
+  await p.click('label:has(input[data-hk-accent][value="sage"])');
   const green = await primary(p);
-  ok(green !== blue && (await p.evaluate(() => document.documentElement.dataset.accent)) === "green", `picking green changes primary (${blue} → ${green})`);
+  ok(green !== blue && (await p.evaluate(() => document.documentElement.dataset.accent)) === "sage", `picking green changes primary (${blue} → ${green})`);
   await p.reload(); await p.waitForFunction(() => window.HK);
-  ok((await primary(p)) === green && (await p.isChecked('input[data-hk-accent][value="green"]')), "accent persists after reload");
+  ok((await primary(p)) === green && (await p.isChecked('input[data-hk-accent][value="sage"]')), "accent persists after reload");
   await p.click('label:has(input[data-hk-mode][value="dark"])');
   ok((await p.evaluate(() => document.documentElement.dataset.theme)) === "dark", "mode picker sets dark");
   await p.click('label:has(input[data-hk-accent][value="graphite"])');
@@ -24,22 +24,24 @@ export default async function themes(t) {
   ok(gDark !== gLight, `graphite differs between dark and light (${gDark} / ${gLight})`);
   await p.click('label:has(input[data-hk-mode][value="system"])');
   ok(!(await p.evaluate(() => document.documentElement.hasAttribute("data-theme"))), "system mode removes data-theme");
-  await p.click('label:has(input[data-hk-accent][value="blue"])');
-  ok(!(await p.evaluate(() => document.documentElement.hasAttribute("data-accent"))) && (await primary(p)) === blue, "back to blue removes data-accent");
+  await p.click('label:has(input[data-hk-accent][value="classic"])');
+  ok(!(await p.evaluate(() => document.documentElement.hasAttribute("data-accent"))) && (await primary(p)) === blue, "back to classic removes data-accent");
   ok(errs.length === 0, "no errors " + errs.join("|"));
   await ctx.close();
 
   // HTML default accent is respected and HK.accent.set(null) returns to it.
   const ctx2 = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p2 = await ctx2.newPage();
   await p2.goto(`${BASE}/examples/starter.html`); await p2.waitForFunction(() => window.HK);
-  await p2.evaluate(() => { document.documentElement.dataset.accent = "orange"; });
+  await p2.evaluate(() => { document.documentElement.dataset.accent = "mocha"; });
   const orange = await primary(p2);
   ok(orange !== blue, "data-accent on <html> applies without JS call");
   await p2.evaluate(() => HK.accent.set("pink"));
-  ok((await p2.evaluate(() => HK.accent.get())) === "pink", "HK.accent.set changes theme");
+  ok((await p2.evaluate(() => HK.accent.get())) === "magenta", "old theme name pink maps to magenta");
+  await p2.evaluate(() => { HK.accent.set(null); document.documentElement.dataset.accent = "orange"; });
+  ok((await primary(p2)) === orange, "old name orange renders the same as mocha");
 
   // Every theme renders in light and dark; screenshots for review.
-  for (const n of ["blue", "teal", "green", "orange", "pink", "graphite"]) {
+  for (const n of ["classic", "sage", "magenta", "peri", "mocha", "graphite"]) {
     for (const mode of ["light", "dark"]) {
       const c = await b.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: mode });
       const q = await c.newPage();

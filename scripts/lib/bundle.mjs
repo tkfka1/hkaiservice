@@ -10,6 +10,7 @@ export const CSS_SOURCES = [
   "src/css/base.css",
   ...["button", "form", "data", "navigation", "feedback", "overlays", "chat", "interaction"].map((f) => `src/css/components/${f}.css`),
   "src/css/shell.css",
+  "src/css/mobile.css",
   "src/css/utilities.css",
 ];
 

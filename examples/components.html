@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- hk:head:start -->
+  <meta name="theme-color" content="#F2F5F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <!-- hk:head:end -->
   <title>컴포넌트 · hkaiservice</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../dist/hkaiservice.css">
@@ -102,11 +110,11 @@
           <p class="hk-panel__desc">테마 색을 바꿔 모든 컴포넌트를 확인합니다. <code>&lt;html data-accent="green"&gt;</code> 또는 <code>HK.accent.set("green")</code>.</p>
           <fieldset class="hk-swatches">
             <legend class="hk-visually-hidden">테마 색</legend>
-            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
-            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-teal)"><input type="radio" name="accent" value="teal" data-hk-accent><span>틸</span></label>
-            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
-            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-orange)"><input type="radio" name="accent" value="orange" data-hk-accent><span>오렌지</span></label>
-            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-pink)"><input type="radio" name="accent" value="pink" data-hk-accent><span>핑크</span></label>
+            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-classic)"><input type="radio" name="accent" value="classic" data-hk-accent checked><span>클래식 블루</span></label>
+            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-sage)"><input type="radio" name="accent" value="sage" data-hk-accent><span>세이지</span></label>
+            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-magenta)"><input type="radio" name="accent" value="magenta" data-hk-accent><span>비바 마젠타</span></label>
+            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-peri)"><input type="radio" name="accent" value="peri" data-hk-accent><span>베리 페리</span></label>
+            <label class="hk-swatch" style="--_swatch: var(--hk-swatch-mocha)"><input type="radio" name="accent" value="mocha" data-hk-accent><span>모카</span></label>
             <label class="hk-swatch" style="--_swatch: var(--hk-swatch-graphite)"><input type="radio" name="accent" value="graphite" data-hk-accent><span>그래파이트</span></label>
           </fieldset>
         </section>

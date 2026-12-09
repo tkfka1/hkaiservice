@@ -4,7 +4,7 @@ hkaiservice has four independent switches on `<html>`: two for color and two for
 
 | Attribute | Values | Default | Changes |
 | --- | --- | --- | --- |
-| `data-accent` | `blue`, `teal`, `green`, `orange`, `pink`, `graphite` | `blue` | The primary color: primary buttons, user chat bubble, links, focus ring, selected chips and icons |
+| `data-accent` | `classic`, `sage`, `magenta`, `peri`, `mocha`, `graphite` | `classic` | The primary color: primary buttons, user chat bubble, links, focus ring, selected chips and icons |
 | `data-theme` | `light`, `dark` (omit for system) | follows the OS | Every surface, text and status color |
 | `data-density` | `compact` (omit for comfortable) | comfortable | Type size, spacing, radii, control heights and pane widths. See [Density](#density) |
 | `--hk-text-scale` | `0.9`, `1`, `1.1` (set by `HK.textSize`) | `1` | Every font-size token. See [Text size](#text-size) |
@@ -18,7 +18,7 @@ The full color table is in `docs/tokens.md` (generated).
 Set it once in the HTML. This is the product default.
 
 ```html
-<html lang="ko" data-accent="green">
+<html lang="ko" data-accent="sage">
 ```
 
 ## Let users switch
@@ -26,9 +26,9 @@ Set it once in the HTML. This is the product default.
 `hk.js` saves the user's choice in `localStorage` (`hk:accent`, `hk:theme`) and applies it before the page paints. A saved choice wins over the HTML default.
 
 ```js
-HK.accent.set("orange");   // save and apply
+HK.accent.set("mocha");   // save and apply
 HK.accent.set(null);       // back to the product default from the HTML
-HK.accent.get();           // "orange"
+HK.accent.get();           // "mocha"
 HK.theme.set("dark");      // "light" | "dark" | null (system)
 ```
 
@@ -44,9 +44,9 @@ Or drop in the pickers. They need no extra JS; `hk.js` wires and syncs them.
 
 <fieldset class="hk-swatches">
   <legend>테마 색</legend>
-  <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
-  <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
-  <!-- teal, orange, pink, graphite -->
+  <label class="hk-swatch" style="--_swatch: var(--hk-swatch-classic)"><input type="radio" name="accent" value="classic" data-hk-accent checked><span>클래식 블루</span></label>
+  <label class="hk-swatch" style="--_swatch: var(--hk-swatch-sage)"><input type="radio" name="accent" value="sage" data-hk-accent><span>세이지</span></label>
+  <!-- magenta, peri, mocha, graphite -->
 </fieldset>
 ```
 
@@ -124,6 +124,12 @@ A user's choice is saved (`hk:density`) only when it differs from the HTML defau
 Set `data-density` on `<html>` only, never on a section or a component. Composite tokens such as `--hk-text-body` and `--hk-text-ui` are built from the size tokens, and the browser resolves them where they are declared (`:root`). Override the sizes on a descendant and the composite tokens still carry the root values, so part of the text would change and part would not.
 
 Working example: `examples/workbench.html` (compact) and the 화면 panel in `examples/settings.html`. Layout rules: [patterns/workbench.md](patterns/workbench.md).
+
+## Base palette
+
+All colors come from 30 base colors (`tokens/palette.tokens.json`): 14 neutrals shared by light and dark, red / green / amber status colors (base and light), and five accent families (base and light) inspired by Pantone colors of the year: Classic Blue, Sage, Viva Magenta, Very Peri, Mocha Mousse. The values are approximations tuned for contrast, not official Pantone values. Tints (subtle backgrounds), hover and pressed colors are mixed from these at build time, so the palette stays small. The table is in `docs/tokens.md`.
+
+Theme names before 0.5 still work and map to the nearest theme: `blue` → `classic`, `teal` and `green` → `sage`, `orange` → `mocha`, `pink` → `magenta`.
 
 ## Rules
 

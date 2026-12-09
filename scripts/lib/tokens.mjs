@@ -22,7 +22,9 @@ export function flatten(tree, prefix = [], inheritedType, out = new Map()) {
   return out;
 }
 
-export const DEFAULT_ACCENT = "blue";
+export const DEFAULT_ACCENT = "classic";
+// Old theme names (before 0.5) map to the nearest current theme.
+export const ACCENT_ALIASES = { blue: "classic", teal: "sage", green: "sage", orange: "mocha", pink: "magenta" };
 export function accentNames() {
   return Object.keys(read("accents.tokens.json").accent).filter((k) => !k.startsWith("$"));
 }
@@ -56,7 +58,23 @@ export function loadThemes(accent = DEFAULT_ACCENT) {
 
 const ALIAS = /^\{([^}]+)\}$/;
 
+// A derived color: { "mix": ["{a}", "{b}", t] } is a mixed toward b by t (0..1) in OKLab.
+// Tints and shades are computed from the base palette, so they don't add palette entries.
+function mixColors(a, b, t) {
+  const lab = ({ components: [L, C, H] }) => [L, C * Math.cos((H * Math.PI) / 180), C * Math.sin((H * Math.PI) / 180)];
+  const [x, y] = [lab(a), lab(b)];
+  const [L, A, B] = x.map((v, i) => v + (y[i] - v) * t);
+  const C = Math.hypot(A, B);
+  const H = C < 1e-4 ? (a.components[1] > b.components[1] ? a : b).components[2] : ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360;
+  const r = (n, d = 4) => Math.round(n * 10 ** d) / 10 ** d;
+  return { colorSpace: "oklch", components: [r(L), r(C), r(H, 2)] };
+}
+
 export function resolve(tokens, value, seen = []) {
+  if (value && typeof value === "object" && Array.isArray(value.mix)) {
+    const [a, b, t] = value.mix;
+    return mixColors(resolve(tokens, a, seen), resolve(tokens, b, seen), t);
+  }
   if (typeof value === "string") {
     const m = value.match(ALIAS);
     if (!m) return value;

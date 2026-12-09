@@ -4,71 +4,71 @@
     "$type": "color",
     "bg": {
       "canvas": {
-        "$value": "{palette.dark.canvas}"
+        "$value": "{palette.neutral.1000}"
       },
       "surface": {
-        "$value": "{palette.dark.surface}"
+        "$value": "{palette.neutral.900}"
       },
       "sunken": {
-        "$value": "{palette.dark.field}"
+        "$value": "{palette.neutral.850}"
       },
       "field": {
-        "$value": "{palette.dark.field}"
+        "$value": "{palette.neutral.850}"
       },
       "control": {
-        "$value": "{palette.dark.control}"
+        "$value": "{palette.neutral.850}"
       },
       "muted": {
-        "$value": "{palette.dark.control}"
+        "$value": "{palette.neutral.850}"
       },
       "emphasis": {
-        "$value": "{palette.dark.emphasis}"
+        "$value": "{palette.neutral.800}"
       },
       "inverse": {
-        "$value": "{palette.grey.100}"
+        "$value": "{palette.neutral.100}"
       },
       "raised": {
-        "$value": "{palette.dark.raised}"
+        "$value": "{palette.neutral.700}"
       },
       "track": {
-        "$value": "{palette.dark.track}"
+        "$value": "{palette.neutral.500}"
       }
     },
     "fg": {
       "default": {
-        "$value": "{palette.dark.text}"
+        "$value": "{palette.neutral.100}"
       },
       "muted": {
-        "$value": "{palette.dark.muted}"
+        "$value": "{palette.neutral.400}"
       },
       "subtle": {
-        "$value": "{palette.dark.subtle}"
+        "$value": "{palette.neutral.500}"
       },
       "disabled": {
-        "$value": "{palette.grey.500}"
+        "$value": "{palette.neutral.600}"
       },
       "inverse": {
-        "$value": "{palette.grey.800}"
+        "$value": "{palette.neutral.900}"
       },
       "on-accent": {
         "$value": "{theme.dark.on}"
       },
       "on-danger": {
-        "$value": "{palette.grey.0}"
+        "$value": "{palette.neutral.0}"
       }
     },
     "border": {
       "default": {
-        "$value": "{palette.dark.border}"
+        "$value": "{palette.neutral.800}"
       },
       "strong": {
-        "$value": "{palette.dark.subtle}"
+        "$value": "{palette.neutral.500}"
       },
       "focus": {
         "$value": "{theme.dark.focus}"
       },
       "field": {
-        "$value": "{palette.dark.field-edge}"
+        "$value": "{palette.neutral.500}"
       },
       "elevated": {
         "$value": {
@@ -104,32 +104,62 @@
     },
     "danger": {
       "bg": {
-        "$value": "{palette.red.500}"
+        "$value": {
+          "mix": [
+            "{palette.red.base}",
+            "{palette.red.light}",
+            0.25
+          ]
+        }
       },
       "bg-hover": {
-        "$value": "{palette.red.600}"
+        "$value": {
+          "mix": [
+            "{palette.red.base}",
+            "{palette.red.light}",
+            0.1
+          ]
+        }
       },
       "fg": {
-        "$value": "{palette.red.400}"
+        "$value": "{palette.red.light}"
       },
       "subtle": {
-        "$value": "{palette.red.900}"
+        "$value": {
+          "mix": [
+            "{palette.red.light}",
+            "{palette.neutral.900}",
+            0.82
+          ]
+        }
       }
     },
     "success": {
       "fg": {
-        "$value": "{palette.green.400}"
+        "$value": "{palette.green.light}"
       },
       "subtle": {
-        "$value": "{palette.green.900}"
+        "$value": {
+          "mix": [
+            "{palette.green.light}",
+            "{palette.neutral.900}",
+            0.82
+          ]
+        }
       }
     },
     "warning": {
       "fg": {
-        "$value": "{palette.amber.400}"
+        "$value": "{palette.amber.light}"
       },
       "subtle": {
-        "$value": "{palette.amber.900}"
+        "$value": {
+          "mix": [
+            "{palette.amber.light}",
+            "{palette.neutral.900}",
+            0.82
+          ]
+        }
       }
     },
     "scrim": {

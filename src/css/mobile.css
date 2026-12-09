@@ -1,0 +1,49 @@
+/* hkaiservice: phone and iOS Safari behaviour. Verified in WebKit with the iPhone 15 Pro profile.
+   Loaded after the components so these rules win at equal specificity. */
+@layer hk.components {
+  html {
+    /* No grey flash on every tap; :active styles give the feedback instead. */
+    -webkit-tap-highlight-color: transparent;
+    /* The shell scrolls inside its panes; stop the page itself rubber-banding past the edges. */
+    overscroll-behavior: none;
+  }
+
+  /* No double-tap zoom delay on controls; no text selection or callout when long-pressing them. */
+  :where(button, a, summary, label, [role="button"], [role="option"], [role="tab"], .hk-chip, .hk-swatch) {
+    touch-action: manipulation;
+  }
+  :where(button, summary, [role="button"], [role="tab"], .hk-chip, .hk-swatch, .hk-nav__item) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* iOS draws its own rounded inner shadow on text fields; ours are styled by the tokens. */
+  :where(.hk-input, .hk-textarea, .hk-composer__input, .hk-palette__input) { -webkit-appearance: none; appearance: none; }
+
+  @media (pointer: coarse) {
+    /* iOS Safari zooms the page when a focused field's text is under 16px. Keep fields at 16px or more
+       in every density and text size. */
+    :is(.hk-input, .hk-textarea, .hk-select select, .hk-composer__input, .hk-palette__input),
+    .hk-toolbar :is(.hk-input, .hk-select select) {
+      font-size: max(1rem, var(--hk-font-size-md));
+    }
+
+    /* Touch targets: at least 44 × 44px. */
+    .hk-approval--inline .hk-btn { min-inline-size: var(--hk-size-control-md); }
+    .hk-sidebar__brand { min-block-size: var(--hk-size-control-md); }
+    .hk-skip-link:focus-visible { min-block-size: var(--hk-size-control-md); }
+  }
+}
+
+/* Safe areas sit in hk.shell so they override the shell's own padding. Same values as the shell in portrait. */
+@layer hk.shell {
+  /* Notch and home indicator in landscape and in the drawer. */
+  @media (max-width: 899.98px) {
+    .hk-content { padding-inline-start: max(var(--hk-space-4), env(safe-area-inset-left, 0px)); padding-inline-end: max(var(--hk-space-4), env(safe-area-inset-right, 0px)); }
+    .hk-main__header { padding-inline-start: max(var(--hk-space-3), env(safe-area-inset-left, 0px)); padding-inline-end: max(var(--hk-space-2), env(safe-area-inset-right, 0px)); }
+    .hk-sidebar__footer { padding-block-end: max(var(--hk-space-3), env(safe-area-inset-bottom, 0px)); }
+    .hk-chat__footer,
+    .hk-detail__footer { padding-inline: max(var(--hk-space-3), env(safe-area-inset-left, 0px)) max(var(--hk-space-3), env(safe-area-inset-right, 0px)); }
+  }
+}

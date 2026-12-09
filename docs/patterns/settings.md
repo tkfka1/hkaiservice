@@ -73,9 +73,9 @@ Display settings (mode, text size, density, accent) are one panel of setting row
       <span class="hk-setting__label">테마 색</span>
       <fieldset class="hk-swatches">
         <legend class="hk-visually-hidden">테마 색</legend>
-        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-blue)"><input type="radio" name="accent" value="blue" data-hk-accent checked><span>블루</span></label>
-        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)"><input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>
-        <!-- teal, orange, pink, graphite -->
+        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-classic)"><input type="radio" name="accent" value="classic" data-hk-accent checked><span>클래식 블루</span></label>
+        <label class="hk-swatch" style="--_swatch: var(--hk-swatch-sage)"><input type="radio" name="accent" value="sage" data-hk-accent><span>세이지</span></label>
+        <!-- magenta, peri, mocha, graphite -->
       </fieldset>
     </div>
   </div>

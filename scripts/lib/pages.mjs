@@ -3,9 +3,24 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "./tokens.mjs";
-import { pkg, src, CDN } from "./context.mjs";
+import { toHex } from "./tokens.mjs";
+import { pkg, src, CDN, light, dark, resolve } from "./context.mjs";
 
 const ICONS = /<!-- hk:icons:start -->[^]*?<!-- hk:icons:end -->/;
+const HEAD = /<!-- hk:head:start -->[^]*?<!-- hk:head:end -->/;
+
+/** Phone and iOS meta tags. theme-color follows the canvas token in each mode. */
+function headMeta() {
+  const canvas = (t) => toHex(resolve(t, t.get("color.bg.canvas").value));
+  return `<!-- hk:head:start -->
+  <meta name="theme-color" content="${canvas(light)}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="${canvas(dark)}" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <!-- hk:head:end -->`;
+}
 
 /** Pages with the sprite region, as [relativePath, content] with the current sprite inlined. */
 export function pagesWithIcons() {
@@ -13,8 +28,10 @@ export function pagesWithIcons() {
   const pages = ["index.html", ...readdirSync(path.join(ROOT, "examples")).filter((f) => f.endsWith(".html")).map((f) => `examples/${f}`)];
   return pages
     .map((page) => [page, src(page)])
-    .filter(([, html]) => ICONS.test(html))
-    .map(([page, html]) => [page, html.replace(ICONS, `<!-- hk:icons:start -->\n${sprite}\n<!-- hk:icons:end -->`)]);
+    .filter(([, html]) => ICONS.test(html) || HEAD.test(html))
+    .map(([page, html]) => [page, html
+      .replace(ICONS, `<!-- hk:icons:start -->\n${sprite}\n<!-- hk:icons:end -->`)
+      .replace(HEAD, headMeta())]);
 }
 
 /** Point an example page at the CDN and replace its leading comment. Throws if a repo-relative path remains. */

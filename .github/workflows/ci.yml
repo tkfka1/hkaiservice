@@ -30,8 +30,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: Browser checks at 1440 / 1024 / 390px
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser checks (Chromium 1440 / 1024 / 390px, WebKit iPhone)
         run: |
           npx --yes http-server -p 4173 -c-1 -s . &
           npx --yes wait-on http://localhost:4173/index.html

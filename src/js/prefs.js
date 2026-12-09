@@ -4,7 +4,11 @@ import { KEY, store, mq, $$, root } from "./util.js";
 
 const TEXT_SIZES = { sm: 0.9, md: 1, lg: 1.1 };
 const ACCENT_NAME = /^[a-z][a-z0-9-]*$/;
-const htmlAccent = root.dataset.accent || "blue";
+const DEFAULT_ACCENT = "classic";
+// Theme names before 0.5 map to the nearest current theme.
+const ACCENT_ALIASES = { blue: "classic", teal: "sage", green: "sage", orange: "mocha", pink: "magenta" };
+const canonical = (name) => ACCENT_ALIASES[name] ?? name;
+const htmlAccent = canonical(root.dataset.accent || DEFAULT_ACCENT);
 const htmlDensity = root.dataset.density || "comfortable";
 
 function setDensityAttr(v) {
@@ -12,7 +16,7 @@ function setDensityAttr(v) {
   else delete root.dataset.density;
 }
 function setAccentAttr(v) {
-  if (v === "blue") delete root.dataset.accent;
+  if (v === DEFAULT_ACCENT) delete root.dataset.accent;
   else root.dataset.accent = v;
 }
 
@@ -21,7 +25,7 @@ export function applySaved() {
   const t = store.get(KEY.theme);
   if (t === "light" || t === "dark") root.dataset.theme = t;
   const a = store.get(KEY.accent);
-  if (a && ACCENT_NAME.test(a)) root.dataset.accent = a;
+  if (a && ACCENT_NAME.test(a)) setAccentAttr(canonical(a));
   const d = store.get(KEY.density);
   if (d === "compact" || d === "comfortable") setDensityAttr(d);
   const s = store.get(KEY.textSize);
@@ -46,10 +50,10 @@ export const theme = {
 };
 
 export const accent = {
-  get() { return root.dataset.accent || "blue"; },
+  get() { return canonical(root.dataset.accent || DEFAULT_ACCENT); },
   /** set(name) saves the user's choice; set(null) returns to the product default from the HTML. */
   set(name) {
-    const value = name && ACCENT_NAME.test(name) ? name : htmlAccent;
+    const value = name && ACCENT_NAME.test(name) ? canonical(name) : htmlAccent;
     setAccentAttr(value);
     store.set(KEY.accent, name && value !== htmlAccent ? value : null);
     syncPickers();
@@ -98,7 +102,7 @@ export function onPickerChange(e) {
 /** Keep other tabs in sync when a preference changes. */
 export function onStorage(e) {
   if (e.key === KEY.theme) theme.set(e.newValue);
-  else if (e.key === KEY.accent) { setAccentAttr(e.newValue && ACCENT_NAME.test(e.newValue) ? e.newValue : htmlAccent); syncPickers(); }
+  else if (e.key === KEY.accent) { setAccentAttr(e.newValue && ACCENT_NAME.test(e.newValue) ? canonical(e.newValue) : htmlAccent); syncPickers(); }
   else if (e.key === KEY.textSize) textSize.set(e.newValue || "md");
   else if (e.key === KEY.density) { setDensityAttr(e.newValue || htmlDensity); syncPickers(); }
 }

@@ -1,4 +1,4 @@
-/*! hkaiservice v0.4.4 | MIT | generated from src/js by scripts/build.mjs, do not edit */
+/*! hkaiservice v0.5.0 | MIT | generated from src/js by scripts/build.mjs, do not edit */
 (() => {
   // src/js/state.js
   var state = {
@@ -68,21 +68,24 @@
   // src/js/prefs.js
   var TEXT_SIZES = { sm: 0.9, md: 1, lg: 1.1 };
   var ACCENT_NAME = /^[a-z][a-z0-9-]*$/;
-  var htmlAccent = root.dataset.accent || "blue";
+  var DEFAULT_ACCENT = "classic";
+  var ACCENT_ALIASES = { blue: "classic", teal: "sage", green: "sage", orange: "mocha", pink: "magenta" };
+  var canonical = (name) => ACCENT_ALIASES[name] ?? name;
+  var htmlAccent = canonical(root.dataset.accent || DEFAULT_ACCENT);
   var htmlDensity = root.dataset.density || "comfortable";
   function setDensityAttr(v) {
     if (v === "compact") root.dataset.density = "compact";
     else delete root.dataset.density;
   }
   function setAccentAttr(v) {
-    if (v === "blue") delete root.dataset.accent;
+    if (v === DEFAULT_ACCENT) delete root.dataset.accent;
     else root.dataset.accent = v;
   }
   function applySaved() {
     const t = store.get(KEY.theme);
     if (t === "light" || t === "dark") root.dataset.theme = t;
     const a = store.get(KEY.accent);
-    if (a && ACCENT_NAME.test(a)) root.dataset.accent = a;
+    if (a && ACCENT_NAME.test(a)) setAccentAttr(canonical(a));
     const d = store.get(KEY.density);
     if (d === "compact" || d === "comfortable") setDensityAttr(d);
     const s = store.get(KEY.textSize);
@@ -106,11 +109,11 @@
   };
   var accent = {
     get() {
-      return root.dataset.accent || "blue";
+      return canonical(root.dataset.accent || DEFAULT_ACCENT);
     },
     /** set(name) saves the user's choice; set(null) returns to the product default from the HTML. */
     set(name) {
-      const value = name && ACCENT_NAME.test(name) ? name : htmlAccent;
+      const value = name && ACCENT_NAME.test(name) ? canonical(name) : htmlAccent;
       setAccentAttr(value);
       store.set(KEY.accent, name && value !== htmlAccent ? value : null);
       syncPickers();
@@ -159,7 +162,7 @@
   function onStorage(e) {
     if (e.key === KEY.theme) theme.set(e.newValue);
     else if (e.key === KEY.accent) {
-      setAccentAttr(e.newValue && ACCENT_NAME.test(e.newValue) ? e.newValue : htmlAccent);
+      setAccentAttr(e.newValue && ACCENT_NAME.test(e.newValue) ? canonical(e.newValue) : htmlAccent);
       syncPickers();
     } else if (e.key === KEY.textSize) textSize.set(e.newValue || "md");
     else if (e.key === KEY.density) {
@@ -1017,7 +1020,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   window.HK = {
-    version: "0.4.4",
+    version: "0.5.0",
     // replaced by the build
     init,
     // preferences

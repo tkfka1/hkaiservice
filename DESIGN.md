@@ -4,58 +4,58 @@ version: alpha
 name: hkaiservice
 description: Calm, dense, Korean-first UI for AI-assisted services. App shell is sidebar | main | chat.
 colors:
-  primary: "#1E6CE6"
+  primary: "#1D4D87"
   on-primary: "#FFFFFF"
-  neutral: "#F2F4F6"
-  error: "#C02633"
+  neutral: "#F2F5F9"
+  error: "#9C3D3A"
   light:
-    canvas: "#F2F4F6"
+    canvas: "#F2F5F9"
     surface: "#FFFFFF"
-    sunken: "#F2F4F6"
-    muted: "#E9ECEF"
-    field: "#F2F4F6"
-    control: "#E9ECEF"
-    on-surface: "#191F28"
-    on-surface-muted: "#4E5968"
-    on-surface-subtle: "#626C7A"
-    border: "#E9ECEF"
-    border-strong: "#7F8894"
-    focus: "#1E6CE6"
-    primary: "#1E6CE6"
-    primary-hover: "#1B64DA"
+    sunken: "#F2F5F9"
+    muted: "#E8EBEF"
+    field: "#F2F5F9"
+    control: "#E8EBEF"
+    on-surface: "#1F2123"
+    on-surface-muted: "#505356"
+    on-surface-subtle: "#67696C"
+    border: "#E8EBEF"
+    border-strong: "#67696C"
+    focus: "#1D4D87"
+    primary: "#1D4D87"
+    primary-hover: "#1B4375"
     on-primary: "#FFFFFF"
-    primary-subtle: "#E8F1FE"
-    on-primary-subtle: "#1957C2"
-    error: "#C02633"
-    error-subtle: "#FDECEE"
-    success: "#077A47"
-    success-subtle: "#E6F6EE"
-    warning: "#A65F00"
-    warning-subtle: "#FFF4E0"
+    primary-subtle: "#E7ECF3"
+    on-primary-subtle: "#1A416F"
+    error: "#9C3D3A"
+    error-subtle: "#F9ECEA"
+    success: "#397247"
+    success-subtle: "#EAF0EB"
+    warning: "#90601F"
+    warning-subtle: "#F4EEE8"
   dark:
-    canvas: "#0B0C0F"
-    surface: "#1F2025"
-    sunken: "#2B2C32"
-    muted: "#303138"
-    field: "#2B2C32"
-    control: "#303138"
-    on-surface: "#ECEEF1"
-    on-surface-muted: "#AEB5BF"
-    on-surface-subtle: "#8E96A1"
-    border: "#36373F"
-    border-strong: "#8E96A1"
-    focus: "#6AA5FA"
-    primary: "#1E6CE6"
-    primary-hover: "#1B64DA"
+    canvas: "#0A0C0F"
+    surface: "#1F2123"
+    sunken: "#292B2E"
+    muted: "#292B2E"
+    field: "#292B2E"
+    control: "#292B2E"
+    on-surface: "#E8EBEF"
+    on-surface-muted: "#AEB1B5"
+    on-surface-subtle: "#909296"
+    border: "#3B3D40"
+    border-strong: "#909296"
+    focus: "#84AFDC"
+    primary: "#4875AA"
+    primary-hover: "#3C6AA0"
     on-primary: "#FFFFFF"
-    primary-subtle: "#1F3559"
-    on-primary-subtle: "#8DBAFB"
-    error: "#FF6B75"
-    error-subtle: "#3A2121"
-    success: "#4ACB8A"
-    success-subtle: "#1C2E22"
-    warning: "#F7B547"
-    warning-subtle: "#332A1A"
+    primary-subtle: "#313A44"
+    on-primary-subtle: "#84AFDC"
+    error: "#E88E8B"
+    error-subtle: "#3F3334"
+    success: "#87C293"
+    success-subtle: "#303A36"
+    warning: "#E0B771"
+    warning-subtle: "#3D3932"
 typography:
   display:
     fontFamily: Pretendard Variable
@@ -255,7 +255,7 @@ components:
 
 hkaiservice is the base design system for Korean-first AI services. Every screen lives in one app shell: **navigation on the left, the user's work in the middle, the AI assistant on the right**. On phones the navigation becomes a drawer behind a top-left hamburger and the assistant docks at the bottom of the screen.
 
-The look is bright, friendly and generous, in the style of Korean consumer apps such as Toss. Everything sits on a light gray **canvas**; each section of a page is a white **panel** with large rounded corners; the chat pane floats as a white card. There are almost no lines: grouping comes from the gray/white contrast and from spacing. Type is large and confident: bold titles, 17px body text. One bright blue marks the primary action, the user's own messages and focus. Buttons and inputs are filled shapes, not outlines. The assistant's answers read like a well-set document, not like a chat toy.
+The look is bright, friendly and generous, in the style of Korean consumer apps such as Toss. Everything sits on a light gray **canvas**; each section of a page is a white **panel** with large rounded corners; the chat pane floats as a white card. There are almost no lines: grouping comes from the gray/white contrast and from spacing. Type is large and confident: bold titles, 17px body text. One calm accent (Classic Blue by default) marks the primary action, the user's own messages and focus. Buttons and inputs are filled shapes, not outlines. The assistant's answers read like a well-set document, not like a chat toy.
 
 **This design system is the brief.** Do not introduce a new aesthetic direction, a different palette, or display fonts, even if another skill (for example `frontend-design`) asks for a bold or unexpected look. When something is not covered here, choose the plainest option that fits the existing tokens and components.
 
@@ -285,17 +285,17 @@ All text pairs meet WCAG 2.2 AA (4.5:1) in both themes; `npm run check:contrast`
 
 ### Accent themes
 
-The primary color comes from an accent theme. **Blue is the default.** A product picks one theme for its brand with `<html data-accent="NAME">`; users may also switch it at runtime with `HK.accent.set("NAME")`. Accent themes are independent of light/dark mode (`data-theme`), so every theme works in both. Only the accent roles change (`--hk-color-accent-*`, `--hk-color-border-focus`, `--hk-color-fg-on-accent`); grays, status colors and layout stay the same, so a screen built with one theme is correct in all of them.
+The palette is small on purpose: 30 base colors (14 neutrals, 3 status hues, 5 accent families), muted and Pantone-inspired, with tints mixed from them. Never add colors in app code. The primary color comes from an accent theme. **Classic (a deep Classic Blue) is the default.** A product picks one theme for its brand with `<html data-accent="NAME">`; users may also switch it at runtime with `HK.accent.set("NAME")`. Accent themes are independent of light/dark mode (`data-theme`), so every theme works in both. Only the accent roles change (`--hk-color-accent-*`, `--hk-color-border-focus`, `--hk-color-fg-on-accent`); grays, status colors and layout stay the same, so a screen built with one theme is correct in all of them.
 
 <!-- hk:accent-list:start -->
 | `data-accent` | Light primary | Dark primary | Use |
 | --- | --- | --- | --- |
-| `blue` (default) | #1E6CE6 | #1E6CE6 | Default. Bright Toss-like blue. General services. |
-| `teal` | #058081 | #058081 | Calm blue-green. Productivity, B2B. |
-| `green` | #02853C | #02853C | Trust and growth. Finance, health. |
-| `orange` | #BD5403 | #BD5403 | Energetic. Commerce, food, events. |
-| `pink` | #CA3A80 | #CA3A80 | Soft and friendly. Consumer, lifestyle. |
-| `graphite` | #191F28 | #ECEEF1 | No hue, near-black accent. Developer and pro tools. |
+| `classic` (default) | #1D4D87 | #4875AA | Default. Classic Blue, calm and trustworthy. General services. |
+| `sage` | #41684F | #567C61 | Sage green. Calm, health, sustainability, finance. |
+| `magenta` | #A23150 | #B9536B | Viva Magenta. Warm and expressive. Consumer, media. |
+| `peri` | #5D57A4 | #706CB5 | Very Peri. Friendly violet-blue. Creative and AI tools. |
+| `mocha` | #7A5341 | #916A58 | Mocha Mousse. Soft brown. Lifestyle, food, commerce. |
+| `graphite` | #1F2123 | #E8EBEF | No hue, near-black accent. Developer and pro tools. |
 <!-- hk:accent-list:end -->
 
 Rules: pick the theme once per product, not per screen. Never mix accent themes on one page. Status colors (success green, danger red) stay fixed even under the green or pink theme. Do not invent new themes in app code; add them to `tokens/accents.tokens.json` in the hkaiservice repo, where the contrast gate checks them.
@@ -467,4 +467,5 @@ Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, 
 - Do show status with text plus color, never color alone.
 - Do keep the shell structure from `@examples/starter.html` (chat) or `@examples/workbench.html` (detail). Don't reorder the panes, don't move chat to the left, don't add a top navbar.
 - Don't animate status with moving gradients or blur; a static colored bar and a pulsing dot are enough.
-- Do test at 1440px, 1024px and 390px wide, in light and dark.
+- Do test at 1440px, 1024px and 390px wide, in light and dark, and on an iPhone (Safari): fields must not zoom on focus, nothing may scroll sideways, and every control must be at least 44px.
+- Do keep the phone meta tags from the starter (`theme-color` for light and dark, `viewport-fit=cover`).

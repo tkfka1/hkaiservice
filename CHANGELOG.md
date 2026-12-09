@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 (2026-12-09)
+
+Calmer colors and iPhone fixes.
+
+- **Palette of 30 base colors** (14 neutrals, red/green/amber, 5 accent families) inspired by Pantone colors of the year, muted and contrast-tuned. Tints, hover and pressed colors are mixed from them at build time (`{ "mix": [a, b, t] }` in token files). Table in `docs/tokens.md`.
+- **Accent themes**: `classic` (default, Classic Blue), `sage`, `magenta` (Viva Magenta), `peri` (Very Peri), `mocha` (Mocha Mousse), `graphite`. Old names keep working: blue→classic, teal/green→sage, orange→mocha, pink→magenta.
+- **iPhone / Safari**: fields stay at 16px+ on touch so focus never zooms the page (also in compact density); no grey tap flash; no double-tap delay or long-press callout on controls; no page rubber-banding; safe-area padding in landscape; 44px targets for inline approvals and the brand link; `theme-color` (light and dark), web-app and format-detection meta tags in every page and template.
+- New e2e suite `ios` (WebKit, iPhone 15 Pro profile), run in CI.
+
 ## 0.4.4 (2026-12-09)
 
 - `docs/components/layout.md` documents the layout and text utilities and the last undocumented classes (`.hk-btn--block`, `.hk-card__footer`, `.hk-section__header`).

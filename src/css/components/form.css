@@ -158,8 +158,8 @@
   }
 
   /* ================= Theme picker (accent swatches) ================= */
-  /* <fieldset class="hk-swatches"><label class="hk-swatch" style="--_swatch: var(--hk-swatch-green)">
-       <input type="radio" name="accent" value="green" data-hk-accent><span>그린</span></label>…</fieldset> */
+  /* <fieldset class="hk-swatches"><label class="hk-swatch" style="--_swatch: var(--hk-swatch-sage)">
+       <input type="radio" name="accent" value="sage" data-hk-accent><span>세이지</span></label>…</fieldset> */
   .hk-swatches { display: flex; flex-wrap: wrap; gap: var(--hk-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
   .hk-swatches > legend { padding: 0; margin-block-end: var(--hk-space-3); font: var(--hk-text-label); }
   .hk-swatch {

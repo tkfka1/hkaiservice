@@ -6,7 +6,7 @@ Rules for agents editing this repo. Apps that *use* hkaiservice should paste `ag
 
 - `npm run build`: tokens → `dist/`, sync `DESIGN.md` front matter, `docs/tokens.md`, and the icon sprite in example pages.
 - `npm test`: generated files are fresh, WCAG contrast, Stylelint, `design.md lint`.
-- `npm run serve` then `npm run test:e2e`: Playwright checks (suites in `scripts/e2e/`: shell, edge, sheet, themes, workbench; run one with `node scripts/e2e/run.mjs workbench`). Screenshots go to `screenshots/`.
+- `npm run serve` then `npm run test:e2e`: Playwright checks (suites in `scripts/e2e/`: shell, edge, sheet, themes, workbench, ios (WebKit; skipped where WebKit cannot run); run one with `node scripts/e2e/run.mjs workbench`). Screenshots go to `screenshots/`.
 - Build code: `scripts/build.mjs` orchestrates; `scripts/lib/` holds tokens, token outputs, CSS/JS bundling, DESIGN.md generation and the page/template generators.
 
 Run `npm run build && npm test` before every commit. CI fails if `dist/` or generated docs are stale.
@@ -16,7 +16,7 @@ Run `npm run build && npm test` before every commit. CI fails if `dist/` or gene
 | Change | Edit | Never edit |
 | --- | --- | --- |
 | A color, size, font, motion value | `tokens/*.tokens.json` (DTCG 2025.10) | `dist/tokens.css`, the YAML front matter in `DESIGN.md`, `docs/tokens.md` |
-| Component or shell CSS | `src/css/base.css`, `src/css/components/*.css`, `src/css/shell.css`, `src/css/utilities.css` | `dist/hkaiservice.css` |
+| Component or shell CSS | `src/css/base.css`, `src/css/components/*.css`, `src/css/shell.css`, `src/css/mobile.css` (iOS and phone rules), `src/css/utilities.css` | `dist/hkaiservice.css` |
 | Behavior | `src/js/*.js` (ES modules, one per feature; `index.js` wires them) | `dist/hk.js` (bundled by esbuild) |
 | Icons | `examples/icons.svg` | the sprite between `<!-- hk:icons:start/end -->` |
 | Design rules and prose | `DESIGN.md` body (below the front matter) | — |

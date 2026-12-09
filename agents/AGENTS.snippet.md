@@ -12,7 +12,7 @@ This app uses the hkaiservice design system. Explore the project first, then rea
 Hard rules:
 - Every page uses the shell: `.hk-sidebar` (nav only) | `.hk-main` (content in `.hk-content`) | `.hk-chat` (assistant). Mobile: hamburger drawer, chat docked at the bottom. No top navbar, no second chat surface.
 - Shell: right column is chat (default) or a detail pane (`data-hk-right="detail"`, see docs/patterns/workbench.md). Dense tools use `<html data-density="compact">`.
-- Theme: set `data-accent` on `<html>` once (blue, teal, green, orange, pink, graphite; see docs/theming.md). Never hardcode the accent color.
+- Theme: set `data-accent` on `<html>` once (classic, sage, magenta, peri, mocha, graphite; see docs/theming.md). Never hardcode the accent color.
 - Only `var(--hk-*)` for color, spacing, type, radius, shadow, motion. Missing value: ask, do not inline hex/px colors.
 - Use existing `.hk-*` classes and `data-hk-*` hooks; check the component doc before inventing markup.
 - One `.hk-btn--primary` per view. No gradients, glass, emoji icons, nested cards, ALL-CAPS labels, or marketing sections.

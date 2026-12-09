@@ -2,7 +2,7 @@
 // value serialiser every output uses.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { ROOT, loadThemes, flatten, accentNames, accentDescription, DEFAULT_ACCENT, resolve, cssValue, cssVar, isPublic } from "./tokens.mjs";
+import { ROOT, loadThemes, flatten, accentNames, accentDescription, DEFAULT_ACCENT, ACCENT_ALIASES, resolve, cssValue, cssVar, isPublic } from "./tokens.mjs";
 
 export const pkg = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
 export const src = (rel) => readFileSync(path.join(ROOT, rel), "utf8");
@@ -39,4 +39,4 @@ for (const k of compactPaths) if (!light.has(k)) throw new Error(`density.compac
 export const ACCENTS = accentNames();
 export const accentPaths = publicPaths.filter((p) => /^color\.(accent\.|border\.focus$|fg\.on-accent$)/.test(p));
 export const themeMaps = Object.fromEntries(ACCENTS.map((n) => [n, loadThemes(n)]));
-export { DEFAULT_ACCENT, accentDescription, cssVar, resolve };
+export { DEFAULT_ACCENT, ACCENT_ALIASES, accentDescription, cssVar, resolve };

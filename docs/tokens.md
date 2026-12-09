@@ -52,8 +52,8 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-size-icon-sm` | dimension | `1rem` |  |
 | `--hk-size-icon-md` | dimension | `1.375rem` |  |
 | `--hk-size-avatar` | dimension | `2.5rem` |  |
-| `--hk-shadow-overlay` | shadow | `0 8px 32px -4px oklch(23.74% 0.0195 258.35 / 0.1), 0 2px 8px 0 oklch(23.74% 0.0195 258.35 / 0.1)` (dark differs) | The only shadow. Bottom sheet, drawer, dialogs, menus, toasts. Not for panels or cards. |
-| `--hk-shadow-raised` | shadow | `0 1px 2px 0 oklch(23.74% 0.0195 258.35 / 0.1), 0 4px 12px -4px oklch(23.74% 0.0195 258.35 / 0.1)` (dark differs) | Subtle lift for clickable objects on the canvas: object cards, the detail pane, the current nav item. Not for static panels. |
+| `--hk-shadow-overlay` | shadow | `0 8px 32px -4px oklch(24.5% 0.006 255 / 0.1), 0 2px 8px 0 oklch(24.5% 0.006 255 / 0.1)` (dark differs) | The only shadow. Bottom sheet, drawer, dialogs, menus, toasts. Not for panels or cards. |
+| `--hk-shadow-raised` | shadow | `0 1px 2px 0 oklch(24.5% 0.006 255 / 0.1), 0 4px 12px -4px oklch(24.5% 0.006 255 / 0.1)` (dark differs) | Subtle lift for clickable objects on the canvas: object cards, the detail pane, the current nav item. Not for static panels. |
 | `--hk-duration-fast` | duration | `120ms` | Hover, press, color changes. |
 | `--hk-duration-base` | duration | `180ms` | Small surfaces: menus, toasts. |
 | `--hk-duration-slow` | duration | `260ms` | Drawer and bottom sheet travel. |
@@ -76,44 +76,81 @@ Color values are shown as light / dark hex for reference; the CSS uses `oklch()`
 | `--hk-shell-gap` | dimension | `0.75rem` | 12px gap around the floating chat pane. |
 | `--hk-shell-list-width` | dimension | `30rem` | 480px list column when the right column is a detail pane (data-hk-right="detail"). Users can resize it. |
 | `--hk-shell-detail-min` | dimension | `22.5rem` | 360px minimum width of the detail pane. |
-| `--hk-color-bg-canvas` | color | #F2F4F6 / #0B0C0F | App background: sidebar, main pane, page area. Panels sit on it. |
-| `--hk-color-bg-surface` | color | #FFFFFF / #1F2025 | Panels, cards, chat pane, dialogs, menus. |
-| `--hk-color-bg-sunken` | color | #F2F4F6 / #2B2C32 | Recessed areas inside a surface: code blocks, tool calls. |
-| `--hk-color-bg-field` | color | #F2F4F6 / #2B2C32 | Filled inputs, select, composer on a surface. |
-| `--hk-color-bg-control` | color | #E9ECEF / #303138 | Default button and chip fill. Visible on canvas and surface. |
-| `--hk-color-bg-muted` | color | #E9ECEF / #303138 | Hover fill for rows and nav items. |
-| `--hk-color-bg-emphasis` | color | #DCE0E5 / #3E3F47 | Pressed fill, switch track, default button hover. |
-| `--hk-color-bg-inverse` | color | #191F28 / #E9ECEF | Tooltip and toast background. |
-| `--hk-color-bg-raised` | color | #FFFFFF / #51525A | Selected segment and selected nav item: one step lighter than the surface it sits on. |
-| `--hk-color-bg-track` | color | #DCE0E5 / #6C727C | Switch track when off. |
-| `--hk-color-fg-default` | color | #191F28 / #ECEEF1 | Body text and headings. |
-| `--hk-color-fg-muted` | color | #4E5968 / #AEB5BF | Secondary text: help, metadata, unselected tabs. |
-| `--hk-color-fg-subtle` | color | #626C7A / #8E96A1 | Placeholders and timestamps. Never body copy. |
-| `--hk-color-fg-disabled` | color | #A3ABB5 / #626C7A | Disabled control text. Exempt from contrast rules. |
-| `--hk-color-fg-inverse` | color | #FFFFFF / #191F28 | Text on bg.inverse. |
+| `--hk-color-bg-canvas` | color | #F2F5F9 / #0A0C0F | App background: sidebar, main pane, page area. Panels sit on it. |
+| `--hk-color-bg-surface` | color | #FFFFFF / #1F2123 | Panels, cards, chat pane, dialogs, menus. |
+| `--hk-color-bg-sunken` | color | #F2F5F9 / #292B2E | Recessed areas inside a surface: code blocks, tool calls. |
+| `--hk-color-bg-field` | color | #F2F5F9 / #292B2E | Filled inputs, select, composer on a surface. |
+| `--hk-color-bg-control` | color | #E8EBEF / #292B2E | Default button and chip fill. Visible on canvas and surface. |
+| `--hk-color-bg-muted` | color | #E8EBEF / #292B2E | Hover fill for rows and nav items. |
+| `--hk-color-bg-emphasis` | color | #DBDEE2 / #3B3D40 | Pressed fill, switch track, default button hover. |
+| `--hk-color-bg-inverse` | color | #1F2123 / #E8EBEF | Tooltip and toast background. |
+| `--hk-color-bg-raised` | color | #FFFFFF / #505356 | Selected segment and selected nav item: one step lighter than the surface it sits on. |
+| `--hk-color-bg-track` | color | #DBDEE2 / #909296 | Switch track when off. |
+| `--hk-color-fg-default` | color | #1F2123 / #E8EBEF | Body text and headings. |
+| `--hk-color-fg-muted` | color | #505356 / #AEB1B5 | Secondary text: help, metadata, unselected tabs. |
+| `--hk-color-fg-subtle` | color | #67696C / #909296 | Placeholders and timestamps. Never body copy. |
+| `--hk-color-fg-disabled` | color | #AEB1B5 / #67696C | Disabled control text. Exempt from contrast rules. |
+| `--hk-color-fg-inverse` | color | #FFFFFF / #1F2123 | Text on bg.inverse. |
 | `--hk-color-fg-on-accent` | color | #FFFFFF / #FFFFFF | Text and icons on accent.bg and danger.bg. |
 | `--hk-color-fg-on-danger` | color | #FFFFFF / #FFFFFF | Text and icons on danger.bg (always white). |
-| `--hk-color-border-default` | color | #E9ECEF / #36373F | Hairline dividers inside panels (table rows). Use sparingly. |
-| `--hk-color-border-strong` | color | #7F8894 / #8E96A1 | Checkbox and radio boundaries. |
-| `--hk-color-border-focus` | color | #1E6CE6 / #6AA5FA | 2px focus ring and focused field border. |
-| `--hk-color-border-field` | color | #00000000 / #6C727C | Resting border of inputs. Transparent in light (filled style); visible in dark for 3:1 boundaries. |
+| `--hk-color-border-default` | color | #E8EBEF / #3B3D40 | Hairline dividers inside panels (table rows). Use sparingly. |
+| `--hk-color-border-strong` | color | #67696C / #909296 | Checkbox and radio boundaries. |
+| `--hk-color-border-focus` | color | #1D4D87 / #84AFDC | 2px focus ring and focused field border. |
+| `--hk-color-border-field` | color | #00000000 / #909296 | Resting border of inputs. Transparent in light (filled style); visible in dark for 3:1 boundaries. |
 | `--hk-color-border-elevated` | color | #00000000 / #FFFFFF17 | Edge of panels and overlays. Transparent in light; a faint light line in dark where shadows don't show. |
-| `--hk-color-accent-bg` | color | #1E6CE6 / #1E6CE6 | Primary button fill, user message bubble. One primary action per view. |
-| `--hk-color-accent-bg-hover` | color | #1B64DA / #1B64DA | Primary hover. |
-| `--hk-color-accent-bg-active` | color | #1957C2 / #1957C2 | Primary pressed. |
-| `--hk-color-accent-fg` | color | #1957C2 / #6AA5FA | Links and accent text on canvas or surface. |
-| `--hk-color-accent-subtle` | color | #E8F1FE / #1F3559 | Selected chip, info banner, accent badge. |
-| `--hk-color-accent-subtle-fg` | color | #1957C2 / #8DBAFB | Text on accent.subtle. |
-| `--hk-color-danger-bg` | color | #D9303E / #D9303E | Destructive button fill. |
-| `--hk-color-danger-bg-hover` | color | #C02633 / #C02633 | Destructive hover. |
-| `--hk-color-danger-fg` | color | #C02633 / #FF6B75 | Error text and icons. |
-| `--hk-color-danger-subtle` | color | #FDECEE / #3A2121 | Error banner, badge, failed tool call. |
-| `--hk-color-success-fg` | color | #077A47 / #4ACB8A | Success text and icons. |
-| `--hk-color-success-subtle` | color | #E6F6EE / #1C2E22 | Success banner and badge. |
-| `--hk-color-warning-fg` | color | #A65F00 / #F7B547 | Warning text and icons. |
-| `--hk-color-warning-subtle` | color | #FFF4E0 / #332A1A | Warning banner and badge. |
-| `--hk-color-scrim` | color | #191F2866 / #02030699 | Backdrop behind drawers and dialogs. |
-| `--hk-color-shadow` | color | #191F281A / #00000180 | Shadow color for overlays. |
+| `--hk-color-accent-bg` | color | #1D4D87 / #4875AA | Primary button fill, user message bubble. One primary action per view. |
+| `--hk-color-accent-bg-hover` | color | #1B4375 / #3C6AA0 | Primary hover. |
+| `--hk-color-accent-bg-active` | color | #193B65 / #316098 | Primary pressed. |
+| `--hk-color-accent-fg` | color | #1D4D87 / #84AFDC | Links and accent text on canvas or surface. |
+| `--hk-color-accent-subtle` | color | #E7ECF3 / #313A44 | Selected chip, info banner, accent badge. |
+| `--hk-color-accent-subtle-fg` | color | #1A416F / #84AFDC | Text on accent.subtle. |
+| `--hk-color-danger-bg` | color | #AB413E / #BA5551 | Destructive button fill. |
+| `--hk-color-danger-bg-hover` | color | #923A37 / #B14945 | Destructive hover. |
+| `--hk-color-danger-fg` | color | #9C3D3A / #E88E8B | Error text and icons. |
+| `--hk-color-danger-subtle` | color | #F9ECEA / #3F3334 | Error banner, badge, failed tool call. |
+| `--hk-color-success-fg` | color | #397247 / #87C293 | Success text and icons. |
+| `--hk-color-success-subtle` | color | #EAF0EB / #303A36 | Success banner and badge. |
+| `--hk-color-warning-fg` | color | #90601F / #E0B771 | Warning text and icons. |
+| `--hk-color-warning-subtle` | color | #F4EEE8 / #3D3932 | Warning banner and badge. |
+| `--hk-color-scrim` | color | #1F212366 / #02030699 | Backdrop behind drawers and dialogs. |
+| `--hk-color-shadow` | color | #1F21231A / #00000180 | Shadow color for overlays. |
+
+## Base palette (30 colors)
+
+Every color above is one of these or a mix of them. Token authors only; product CSS uses the `--hk-color-*` variables.
+
+| Palette token | Value | Note |
+| --- | --- | --- |
+| `palette.neutral.0` | #FFFFFF |  |
+| `palette.neutral.50` | #F2F5F9 |  |
+| `palette.neutral.100` | #E8EBEF |  |
+| `palette.neutral.200` | #DBDEE2 |  |
+| `palette.neutral.300` | #CBCED2 |  |
+| `palette.neutral.400` | #AEB1B5 |  |
+| `palette.neutral.500` | #909296 |  |
+| `palette.neutral.600` | #67696C |  |
+| `palette.neutral.700` | #505356 |  |
+| `palette.neutral.800` | #3B3D40 |  |
+| `palette.neutral.850` | #292B2E |  |
+| `palette.neutral.900` | #1F2123 |  |
+| `palette.neutral.950` | #141619 |  |
+| `palette.neutral.1000` | #0A0C0F |  |
+| `palette.red.base` | #AB413E | Error and destructive. |
+| `palette.red.light` | #E88E8B |  |
+| `palette.green.base` | #397247 | Success. |
+| `palette.green.light` | #87C293 |  |
+| `palette.amber.base` | #90601F | Warning and attention. |
+| `palette.amber.light` | #E0B771 |  |
+| `palette.classic.base` | #1D4D87 | Classic Blue (Pantone 19-4052 inspired). |
+| `palette.classic.light` | #84AFDC |  |
+| `palette.sage.base` | #41684F | Sage green. |
+| `palette.sage.light` | #97BC9D |  |
+| `palette.magenta.base` | #A23150 | Viva Magenta (Pantone 18-1750 inspired). |
+| `palette.magenta.light` | #E796A8 |  |
+| `palette.peri.base` | #5D57A4 | Very Peri (Pantone 17-3938 inspired). |
+| `palette.peri.light` | #AEAEE6 |  |
+| `palette.mocha.base` | #7A5341 | Mocha Mousse (Pantone 17-1230 inspired), deepened for contrast. |
+| `palette.mocha.light` | #CCA995 |  |
 
 ## Accent themes
 
@@ -121,12 +158,12 @@ Set `<html data-accent="NAME">` (or call `HK.accent.set("NAME")`). Only these va
 
 | Theme | Light primary | Dark primary | Description |
 | --- | --- | --- | --- |
-| `blue` (default) | #1E6CE6 | #1E6CE6 | Default. Bright Toss-like blue. General services. |
-| `teal` | #058081 | #058081 | Calm blue-green. Productivity, B2B. |
-| `green` | #02853C | #02853C | Trust and growth. Finance, health. |
-| `orange` | #BD5403 | #BD5403 | Energetic. Commerce, food, events. |
-| `pink` | #CA3A80 | #CA3A80 | Soft and friendly. Consumer, lifestyle. |
-| `graphite` | #191F28 | #ECEEF1 | No hue, near-black accent. Developer and pro tools. |
+| `classic` (default) | #1D4D87 | #4875AA | Default. Classic Blue, calm and trustworthy. General services. |
+| `sage` | #41684F | #567C61 | Sage green. Calm, health, sustainability, finance. |
+| `magenta` | #A23150 | #B9536B | Viva Magenta. Warm and expressive. Consumer, media. |
+| `peri` | #5D57A4 | #706CB5 | Very Peri. Friendly violet-blue. Creative and AI tools. |
+| `mocha` | #7A5341 | #916A58 | Mocha Mousse. Soft brown. Lifestyle, food, commerce. |
+| `graphite` | #1F2123 | #E8EBEF | No hue, near-black accent. Developer and pro tools. |
 
 `--hk-swatch-NAME` holds each theme's light primary color, for theme pickers only.
 

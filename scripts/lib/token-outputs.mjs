@@ -2,7 +2,7 @@
 import { toHex } from "./tokens.mjs";
 import {
   pkg, BANNER, light, dark, val, publicPaths, darkPaths, compact, compactPaths,
-  ACCENTS, accentPaths, themeMaps, DEFAULT_ACCENT, accentDescription, cssVar, resolve,
+  ACCENTS, accentPaths, themeMaps, DEFAULT_ACCENT, ACCENT_ALIASES, accentDescription, cssVar, resolve,
 } from "./context.mjs";
 
 const block = (sel, tokens, paths, scheme) =>
@@ -28,18 +28,18 @@ ${decl(compact, compactPaths)}
 function accentCss() {
   const swatch = (mode) => ACCENTS.map((n) => `  --hk-swatch-${n}: ${val(themeMaps[n][mode], "color.accent.bg")};`).join("\n");
   const themes = ACCENTS.filter((n) => n !== DEFAULT_ACCENT).map((n) => {
-    const sel = `[data-accent="${n}"]`;
-    return `/* ${n}: ${accentDescription(n)} */
-${sel} {
+    const names = [n, ...Object.keys(ACCENT_ALIASES).filter((a) => ACCENT_ALIASES[a] === n)];
+    const sels = names.map((x) => `[data-accent="${x}"]`);
+    const list = (f) => sels.map(f).join(",\n");
+    return `/* ${n}: ${accentDescription(n)}${names.length > 1 ? ` (also: ${names.slice(1).join(", ")})` : ""} */
+${list((s) => s)} {
 ${decl(themeMaps[n].light, accentPaths)}
 }
-[data-theme="dark"]${sel},
-[data-theme="dark"] ${sel} {
+${list((s) => `[data-theme="dark"]${s},\n[data-theme="dark"] ${s}`)} {
 ${decl(themeMaps[n].dark, accentPaths)}
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"])${sel},
-  :root:not([data-theme="light"]) ${sel} {
+${list((s) => `  :root:not([data-theme="light"])${s},\n  :root:not([data-theme="light"]) ${s}`)} {
 ${indent(decl(themeMaps[n].dark, accentPaths))}
   }
 }`;
@@ -109,6 +109,7 @@ export function tokensJson() {
 }
 
 export function tokensDoc() {
+  const palette = [...light].filter(([p, t]) => p.startsWith("palette.") && t.type === "color");
   const rows = publicPaths.map((p) => {
     const t = light.get(p);
     const differs = darkPaths.includes(p);
@@ -127,6 +128,14 @@ Color values are shown as light / dark hex for reference; the CSS uses \`oklch()
 | Variable | Type | Value | Use |
 | --- | --- | --- | --- |
 ${rows.join("\n")}
+
+## Base palette (${palette.length} colors)
+
+Every color above is one of these or a mix of them. Token authors only; product CSS uses the \`--hk-color-*\` variables.
+
+| Palette token | Value | Note |
+| --- | --- | --- |
+${palette.map(([p, t]) => `| \`${p}\` | ${toHex(t.value)} | ${t.description} |`).join("\n")}
 
 ## Accent themes
 

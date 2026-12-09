@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { BASE, SHOTS } from "./lib.mjs";
 
-const ALL = ["shell", "edge", "sheet", "themes", "workbench"];
+const ALL = ["shell", "edge", "sheet", "themes", "workbench", "ios"];
 const wanted = process.argv.slice(2);
 const suites = wanted.length ? wanted : ALL;
 for (const s of suites) if (!ALL.includes(s)) { console.error(`unknown suite "${s}" (one of: ${ALL.join(", ")})`); process.exit(2); }
