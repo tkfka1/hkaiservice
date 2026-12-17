@@ -39,4 +39,4 @@ For collections (documents, conversations, tickets) where the user picks one ite
 - The row's main text is the item name; metadata goes in `.hk-list__meta`, status in one badge. A leading file or object icon sits in a `.hk-list__icon` tile. Rows have no dividers, and a linked row shows a gray fill on hover.
 - Row actions (more, delete) are icon buttons with specific labels: `aria-label="계약서_A사.pdf 더 보기"`.
 - Search and filters sit above the list, inside the same panel: `.hk-input` plus `.hk-chip[aria-pressed]` filters in `.hk-chips`. Don't leave them on the canvas.
-- Empty results use `.hk-empty` in place of the list, with a way out (「필터 해제」).
+- Empty results use `.hk-empty` in place of the list, with a way out (「필터 해제」) and no sentence.

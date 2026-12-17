@@ -48,8 +48,7 @@ Source: `examples/components.html` and `index.html`.
 
 <div class="hk-empty">
   <svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg>
-  <h3 class="hk-empty__title">검색 결과가 없습니다</h3>
-  <p class="hk-empty__desc">다른 검색어를 쓰거나 필터를 해제해 보세요.</p>
+  <h3 class="hk-empty__title">결과 없음</h3>
   <div class="hk-empty__actions"><button class="hk-btn" type="button">필터 해제</button></div>
 </div>
 ```
@@ -57,16 +56,20 @@ Source: `examples/components.html` and `index.html`.
 ```js
 HK.toast("변경 사항을 저장했습니다.");
 const remove = HK.toast("저장 중", { duration: 8000, closeLabel: "닫기" }); // remove() dismisses early
+
+// Optimistic change with undo: apply it now, offer the way back.
+HK.toast("대화 1개를 보관했습니다", { action: { label: "실행 취소", onClick: restore } });
 ```
 
 ## Variants and states
 
 - Badge: default (gray fill, muted text), `--accent`, `--success`, `--warning`, `--danger` (each a subtle tint with colored text). 24px tall, 8px radius, 13px text at weight 600, no border. `.hk-badge__dot` adds a 6px dot.
 - Banner: `--info`, `--success`, `--warning`, `--danger`, or no modifier. No border, 20px radius, 16px 20px padding. With no modifier it is white; each modifier fills it with the subtle tint and colors the icon. Parts: `__body`, `__title` (17px, weight 600). A banner is its own container, so it can sit directly on the canvas.
-- Toast: a dark pill (`--hk-color-bg-inverse`) with a 20px radius, 17px text at weight 600 and the overlay shadow. Options: `duration` in ms (default 5000), `closeLabel` (default "닫기"). It returns a function that removes the toast.
-- Dot: `.hk-dot` is an 8px circle. Its color comes from `data-status` on the dot or on any ancestor: `running` (accent, and the dot pulses), `attention` (warning), `error` (danger), `idle` (subtle gray), `success` (success). With no status it is gray. The pulse stops under `prefers-reduced-motion`. Status labels and the full vocabulary are in [object-card.md](object-card.md).
-- Status badge: `.hk-badge[data-status]` adds a 6px dot before the text and tints the badge for `running`, `attention`, `error` and `success`. `idle` stays the default gray badge. Use it instead of the `--accent`, `--success`, `--warning` and `--danger` modifiers when the badge shows the state of a live object.
-- Meter: `.hk-meter` is a 6px track with a rounded fill. Set the fill with `--_v`, a number from 0 to 100 (a percent, no unit), in `style`: `style="--_v: 72"`. The fill is accent. `data-level="warn"` makes it warning-colored and `data-level="bad"` makes it danger-colored. You choose the thresholds (for example warn at 70 and bad at 90). The fill does not animate.
+- Toast: a dark pill (`--hk-color-bg-inverse`) with a 20px radius, 17px text at weight 600 and the overlay shadow. Options: `duration` in ms (default 5000), `closeLabel` (default "닫기"), `action` (`{ label, onClick }`: one underlined text button for undo). It returns a function that removes the toast.
+- Dot: `.hk-dot` is an 8px mark. Its color and shape come from `data-status` on the dot or on any ancestor, so the status reads without color: `idle` hollow ring (gray), `running` bullseye (accent, pulses), `success` filled circle (success), `attention` triangle (warning), `error` diamond (danger). With no status it is a gray circle. The pulse stops under `prefers-reduced-motion`. Always put the text label next to it (실행 중, 확인 필요, 오류, 대기, 완료). Labels and the full vocabulary are in [object-card.md](object-card.md).
+- Status badge: `.hk-badge[data-status]` puts the same 8px shape before the text and tints the badge for `running`, `attention`, `error` and `success`. `idle` stays the default gray badge with its ring. Use it instead of the `--accent`, `--success`, `--warning` and `--danger` modifiers when the badge shows the state of a live object.
+- Where to put status: in tables, lists and cards use the dot or badge with a label. In a large area (a banner or a result) use an icon with the name. Never show severity with color alone.
+- Meter: `.hk-meter` is a 6px track with a rounded fill. Set the fill with `--_v`, a number from 0 to 100 (a percent, no unit), in `style`: `style="--_v: 72"`. The fill is accent. A meter is not a status, so show the number next to it. `data-level="warn"` makes it warning-colored and `data-level="bad"` makes it danger-colored. You choose the thresholds (for example warn at 70 and bad at 90). The fill does not animate.
 - Avatar: a 40px circle with an accent-subtle fill. `.hk-avatar--sm` is 28px. It may contain an `<img>`.
 - Kbd: gray fill, 8px radius, small monospace text.
 - Skeleton: gray bars (1em tall, 8px radius) that pulse. Spinner: 18px ring, gray with an accent arc.
@@ -77,7 +80,7 @@ const remove = HK.toast("저장 중", { duration: 8000, closeLabel: "닫기" });
 - Status never relies on color. Badges and banners carry text, and banner icons are `aria-hidden`.
 - Add `role="alert"` to a banner that appears after an action fails. Static banners need no role.
 - `HK.toast` appends to one region with `role="status"` and `aria-live="polite"`. Text is inserted as plain text, not HTML. The timer pauses on hover and focus. The close button has an `aria-label` and is 44px on touch. Below 900px the region moves to the top.
-- Toasts have no action button. Do not put the only way to recover in a toast.
+- A toast may have one action, `HK.toast(text, { action: { label: "실행 취소", onClick } })`. The button (`.hk-toast__action`) is a real `<button>`, 44px on touch, and closes the toast. Undo is the only action to put there. Never make the toast the only way to recover something.
 - Hide a skeleton with `aria-hidden="true"` and say what loads in text, for example with a spinner and a sentence.
 - Skeleton and spinner animations stop under `prefers-reduced-motion`.
 - A dot is `aria-hidden="true"` and sits next to its text label (「실행 중」). A dot alone tells a screen reader nothing.
@@ -132,6 +135,7 @@ Spinner with no text:
 
 ## Empty state rules
 
+- An empty state has the action that fills it or clears it (a button). Never leave a dead end. For an empty list use the icon and the button only; for a search with no result add a two-word title (「결과 없음」). `.hk-empty__desc` exists for rare cases and should stay empty. See [copy.md](../patterns/copy.md).
 - The empty state replaces the content of its section. Inside a panel, keep the panel title above it. On a page with no panel around it, use `.hk-empty.hk-panel`.
 - Its title is one heading level below the enclosing heading (`<h2>` under the page `<h1>`, `<h3>` inside a panel with an `<h2>` title). When the empty state is the whole section (`.hk-empty.hk-panel`), the title is the section's `<h2>`.
 - Its action is a default `.hk-btn`, not primary, even when it repeats the page header's primary action.

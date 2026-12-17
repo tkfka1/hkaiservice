@@ -16,7 +16,7 @@ Hard rules:
 - Only `var(--hk-*)` for color, spacing, type, radius, shadow, motion. Missing value: ask, do not inline hex/px colors.
 - Use existing `.hk-*` classes and `data-hk-*` hooks; check the component doc before inventing markup.
 - One `.hk-btn--primary` per view. No gradients, glass, emoji icons, nested cards, ALL-CAPS labels, or marketing sections.
-- Korean UI copy: 합니다체, labels that name the action (「변경 사항 저장」, not 「확인」), errors say what failed and what to do.
+- Korean UI copy: 합니다체, labels that name the action (「변경 사항 저장」, not 「확인」), errors say what to fix. The screen shows, it does not explain: no helper sentences, no 「없습니다」 lines, empty states are an icon and the action. Status uses shape + color + label. Undoable changes get a 「실행 취소」 toast. Rules: docs/patterns/copy.md.
 - Check results at 1440px and 390px wide, light and dark.
 
 For step-by-step procedures (build a screen, review against the system) use the `hkaiservice` skill if installed.

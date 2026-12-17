@@ -6,7 +6,7 @@ The default layout for any screen inside `.hk-content`. Example: `index.html`.
 
 The page area is a gray canvas (`--hk-color-bg-canvas`). The sidebar, `.hk-main` and `.hk-content` all share it. Content that holds data sits in white `.hk-panel`s on top of it. Forms, lists and tables never sit directly on the canvas.
 
-1. `.hk-page-header`: one `<h1>` (26px, bold), a one-line description in `.hk-page-header__desc`, and up to three actions. It sits directly on the canvas. At most one action is `.hk-btn--primary`; extra actions go in a menu (「더 보기」).
+1. `.hk-page-header`: one `<h1>` (26px, bold), an optional `.hk-page-header__desc` that holds facts (「문서 8개 · 마지막 분석 2026-11-27 18:40」), never a sentence about what the page is for, and up to three actions. It sits directly on the canvas. At most one action is `.hk-btn--primary`; extra actions go in a menu (「더 보기」).
 2. Optional `.hk-banner` for page-level state (errors, partial results). A banner is its own container, so it may sit on the canvas. Not for marketing.
 3. Optional tabs (`[data-hk-tabs]`) when the page has 2–5 views of the same object. The segmented control sits on the canvas; each tab holds panels.
 4. Optional row of key numbers: `.hk-card`s in a `.hk-grid` on the canvas, at most four.
@@ -54,4 +54,4 @@ The page area is a gray canvas (`--hk-color-bg-canvas`). The sidebar, `.hk-main`
 - Prefer one table or list over many cards. Use `.hk-grid` of `.hk-card` only for key numbers or a collection of similar objects (projects, templates), and keep the cards on the canvas, not inside a panel.
 - `.hk-section` has no background. Use it to group content that is not a page section; page sections use `.hk-panel`.
 - Loading: show `.hk-skeleton` lines inside the panel that will hold the content, not a full-page spinner.
-- Empty: replace the panel content with `.hk-empty` (what will appear here + one action). For a whole empty section use `<div class="hk-empty hk-panel">`, as in `index.html`.
+- Empty: replace the panel content with `.hk-empty` (icon + the action that fills it, no sentence). For a whole empty section use `<div class="hk-empty hk-panel">`, as in `index.html`.

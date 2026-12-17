@@ -21,12 +21,22 @@
       const chip = e.target.closest('.hk-chip[aria-pressed]');
       if (chip) chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
     });
+    // Archive: apply at once, offer undo (no confirm dialog for something that can be restored).
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-demo-archive]")) return;
+      const card = document.querySelector(".hk-card--object[aria-current]");
+      if (!card) return;
+      card.hidden = true;
+      card.removeAttribute("aria-current");
+      HK.closeDetail();
+      HK.toast("보관했습니다", { duration: 8000, action: { label: "실행 취소", onClick: () => { card.hidden = false; } } });
+    });
     // The detail starts open on wide screens, closed on phones (where it is a full-screen view).
     if (!matchMedia("(max-width: 899.98px)").matches) HK.openDetail();
     // Keyboard: / focuses the search, Esc closes the detail.
     HK.shortcuts.add({ key: "/", label: "목록 검색", run: () => document.getElementById("wb-search").focus() });
     HK.shortcuts.add({ key: "Escape", label: "상세 닫기", run: () => HK.closeDetail() });
-    document.querySelector(".hk-composer").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); HK.toast("데모에서는 보내지 않습니다."); });
+    document.querySelector(".hk-composer").addEventListener("submit", (e) => { e.preventDefault(); e.target.reset(); HK.toast("데모는 보내지 않음"); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();

@@ -100,7 +100,6 @@
         <div class="hk-page-header">
           <div class="hk-page-header__text">
             <h1>설정</h1>
-            <p class="hk-page-header__desc">워크스페이스와 AI 어시스턴트의 동작을 바꿉니다.</p>
           </div>
         </div>
 
@@ -109,8 +108,7 @@
             <h2 class="hk-panel__title" id="s-general">일반</h2>
             <div class="hk-field">
               <label class="hk-label" for="ws-name">워크스페이스 이름</label>
-              <input class="hk-input" id="ws-name" name="name" value="에이컴퍼니" autocomplete="organization" aria-describedby="ws-name-help">
-              <p class="hk-help" id="ws-name-help">팀원 초대 메일과 공유 링크에 표시됩니다.</p>
+              <input class="hk-input" id="ws-name" name="name" value="에이컴퍼니" autocomplete="organization">
             </div>
             <div class="hk-field">
               <label class="hk-label" for="ws-email">알림 받을 이메일</label>
@@ -149,7 +147,7 @@
                 </fieldset>
               </div>
               <div class="hk-setting">
-                <span class="hk-setting__label" id="lbl-density">화면 밀도<span class="hk-setting__desc">촘촘하게 하면 한 화면에 더 많이 보입니다</span></span>
+                <span class="hk-setting__label" id="lbl-density">화면 밀도</span>
                 <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-density">
                   <label><input type="radio" name="density" value="comfortable" data-hk-density checked>넉넉하게</label>
                   <label><input type="radio" name="density" value="compact" data-hk-density>촘촘하게</label>
@@ -168,7 +166,6 @@
             </fieldset>
               </div>
             </div>
-            <p class="hk-help">바꾸면 바로 적용되고 이 브라우저에 저장됩니다.</p>
           </section>
 
           <section class="hk-panel" aria-labelledby="s-ai">
@@ -176,7 +173,7 @@
             <div class="hk-field">
               <label class="hk-label" for="ai-prompt">기본 지시문 <span class="hk-label__optional">(선택)</span></label>
               <textarea class="hk-textarea" id="ai-prompt" name="prompt" aria-describedby="ai-prompt-help">답변은 결론부터 쓰고, 근거 문서와 쪽수를 함께 적어 주세요.</textarea>
-              <p class="hk-help" id="ai-prompt-help">모든 대화의 앞에 붙습니다. 500자까지 쓸 수 있습니다.</p>
+              <p class="hk-help" id="ai-prompt-help">500자 이내</p>
             </div>
             <fieldset class="hk-fieldset">
               <legend>답변 길이</legend>

@@ -101,13 +101,12 @@
         <div class="hk-page-header">
           <div class="hk-page-header__text">
             <h1>컴포넌트</h1>
-            <p class="hk-page-header__desc">hkaiservice의 모든 컴포넌트와 상태. 마크업은 docs/components/*.md에 있습니다.</p>
           </div>
         </div>
 
         <section class="hk-panel" aria-labelledby="c-theme">
           <h2 class="hk-panel__title" id="c-theme">테마</h2>
-          <p class="hk-panel__desc">테마 색을 바꿔 모든 컴포넌트를 확인합니다. <code>&lt;html data-accent="green"&gt;</code> 또는 <code>HK.accent.set("green")</code>.</p>
+          <p class="hk-panel__desc"><code>HK.accent.set("sage")</code></p>
           <fieldset class="hk-swatches">
             <legend class="hk-visually-hidden">테마 색</legend>
             <label class="hk-swatch" style="--_swatch: var(--hk-swatch-classic)"><input type="radio" name="accent" value="classic" data-hk-accent checked><span>클래식 블루</span></label>
@@ -145,12 +144,12 @@
             <div class="hk-field">
               <label class="hk-label" for="f1">프로젝트 이름</label>
               <input class="hk-input" id="f1" placeholder="예: 3분기 실적 분석" aria-describedby="f1-help">
-              <p class="hk-help" id="f1-help">팀원에게 보이는 이름입니다.</p>
+              <p class="hk-help" id="f1-help">30자 이내</p>
             </div>
             <div class="hk-field">
               <label class="hk-label" for="f2">이메일</label>
               <input class="hk-input" id="f2" value="admin@" aria-invalid="true" aria-describedby="f2-err">
-              <p class="hk-error-text" id="f2-err">이메일 주소 형식이 아닙니다.</p>
+              <p class="hk-error-text" id="f2-err">name@company.com 형식으로 입력해 주세요.</p>
             </div>
             <div class="hk-field">
               <label class="hk-label" for="f3">모델</label>
@@ -163,7 +162,7 @@
           </div>
           <div class="hk-field">
             <label class="hk-label" for="f5">메모</label>
-            <textarea class="hk-textarea" id="f5" placeholder="여러 줄을 입력할 수 있습니다"></textarea>
+            <textarea class="hk-textarea" id="f5" placeholder="예: 다음 회의에서 확인"></textarea>
           </div>
           <div class="hk-cluster hk-gap-6">
             <label class="hk-check"><input type="checkbox" checked> 체크박스</label>
@@ -251,8 +250,7 @@
           <p class="hk-msg__status"><span class="hk-spinner" aria-hidden="true"></span>문서를 분석하고 있습니다</p>
           <div class="hk-empty">
             <svg class="hk-icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <h3 class="hk-empty__title">검색 결과가 없습니다</h3>
-            <p class="hk-empty__desc">다른 검색어를 쓰거나 필터를 해제해 보세요.</p>
+            <h3 class="hk-empty__title">결과 없음</h3>
             <div class="hk-empty__actions"><button class="hk-btn" type="button">필터 해제</button></div>
           </div>
         </section>

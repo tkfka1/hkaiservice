@@ -33,6 +33,8 @@ What makes AI-generated UI look generic, and what hkaiservice does instead. Each
 - 「확인」/「Submit」/「Click here」 → a label that names the action: 「변경 사항 저장」, 「프로젝트 만들기」.
 - "→" appended to buttons, numbered 01/02/03 markers on non-sequences → plain labels.
 - "Oops! Something went wrong 😢" → 「저장하지 못했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.」
+- A sentence under a title, setting or menu item that restates it (「촘촘하게 하면 더 많이 보입니다」), 「아직 …이 없습니다」 empty text, storage or sync details → delete it; an empty state is an icon and its action.
+- `...` three dots and `→`, `>`, `|` as separators in labels → `…` and icon or spacing.
 - Marketing tone ("강력한", "혁신적인", "손쉽게") → plain description of what happens.
 
 ## Motion

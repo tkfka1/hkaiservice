@@ -53,6 +53,8 @@
     /* Touch targets: at least 44 × 44px. */
     .hk-approval--inline .hk-btn { min-inline-size: var(--hk-size-control-md); }
     .hk-sidebar__brand { min-block-size: var(--hk-size-control-md); }
+    .hk-toast__action { min-block-size: var(--hk-size-control-md); }
+    .hk-segmented label { min-block-size: var(--hk-size-control-md); }
     .hk-skip-link:focus-visible { min-block-size: var(--hk-size-control-md); }
   }
 }

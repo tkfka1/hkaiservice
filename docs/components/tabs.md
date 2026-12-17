@@ -42,6 +42,8 @@ Source: `index.html` and `examples/components.html`. Only the selected panel lac
 </div>
 ```
 
+Add `data-hk-url="tab"` to `[data-hk-tabs]` to keep the selected tab in the address (`?tab=tab-docs`, the tab's `id`). A shared link or a reload opens the same tab. The first tab is the default and leaves the address clean. It replaces the history entry, so Back still leaves the page. Every tab needs an `id`.
+
 For tabs added after page load:
 
 ```js

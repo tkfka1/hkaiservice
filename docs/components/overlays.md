@@ -81,8 +81,8 @@ Menu with a label, a separator, radio items, a checkbox item and descriptions (f
 <button class="hk-btn hk-btn--icon hk-btn--sm" type="button" popovertarget="detail-menu" aria-haspopup="menu" aria-expanded="false" aria-label="더 보기"><svg class="hk-icon" aria-hidden="true"><use href="#i-more"/></svg></button>
 <div class="hk-menu" id="detail-menu" popover role="menu" aria-label="에이전트 작업">
   <div class="hk-menu__label">권한 모드</div>
-  <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="true">항상 묻기<span class="hk-menu__desc">도구를 처음 쓸 때 물어봅니다</span></button>
-  <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="false">편집 자동 허용<span class="hk-menu__desc">파일 편집은 묻지 않습니다</span></button>
+  <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="true">항상 묻기</button>
+  <button class="hk-menu__item" type="button" role="menuitemradio" data-group="mode" aria-checked="false">편집 자동 허용</button>
   <div class="hk-menu__sep" role="separator"></div>
   <button class="hk-menu__item" type="button" role="menuitemcheckbox" aria-checked="false">완료 알림</button>
   <button class="hk-menu__item" type="button" role="menuitem">작업 멈추기</button>
@@ -105,7 +105,7 @@ Menu with a label, a separator, radio items, a checkbox item and descriptions (f
   - `.hk-menu__sep`: a 1px line between groups. Give it `role="separator"`.
   - `role="menuitemradio"` with `aria-checked` and `data-group="name"`: one choice per group. A click sets `aria-checked="true"` on the item and `"false"` on the other items with the same `data-group`, then closes the menu. Groups are separate, so one menu can hold several. A checked item shows a check mark, and every radio and checkbox item has extra start padding so the labels line up.
   - `role="menuitemcheckbox"` with `aria-checked`: a click toggles it and the menu stays open, so the user can change several. Close it with Esc or a click outside.
-  - `.hk-menu__desc`: a second muted line inside an item (caption size). The item wraps to two lines.
+  - `.hk-menu__desc`: a second muted line inside an item (caption size), for a consequence the label cannot carry. Name the choice with a specific label first; do not repeat the label in a sentence.
   - Radio and checkbox items only change `aria-checked`. Your code listens for the click and applies the choice, and updates any label that shows it (for example the `<b>` in `.hk-composer__status`).
 - Menu position: `hk.js` sets it each time the menu opens. The menu's right edge lines up with the invoker's right edge, it sits 8px from the invoker, and it stays 8px inside the viewport. It opens below the invoker, or above if there is more room above and the menu does not fit below. Its `max-height` is the free space (at least 120px) and it scrolls. While it is open, it follows the invoker on scroll and resize.
 - Below 640px wide, a menu opens as a bottom sheet: fixed to the bottom with 8px side margins, at most 70% of the screen height, a 24px radius, bottom safe-area padding and items 52px tall. `hk.js` stops positioning it. No markup change is needed.

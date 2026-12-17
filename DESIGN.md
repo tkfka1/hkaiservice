@@ -259,6 +259,13 @@ The look is bright, friendly and generous, in the style of Korean consumer apps 
 
 **This design system is the brief.** Do not introduce a new aesthetic direction, a different palette, or display fonts, even if another skill (for example `frontend-design`) asks for a bold or unexpected look. When something is not covered here, choose the plainest option that fits the existing tokens and components.
 
+**Direction: quiet.** The screen shows what the user can do and gets out of the way. The direction is chosen here, so do not pick another, but do make these decisions before drawing a screen and apply them the same way on every screen:
+
+- **One job per screen**, named by its title. One primary action. Everything else is secondary or in a menu.
+- **Type steps, spacing and color roles come from the tokens** (display, title, heading, body, ui, label, caption; the space scale; the semantic color roles). Pick the step by the role of the text, not by taste, and do not invent sizes between steps.
+- **No generic defaults:** no centered hero, no card grid where a list reads better, no icon on every row, no badge on everything, no decoration that carries no information.
+- **Words last, and few.** Follow `@docs/patterns/copy.md`: the title, the controls and the shapes say what the screen does, so delete the sentences that repeat them.
+
 Files an agent needs (`@path` is DESIGN.md reference syntax, relative to this file; this file is long, so read it on demand rather than importing it into CLAUDE.md):
 
 - Themes: `@docs/theming.md` (accent themes and light/dark).
@@ -412,10 +419,11 @@ Streaming answers render in small batches (every 30–60ms), not per character, 
 
 ## Voice & Content Strategy
 
-- **Tone:** polite, short, specific. Statements use 합니다체 (「저장했습니다」). Requests use 「-해 주세요」, confirmation questions use 「-할까요?」. 해요체 is acceptable for consumer products; pick one register per product and keep it. No exclamation marks, no marketing phrases, no emoji.
+- **Rule:** the screen shows, it does not explain. Keep a sentence only where the user would make a real mistake without it, and then only the most critical consequence. Full rules and before/after examples: `@docs/patterns/copy.md`.
+- **Tone:** polite, short, specific, plain words. Statements use 합니다체 (「저장했습니다」). Requests use 「-해 주세요」, confirmation questions use 「-할까요?」. 해요체 is acceptable for consumer products; pick one register per product and keep it. No exclamation marks, no marketing phrases, no emoji.
 - **Labels:** buttons name the action as object + verb: 「문서 올리기」, 「변경 사항 저장」, 「삭제」. Never 「확인」/「Submit」 when a specific verb exists. Dialog buttons repeat the action: 「취소」 + 「삭제」.
-- **Errors:** say what failed and what to do next: 「파일을 읽지 못했습니다. 암호를 해제한 뒤 다시 올려 주세요.」 Never blame the user, never show raw error codes alone.
-- **Empty states:** what will appear here, plus one action.
+- **Errors:** say what to fix or do next: 「파일을 읽지 못했습니다. 암호를 해제한 뒤 다시 올려 주세요.」 Never blame the user, never show raw error codes alone.
+- **Empty states:** the action that fills the section (icon + button), no sentence. A search with no result: 「결과 없음」 + the way out (「필터 해제」). Never a dead end.
 - **Suggested prompts** (`.hk-chip` in chat) are written in the user's own voice, e.g. 「이탈률 차이 원인 찾아줘」.
 - **AI answers:** lead with the answer, then the evidence. Cite sources with numbered `.hk-cite` marks. Say plainly what the assistant could not check.
 - **Numbers and dates:** `2026-11-27 18:40` in tables, relative time (「3분 전」) in feeds, thousands separators, units after a space where Korean style allows (「71억 원」).
@@ -464,8 +472,12 @@ Available icons (`<use href="#i-NAME"/>`): `menu`, `panel-left`, `panel-right`, 
 - Don't use ALL-CAPS labels, eyebrow text above headings, "→" in button labels, or numbered markers for things that are not a sequence.
 - Don't put sparkle icons or "AI" badges on every AI feature. The assistant lives in the chat pane; that is enough.
 - Do keep body text at 17px and UI text at 15px in comfortable density. For dense tools switch the whole product to compact density; don't shrink individual components.
-- Do show status with text plus color, never color alone.
+- Do show status with shape, color and a short text label together, never color alone: `.hk-dot` and `.hk-badge[data-status]` draw a different shape per status (ring, bullseye, circle, triangle, diamond).
+- Do apply a change at once and offer 「실행 취소」 (`HK.toast(text, { action })`) when it can be restored. Use a confirm dialog only for what cannot be undone.
+- Do keep view state in the address when a link should return to it: `data-hk-url="tab"` on tabs.
+- Do keep every control at least 24px (44px on phones) in both directions, and give icon-only buttons an `aria-label`.
+- Don't add helper sentences, descriptions under every setting, or "없습니다" lines. Delete any sentence the title, label or control already says.
 - Do keep the shell structure from `@examples/starter.html` (chat) or `@examples/workbench.html` (detail). Don't reorder the panes, don't move chat to the left, don't add a top navbar.
 - Don't animate status with moving gradients or blur; a static colored bar and a pulsing dot are enough.
-- Do test at 1440px, 1024px and 390px wide, in light and dark, and on an iPhone (Safari): fields must not zoom on focus, nothing may scroll sideways, and every control must be at least 44px.
+- Do test at 1440px, 1024px and 390px wide, in light and dark, and on an iPhone (Safari): fields must not zoom on focus, nothing may scroll sideways, the page must be exactly one screen tall, and every control must be at least 44px on touch.
 - Do keep the phone meta tags from the starter (`theme-color` for light and dark, `viewport-fit=cover`).

@@ -23,14 +23,16 @@ Run before reporting UI work as done. Every item should be a yes.
 - [ ] One `<h1>` per page; headings in order.
 - [ ] Every input has a visible `<label>`; help and errors are linked with `aria-describedby`; invalid fields have `aria-invalid="true"`.
 - [ ] Icon-only buttons have `aria-label`; decorative SVGs have `aria-hidden="true"`.
-- [ ] Status is never color alone (badge text, icon, or message).
+- [ ] Status is never color alone: shape + color + short label (`.hk-dot`, `.hk-badge[data-status]`).
 - [ ] Keyboard: everything reachable with Tab, visible focus ring, Esc closes drawer/dialog/menu, focus returns to the trigger.
-- [ ] Touch targets are at least 44px on touch screens (the components handle this; custom controls must too).
+- [ ] Targets are at least 24px on desktop and 44px on touch screens (the components handle this; custom controls must too).
 - [ ] Streaming replies use `aria-busy` and one announcement at start and end.
 
 ## Copy
 
 - [ ] Korean UI copy in one register (합니다체 by default).
 - [ ] Buttons name the action (「초대 보내기」, not 「확인」). Dialog buttons repeat the action.
-- [ ] Errors say what failed and the next step. Empty states say what will appear and offer one action.
+- [ ] Errors say what to fix or do next. Empty states are an icon and the action that fills them, no sentence, never a dead end.
+- [ ] No sentence repeats what the title, label, tab or control already says. No 「없습니다」 lines, no backend details, no helper text unless the user would err without it (`docs/patterns/copy.md`).
+- [ ] A change that can be restored applies at once with a 「실행 취소」 toast; only irreversible actions get a confirm dialog.
 - [ ] No emoji, exclamation marks, ALL-CAPS or marketing words.

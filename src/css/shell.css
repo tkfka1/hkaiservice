@@ -114,10 +114,10 @@
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  .hk-main__crumb { display: inline-flex; align-items: center; min-block-size: 1.5rem; color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-medium); text-decoration: none; }
   @media (pointer: coarse) {
-    .hk-main__crumb { display: inline-flex; align-items: center; min-block-size: var(--hk-size-control-md); }
+    .hk-main__crumb { min-block-size: var(--hk-size-control-md); }
   }
-  .hk-main__crumb { color: var(--hk-color-fg-muted); font-weight: var(--hk-font-weight-medium); text-decoration: none; }
   .hk-main__crumb::after { content: "/"; margin-inline: var(--hk-space-2); color: var(--hk-color-fg-subtle); }
   .hk-main__actions { display: flex; align-items: center; gap: var(--hk-space-1); }
   .hk-main__body {

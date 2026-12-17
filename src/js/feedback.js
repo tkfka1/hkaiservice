@@ -38,8 +38,11 @@ export function initTooltips() {
 
 let toastRegion = null;
 
-/** Show a toast; returns a function that removes it. Pauses while hovered or focused. */
-export function toast(message, { duration = 5000, closeLabel = "닫기" } = {}) {
+/**
+ * Show a toast; returns a function that removes it. Pauses while hovered or focused.
+ * `action: { label, onClick }` adds one text button (「실행 취소」) that runs onClick and closes the toast.
+ */
+export function toast(message, { duration = 5000, closeLabel = "닫기", action } = {}) {
   if (!toastRegion) {
     toastRegion = document.createElement("div");
     toastRegion.className = "hk-toast-region";
@@ -56,11 +59,17 @@ export function toast(message, { duration = 5000, closeLabel = "닫기" } = {}) 
   close.className = "hk-btn hk-btn--icon hk-btn--sm";
   close.setAttribute("aria-label", closeLabel);
   close.innerHTML = '<svg class="hk-icon hk-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-  el.append(text, close);
-  toastRegion.append(el);
-
   let timer = 0;
   const remove = () => { clearTimeout(timer); el.remove(); };
+  el.append(text);
+  if (action) {
+    const act = Object.assign(document.createElement("button"), { type: "button", className: "hk-toast__action", textContent: action.label });
+    act.addEventListener("click", () => { remove(); action.onClick?.(); });
+    el.append(act);
+  }
+  el.append(close);
+  toastRegion.append(el);
+
   const arm = () => { timer = setTimeout(remove, duration); };
   close.addEventListener("click", remove);
   el.addEventListener("pointerenter", () => clearTimeout(timer));

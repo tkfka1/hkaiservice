@@ -71,6 +71,12 @@ export function initComposers() {
       e.preventDefault();
       ta.form?.requestSubmit();
     });
+    // The padding around the field is part of the target: a tap anywhere in the box focuses it.
+    ta.closest(".hk-composer")?.addEventListener("pointerdown", (e) => {
+      if (e.target === ta || e.target.closest("button, a, input, select, [role=button]")) return;
+      e.preventDefault();
+      ta.focus();
+    });
     ta.form?.addEventListener("reset", () => requestAnimationFrame(() => autosize(ta)));
   });
 }

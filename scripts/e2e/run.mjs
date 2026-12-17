@@ -1,11 +1,11 @@
 // Browser checks (Playwright + Chromium) against a static server on BASE_URL (default http://localhost:4173).
-// Usage: node scripts/e2e/run.mjs [suite ...]   suites: shell edge sheet themes workbench (default: all)
+// Usage: node scripts/e2e/run.mjs [suite ...]   suites: shell edge sheet themes workbench quiet ios (default: all)
 // Screenshots go to SHOTS_DIR (default ./screenshots, git-ignored).
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { BASE, SHOTS } from "./lib.mjs";
 
-const ALL = ["shell", "edge", "sheet", "themes", "workbench", "ios"];
+const ALL = ["shell", "edge", "sheet", "themes", "workbench", "quiet", "ios"];
 const wanted = process.argv.slice(2);
 const suites = wanted.length ? wanted : ALL;
 for (const s of suites) if (!ALL.includes(s)) { console.error(`unknown suite "${s}" (one of: ${ALL.join(", ")})`); process.exit(2); }

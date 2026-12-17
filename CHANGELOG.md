@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (2026-12-18)
+
+Quiet UI: the screen shows what the user can do and does not explain itself. Based on stop-describing-ui, the Vercel Web Interface Guidelines, GitHub Primer writing, IBM Carbon status indicators and Impeccable's "decide the direction first".
+
+- New `docs/patterns/copy.md`: nine deletion rules, before/after examples, plain-writing rules, empty/error/no-result states, undo. `DESIGN.md` gets a "Direction: quiet" section, a shorter Voice section and new Do's; the skill, review checklist, anti-patterns, AGENTS snippets, Cursor rule and `llms.txt` point to it.
+- Example pages and templates lose explanatory copy: helper sentences, menu descriptions, page-header descriptions and empty-state sentences. Empty states are an icon and the action that fills them; a no-result state is 「결과 없음」 and 「필터 해제」.
+- Status shows shape, color and a label: `.hk-dot` and `.hk-badge[data-status]` draw a hollow ring (idle), bullseye (running), circle (success), triangle (attention) and diamond (error). Badge marks grow from 6px to 8px.
+- `HK.toast(text, { action: { label, onClick } })` adds one undo button (`.hk-toast__action`, 44px on touch). The workbench demo archives at once and offers 「실행 취소」.
+- Tabs: `data-hk-url="tab"` keeps the selected tab in the address (`?tab=id`) so a link or reload returns to it.
+- Hit targets: breadcrumb links are at least 24px tall, segmented options and toast actions 44px on touch, and a tap anywhere in the composer box focuses the field.
+- New `npm run check:copy` (part of `npm test`): dead-end empty states, description sentences, `...`, arrows in labels and backend or "nothing here" phrases on the example pages.
+- New e2e suite `quiet` (26 checks): every target is 24px (44px touch) on all five pages, five statuses have five shapes, undo, URL tabs, empty states have an action, reduced motion.
+
 ## 0.5.3 (2026-12-09)
 
 - Fix (regression in 0.5.2): in an iOS home-screen app with `apple-mobile-web-app-status-bar-style` `default` (every template here) the shell was `100lvh` tall, 68px taller than the screen it gets, so the composer sat below the bottom edge. Measured on an iPhone: `100dvh` = `innerHeight` = 844px, `100lvh` = 912px (the whole screen, status bar included). `--hk-viewport-full` is now `100dvh` plus the top safe-area inset there: unchanged with `default` (inset 0), and the whole screen with `black-translucent`, where `100dvh` leaves out the status bar and the inset is its height.

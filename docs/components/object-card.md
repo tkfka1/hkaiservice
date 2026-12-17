@@ -70,8 +70,8 @@ Status (`data-status` on the card, badge, dot or chip):
 | `idle` | 대기 | subtle gray |
 | `success` | 완료 | success |
 
-- `.hk-dot` is an 8px circle. It takes the color of its own `data-status` or of the nearest ancestor with one, so a dot inside a card, chip or column head follows that status. A `running` dot pulses. The pulse stops under `prefers-reduced-motion`.
-- `.hk-badge[data-status]` adds a 6px dot before the text. `running`, `attention`, `error` and `success` get a subtle tint with colored text. `idle` keeps the default gray badge.
+- `.hk-dot` is an 8px mark. It takes the color and shape of its own `data-status` or of the nearest ancestor with one, so a dot inside a card, chip or column head follows that status: `idle` ring, `running` bullseye, `success` circle, `attention` triangle, `error` diamond. A `running` dot pulses. The pulse stops under `prefers-reduced-motion`.
+- `.hk-badge[data-status]` adds the same 8px shape before the text. `running`, `attention`, `error` and `success` get a subtle tint with colored text. `idle` keeps the default gray badge.
 - `.hk-card--object` is a card with a raised shadow, an inset 1px edge and 16px padding. On hover it lifts by 1px and takes the overlay shadow. The lift stops under `prefers-reduced-motion`.
 - `data-status` on the card draws a 3px bar along the top edge in the status color. `idle` has no bar.
 - `aria-current="true"` or `aria-selected="true"` draws a 2px accent ring. Use it for the item that is open in the detail pane.

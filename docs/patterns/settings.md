@@ -63,7 +63,7 @@ Display settings (mode, text size, density, accent) are one panel of setting row
       </fieldset>
     </div>
     <div class="hk-setting">
-      <span class="hk-setting__label" id="lbl-density">화면 밀도<span class="hk-setting__desc">촘촘하게 하면 한 화면에 더 많이 보입니다</span></span>
+      <span class="hk-setting__label" id="lbl-density">화면 밀도</span>
       <fieldset class="hk-segmented hk-setting__control" aria-labelledby="lbl-density">
         <label><input type="radio" name="density" value="comfortable" data-hk-density checked>넉넉하게</label>
         <label><input type="radio" name="density" value="compact" data-hk-density>촘촘하게</label>
@@ -79,7 +79,6 @@ Display settings (mode, text size, density, accent) are one panel of setting row
       </fieldset>
     </div>
   </div>
-  <p class="hk-help">바꾸면 바로 적용되고 이 브라우저에 저장됩니다.</p>
 </section>
 ```
 

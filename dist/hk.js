@@ -1,4 +1,4 @@
-/*! hkaiservice v0.5.3 | MIT | generated from src/js by scripts/build.mjs, do not edit */
+/*! hkaiservice v0.6.0 | MIT | generated from src/js by scripts/build.mjs, do not edit */
 (() => {
   // src/js/state.js
   var state = {
@@ -232,6 +232,11 @@
         if (touchNewline() && !(e.ctrlKey || e.metaKey)) return;
         e.preventDefault();
         ta.form?.requestSubmit();
+      });
+      ta.closest(".hk-composer")?.addEventListener("pointerdown", (e) => {
+        if (e.target === ta || e.target.closest("button, a, input, select, [role=button]")) return;
+        e.preventDefault();
+        ta.focus();
       });
       ta.form?.addEventListener("reset", () => requestAnimationFrame(() => autosize(ta)));
     });
@@ -563,13 +568,20 @@
   }
 
   // src/js/tabs.js
+  function syncUrl(name, id, isFirst) {
+    const url = new URL(location.href);
+    if (isFirst) url.searchParams.delete(name);
+    else url.searchParams.set(name, id);
+    history.replaceState(history.state, "", url);
+  }
   function initTabs(root2 = document) {
     $$("[data-hk-tabs]", root2).forEach((tabs) => {
       const list2 = tabs.querySelector('[role="tablist"]');
       if (!list2 || list2.dataset.hkReady) return;
       list2.dataset.hkReady = "1";
       const tabEls = $$('[role="tab"]', list2);
-      const select = (tab, focus) => {
+      const urlName = tabs.dataset.hkUrl;
+      const select = (tab, focus, fromUser) => {
         tabEls.forEach((t) => {
           const on = t === tab;
           t.setAttribute("aria-selected", String(on));
@@ -578,10 +590,11 @@
           if (panel) panel.hidden = !on;
         });
         if (focus) tab.focus();
+        if (urlName && fromUser) syncUrl(urlName, tab.id, tab === tabEls[0]);
       };
       list2.addEventListener("click", (e) => {
         const t = e.target.closest('[role="tab"]');
-        if (t) select(t);
+        if (t) select(t, false, true);
       });
       list2.addEventListener("keydown", (e) => {
         const i = tabEls.indexOf(document.activeElement);
@@ -591,9 +604,10 @@
         const j = step ? (i + step + tabEls.length) % tabEls.length : e.key === "Home" ? 0 : e.key === "End" ? tabEls.length - 1 : null;
         if (j === null) return;
         e.preventDefault();
-        select(tabEls[j], true);
+        select(tabEls[j], true, true);
       });
-      select(tabEls.find((t) => t.getAttribute("aria-selected") === "true") || tabEls[0]);
+      const fromUrl = urlName && tabEls.find((t) => t.id && t.id === new URLSearchParams(location.search).get(urlName));
+      select(fromUrl || tabEls.find((t) => t.getAttribute("aria-selected") === "true") || tabEls[0]);
     });
   }
 
@@ -723,7 +737,7 @@
     window.addEventListener("scroll", hideTip, true);
   }
   var toastRegion = null;
-  function toast(message, { duration = 5e3, closeLabel = "\uB2EB\uAE30" } = {}) {
+  function toast(message, { duration = 5e3, closeLabel = "\uB2EB\uAE30", action } = {}) {
     if (!toastRegion) {
       toastRegion = document.createElement("div");
       toastRegion.className = "hk-toast-region";
@@ -740,13 +754,22 @@
     close.className = "hk-btn hk-btn--icon hk-btn--sm";
     close.setAttribute("aria-label", closeLabel);
     close.innerHTML = '<svg class="hk-icon hk-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-    el.append(text, close);
-    toastRegion.append(el);
     let timer = 0;
     const remove = () => {
       clearTimeout(timer);
       el.remove();
     };
+    el.append(text);
+    if (action) {
+      const act = Object.assign(document.createElement("button"), { type: "button", className: "hk-toast__action", textContent: action.label });
+      act.addEventListener("click", () => {
+        remove();
+        action.onClick?.();
+      });
+      el.append(act);
+    }
+    el.append(close);
+    toastRegion.append(el);
     const arm = () => {
       timer = setTimeout(remove, duration);
     };
@@ -1037,7 +1060,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   window.HK = {
-    version: "0.5.3",
+    version: "0.6.0",
     // replaced by the build
     init,
     // preferences

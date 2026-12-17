@@ -5,8 +5,8 @@ Rules for agents editing this repo. Apps that *use* hkaiservice should paste `ag
 ## Commands
 
 - `npm run build`: tokens → `dist/`, sync `DESIGN.md` front matter, `docs/tokens.md`, and the icon sprite in example pages.
-- `npm test`: generated files are fresh, WCAG contrast, Stylelint, `design.md lint`.
-- `npm run serve` then `npm run test:e2e`: Playwright checks (suites in `scripts/e2e/`: shell, edge, sheet, themes, workbench, ios (WebKit; skipped where WebKit cannot run); run one with `node scripts/e2e/run.mjs workbench`). Screenshots go to `screenshots/`.
+- `npm test`: generated files are fresh, WCAG contrast, every class documented, copy lint on the example pages (`scripts/check-copy.mjs`), Stylelint, `design.md lint`.
+- `npm run serve` then `npm run test:e2e`: Playwright checks (suites in `scripts/e2e/`: shell, edge, sheet, themes, workbench, quiet, ios (WebKit; skipped where WebKit cannot run); run one with `node scripts/e2e/run.mjs workbench`). Screenshots go to `screenshots/`.
 - Build code: `scripts/build.mjs` orchestrates; `scripts/lib/` holds tokens, token outputs, CSS/JS bundling, DESIGN.md generation and the page/template generators.
 
 Run `npm run build && npm test` before every commit. CI fails if `dist/` or generated docs are stale.
@@ -28,7 +28,7 @@ Run `npm run build && npm test` before every commit. CI fails if `dist/` or gene
 - New semantic colors need light and dark values and an entry in `scripts/check-contrast.mjs`.
 - Layer order: `hk.tokens, hk.base, hk.components, hk.shell, hk.utilities`. Shell rules intentionally override components.
 - A new component needs: CSS in the matching `src/css/components/*.css` file (cascade order is listed in `scripts/lib/bundle.mjs`), an example in `examples/components.html`, a doc in `docs/components/<name>.md` (template: Use when / Markup / Variants and states / Accessibility / Incorrect / Correct), and a line in the Components section of `DESIGN.md`.
-- UI copy in examples is Korean, 합니다체, labels that name the action (「변경 사항 저장」). No emoji.
+- UI copy in examples is Korean, 합니다체, labels that name the action (「변경 사항 저장」). No emoji. Examples hold no explanatory sentences: see `docs/patterns/copy.md`; `npm run check:copy` enforces the checkable part.
 - Keep the shell contract in `docs/shell.md` stable; changes to it are breaking and need a CHANGELOG entry.
 
 ## Don't

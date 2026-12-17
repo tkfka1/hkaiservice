@@ -23,8 +23,7 @@ Source: `examples/components.html` and `examples/settings.html`. The fields sit 
   <h2 class="hk-panel__title" id="s-general">일반</h2>
   <div class="hk-field">
     <label class="hk-label" for="ws-name">워크스페이스 이름</label>
-    <input class="hk-input" id="ws-name" name="name" aria-describedby="ws-name-help">
-    <p class="hk-help" id="ws-name-help">팀원 초대 메일과 공유 링크에 표시됩니다.</p>
+    <input class="hk-input" id="ws-name" name="name">
   </div>
   <div class="hk-field">
     <label class="hk-label" for="ws-email">알림 받을 이메일</label>
@@ -56,7 +55,7 @@ Source: `examples/components.html` and `examples/settings.html`. The fields sit 
 - `aria-invalid="true"` on `.hk-input`, `.hk-textarea` or the `<select>` gives a 2px danger border. Pair it with `.hk-error-text`.
 - `disabled` mutes the text and shows the not-allowed cursor. The fill stays gray. `.hk-check` and `.hk-switch` dim their label too, and the switch track fades.
 - `.hk-label` is 15px, weight 600. `.hk-label__optional` marks an optional field with muted, regular-weight text.
-- `.hk-help` and `.hk-error-text` are 15px, muted and danger colored.
+- `.hk-help` and `.hk-error-text` are 15px, muted and danger colored. Use `.hk-help` only for a limit (「30자 이내」, 「PDF만 가능」), never to describe the field. An error says what to fix (「name@company.com 형식으로 입력해 주세요」).
 - `.hk-switch` is a 52px by 32px track with a white 26px thumb. Off is the gray emphasis fill, on is accent blue. `.hk-check` uses native 22px checkboxes and radios with the accent color. Both have 17px labels.
 - `.hk-select` is a wrapper `<div>`. It draws the chevron. The class does not go on the `<select>`.
 - `.hk-check` wraps a native checkbox or radio. `.hk-switch` wraps `<input type="checkbox" role="switch">`.
@@ -169,9 +168,9 @@ Form actions go in `.hk-actions` after the last field panel and before any dange
 ```
 
 - `.hk-settings` stacks rows. `.hk-setting` is a row at least 56px tall with 12px vertical padding and a hairline between rows. It wraps: on a narrow panel the control moves below the label.
-- `__label` is the setting name (label type). `__desc` inside it is one muted line that says what the setting does or where it applies. `__control` wraps the control and pushes it to the inline end. A single control can also sit directly in the row (the `.hk-swatches` fieldset does in `examples/settings.html`), and the row's space-between layout puts it at the end.
+- `__label` is the setting name (label type). `__desc` inside it is one muted line, used only for a limit the user could miss, such as where the setting applies (「이 기기에만 적용」). Do not use it to say what the setting does. `__control` wraps the control and pushes it to the inline end. A single control can also sit directly in the row (the `.hk-swatches` fieldset does in `examples/settings.html`), and the row's space-between layout puts it at the end.
 - Name the control with `aria-labelledby` pointing to the `__label` id. A `<fieldset>` needs a legend. When the row label already shows the name, hide the legend with `.hk-visually-hidden`.
-- Put a `.hk-help` line under the rows when the settings apply at once, for example 「바꾸면 바로 적용되고 이 브라우저에 저장됩니다.」
+- Settings that apply at once need no sentence saying so. See [copy.md](../patterns/copy.md).
 
 ## Toolbar on the canvas
 
